@@ -37,7 +37,7 @@ pub struct System {
 }
 
 /// One side of a rule's right-hand-side connection.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum RPort {
     /// Index into the freed interface: the LHS pair's auxiliary ports, first agent's in order,
     /// then the second agent's.
@@ -205,13 +205,30 @@ impl Net {
         );
 
         // the freed interface: what each auxiliary port was wired to
+        let arity_first = sys.arity(sf);
         let mut iface: Vec<Port> = Vec::new();
-        for s in 1..=sys.arity(sf) {
+        for s in 1..=arity_first {
             iface.push(self.partner[&(first, s)]);
         }
         for s in 1..=sys.arity(ss) {
             iface.push(self.partner[&(second, s)]);
         }
+        // An interface wire may run from one auxiliary port of the pair to another: a loop on one
+        // agent, or a wire between the two. Its far end is then another interface index rather
+        // than a port outside the pair, and whatever the rule joins to its two ends must be joined
+        // to each other directly once the pair is gone.
+        let inner: Vec<Option<usize>> = iface
+            .iter()
+            .map(|&(agent, slot)| {
+                if agent == first && slot >= 1 {
+                    Some(slot - 1)
+                } else if agent == second && slot >= 1 {
+                    Some(arity_first + slot - 1)
+                } else {
+                    None
+                }
+            })
+            .collect();
 
         // remove the pair
         for agent in [first, second] {
@@ -226,23 +243,48 @@ impl Net {
 
         // instantiate the right-hand side
         let fresh: Vec<usize> = rule.rhs_agents.iter().map(|&s| self.add(s)).collect();
-        let resolve = |rp: RPort, iface: &[Port], fresh: &[usize]| -> Port {
-            match rp {
-                RPort::Iface(i) => iface[i],
-                RPort::New(t, s) => (fresh[t], s),
+        // Registration made every endpoint appear in exactly one link, so each has one partner.
+        let mut joined: HashMap<RPort, RPort> = HashMap::new();
+        for &(p, q) in &rule.links {
+            joined.insert(p, q);
+            joined.insert(q, p);
+        }
+        // From an endpoint, follow the rule's link, then any old wire that ran between two
+        // auxiliary ports of the pair, until the path reaches a new port or a port outside the pair.
+        // Paths start at a new port or an outside port, so a path never enters a closed loop made
+        // only of interface wires; such a loop carries no agent and is dropped with the pair.
+        let far_end = |start: RPort| -> Port {
+            let mut cur = joined[&start];
+            loop {
+                match cur {
+                    RPort::New(t, s) => return (fresh[t], s),
+                    RPort::Iface(i) => match inner[i] {
+                        None => return iface[i],
+                        Some(j) => cur = joined[&RPort::Iface(j)],
+                    },
+                }
             }
         };
-        for (p, q) in &rule.links {
-            let pp = resolve(*p, &iface, &fresh);
-            let qq = resolve(*q, &iface, &fresh);
-            self.wire(pp, qq);
+        for (t, &sym) in rule.rhs_agents.iter().enumerate() {
+            for s in 0..=sys.arity(sym) {
+                let far = far_end(RPort::New(t, s));
+                self.wire((fresh[t], s), far);
+            }
+        }
+        for (i, pair_port) in inner.iter().enumerate() {
+            if pair_port.is_none() {
+                let far = far_end(RPort::Iface(i));
+                self.wire(iface[i], far);
+            }
         }
         Ok(())
     }
 
     /// Reduce to normal form. Returns the number of interactions. Strong confluence makes the
-    /// scan order irrelevant to the result — `reduction_order_does_not_change_the_answer` checks
-    /// this rather than assumes it.
+    /// scan order irrelevant to the result and to the number of interactions —
+    /// `reduction_order_does_not_change_the_answer` and
+    /// `reduction_order_does_not_change_the_number_of_interactions` check this rather than assume
+    /// it. A net with no normal form keeps this loop running: `a_net_need_not_end`.
     pub fn normalize(&mut self, sys: &System) -> usize {
         let mut steps = 0;
         loop {
