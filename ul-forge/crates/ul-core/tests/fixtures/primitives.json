@@ -1,0 +1,65 @@
+{
+ "what": "the six primitives by their definitions (ONTOLOGY.md), keyed by tools/ul_keys.py scheme 1 at stepping 24 from the constructions fluency/build.py builds; written by tools/ul_primitive_seat.py fixture",
+ "primitives": [
+  {
+   "primitive": "Point",
+   "definition": "a location with no extent",
+   "unchanged_by": "every turn and mirror",
+   "turning": "none",
+   "definition_key": "1.0-D57VD8LT-NKCX67PP",
+   "construction": "v1 n24 z1 t0 | dot()*0",
+   "key": "1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C2",
+   "group": "O(2)"
+  },
+  {
+   "primitive": "Line",
+   "definition": "a straight run between two ends",
+   "unchanged_by": "a half-turn, and a mirror along it or across its middle",
+   "turning": "none",
+   "definition_key": "1.0-VV88KNX5-VJXXDP7K",
+   "construction": "v1 n24 z1 t0 | seg()",
+   "key": "1.24-67T578-V7P5JP-TX9TKDJN-C2XL-69JP-LTNDJL",
+   "group": "D2"
+  },
+  {
+   "primitive": "Angle",
+   "definition": "two straight runs joined at one corner",
+   "unchanged_by": "a mirror through the corner when its arms are equal; itself only when they differ (its mirror then differs)",
+   "turning": "all at the corner",
+   "definition_key": "1.0-9LNV699V-7T55DDVX",
+   "construction": "v1 n24 z1 t90 | lobe.angled(opening=90)",
+   "key": "1.24-67T578-LVJX5J-X7JCTNVT-TXD9-7CTT-T7KN6X",
+   "group": "D1"
+  },
+  {
+   "primitive": "Curve",
+   "definition": "a run turning smoothly one way",
+   "unchanged_by": "a mirror through its middle when its turning is even about its middle; itself only when it is uneven (its mirror then differs)",
+   "turning": "spread",
+   "definition_key": "1.0-V8KCK262-7X5265X8",
+   "construction": "v1 n24 z1 t90 | lobe.curved(rise=1)",
+   "key": "1.24-67T578-L68NPX-CKPDDTCC-C7KD-VKPL-6L92P6",
+   "group": "D1"
+  },
+  {
+   "primitive": "Wave",
+   "definition": "a run whose smooth turning alternates side to side",
+   "unchanged_by": "a half-turn when its lobes are even (its mirror then differs); a mirror through the middle lobe when they are odd",
+   "turning": "spread, alternating",
+   "definition_key": "1.0-JLVJ5VCL-JKP9NV78",
+   "construction": "v1 n24 z1 t0 | wave.curved(hand=-1,lobes=2,rise=1,slant=0)",
+   "key": "1.24-67T578-X7DNJP-T5TLKLV6-8872-2VKK-99667V",
+   "group": "C2"
+  },
+  {
+   "primitive": "Enclosure",
+   "definition": "a run that closes on itself, separating inside from outside; the Circle is its ideal",
+   "unchanged_by": "every turn and mirror (the Circle)",
+   "turning": "spread evenly",
+   "definition_key": "1.0-76TX5PKJ-289XL8LV",
+   "construction": "v1 n24 z1 t0 | ell(ratio=1)",
+   "key": "1.24-CP9C7K-2PTP82-P686NJP8-5D2L-C9DK-TX6XXJ",
+   "group": "O(2)"
+  }
+ ]
+}
