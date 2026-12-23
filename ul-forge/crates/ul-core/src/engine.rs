@@ -128,7 +128,7 @@ impl System {
 }
 
 /// A net: agents (tombstoned on rewrite, ids stable) and a total symmetric wiring.
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone, PartialEq)]
 pub struct Net {
     agents: Vec<Option<SymbolId>>,
     partner: HashMap<Port, Port>,
@@ -156,6 +156,11 @@ impl Net {
 
     pub fn symbol_of(&self, agent: usize) -> Option<SymbolId> {
         self.agents.get(agent).copied().flatten()
+    }
+
+    /// How many agent ids have been issued, live and rewritten: every id lies below it.
+    pub fn agent_count(&self) -> usize {
+        self.agents.len()
     }
 
     pub fn live_agents(&self) -> usize {
@@ -255,6 +260,71 @@ impl Net {
                 }
             }
         }
+    }
+
+    /// Reduce to normal form within `budget` interactions: `Some(steps)` when the net reaches
+    /// normal form, `None` when the budget runs out first. An interaction system need not
+    /// terminate, so a comparison of normal forms asks for this rather than [`Net::normalize`].
+    pub fn normalize_within(&mut self, sys: &System, budget: usize) -> Option<usize> {
+        let mut steps = 0;
+        loop {
+            let pairs = self.active_pairs(sys);
+            match pairs.first() {
+                None => return Some(steps),
+                Some(&(a, b)) => {
+                    if steps == budget {
+                        return None;
+                    }
+                    self.apply(sys, a, b).expect("active pair must have a rule");
+                    steps += 1;
+                }
+            }
+        }
+    }
+
+    /// The net as a map with a label on every dart: the agent's symbol and the port the dart
+    /// leaves from (`Add.0` is an `Add`'s principal port), and FREE agents numbered in the order
+    /// of their ids (`FREE:0.0`, `FREE:1.0`, ...), so the interface keeps its order. The map's
+    /// labelled canonical code then reads the net up to renumbering its agents and wires, with
+    /// the principal port of every agent kept apart from its auxiliary ports, which a rotation
+    /// alone, being cyclic, would not keep.
+    pub fn to_labelled_map(&self, sys: &System) -> (CombinatorialMap, Vec<String>) {
+        let mut ports: Vec<(Port, Port)> = self
+            .partner
+            .iter()
+            .filter(|(p, q)| p < q)
+            .map(|(&p, &q)| (p, q))
+            .collect();
+        ports.sort_unstable();
+        let mut dart_of: HashMap<Port, Dart> = HashMap::new();
+        for (e, (p, q)) in ports.iter().enumerate() {
+            dart_of.insert(*p, 2 * e);
+            dart_of.insert(*q, 2 * e + 1);
+        }
+        let n_darts = 2 * ports.len();
+        let mut labels = vec![String::new(); n_darts];
+        let mut rotations: Vec<(String, Vec<Dart>)> = Vec::new();
+        let mut free_rank = 0usize;
+        for (id, sym) in self.agents.iter().enumerate() {
+            let Some(sym) = *sym else { continue };
+            let name = if sym == FREE {
+                free_rank += 1;
+                format!("FREE:{}", free_rank - 1)
+            } else {
+                sys.names[sym].clone()
+            };
+            let mut darts = Vec::new();
+            for s in 0..=sys.arity(sym) {
+                if let Some(&d) = dart_of.get(&(id, s)) {
+                    labels[d] = format!("{name}.{s}");
+                    darts.push(d);
+                }
+            }
+            if !darts.is_empty() {
+                rotations.push((format!("{name}#{id}"), darts));
+            }
+        }
+        (CombinatorialMap::from_rotations(rotations, n_darts), labels)
     }
 
     /// Export to the grammar substrate: agents become vertices, each wire an edge, and each

@@ -8,6 +8,7 @@
 pub mod composer;
 pub mod distinguished;
 pub mod engine;
+pub mod equal;
 pub mod error;
 pub mod lexicon;
 pub mod map;
