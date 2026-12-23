@@ -88,13 +88,13 @@ fn tool_definitions() -> Value {
     json!([
         {
             "name": "ul_parse",
-            "description": "Parse UL-Script text into a GIR (Graph Intermediate Representation) JSON document. UL-Script uses geometric primitives: point(label), line(label), angle(label), curve(label), enclosure(shape, children...).",
+            "description": "Parse UL-Script text into a GIR (Graph Intermediate Representation) JSON document. UL-Script writes five of the six primitives, each by its definition: ● (or *) the Point, a location with no extent; → ← ↔ (or -> <- <->) the Line, a straight run between two ends; ∠n (or @n) the Angle, two straight runs joined at one corner, opening n degrees; ~ the Curve, a run turning smoothly one way; ○ △ □ ⬠ ⬡ (or /0 /3 /4 /5 /6) the Enclosure, a run that closes on itself, separating inside from outside, with the Circle its ideal. A mark's braces hold what stands inside it, as in ○{●}; | joins two marks as adjacent and & as intersecting.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "ul_script": {
                         "type": "string",
-                        "description": "UL-Script text to parse (e.g., 'point(existence)' or 'enclosure(circle, point(existence))')"
+                        "description": "UL-Script text to parse (e.g., '●', '○{●}' or '● → ●')"
                     }
                 },
                 "required": ["ul_script"]

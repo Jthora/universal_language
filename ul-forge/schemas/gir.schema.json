@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Jthora/universal_language/schemas/gir.schema.json",
   "title": "GIR (Geometric Intermediate Representation)",
-  "description": "JSON schema for the Universal Language Geometric Intermediate Representation. GIR encodes meaning structures using 5 geometric primitives (Point, Line, Angle, Curve, Enclosure) mapped to 4 algebraic sorts (Entity, Relation, Modifier, Assertion).",
+  "description": "JSON schema for the Universal Language Geometric Intermediate Representation. GIR builds from five of the six primitives (Point, Line, Angle, Curve, Enclosure; the Wave is the next node type to add), each node typed by one of 4 algebraic sorts (Entity, Relation, Modifier, Assertion).",
   "type": "object",
   "required": [
     "ul_gir",
@@ -157,7 +157,7 @@
         "enclosure",
         "variable_slot"
       ],
-      "description": "The 5 geometric primitives of Universal Language plus variable_slot for binding."
+      "description": "Five of the six primitives (the Point, a location with no extent; the Line, a straight run between two ends; the Angle, two straight runs joined at one corner; the Curve, a run turning smoothly one way; the Enclosure, a run that closes on itself, separating inside from outside, with the Circle its ideal), plus variable_slot for binding. The Wave, a run whose smooth turning alternates side to side, is the next node type to add."
     },
     "Sort": {
       "type": "string",

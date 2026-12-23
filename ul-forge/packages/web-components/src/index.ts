@@ -10,7 +10,7 @@
  * <!-- CDN (no build system needed) -->
  * <script src="https://cdn.jsdelivr.net/npm/@ul-forge/components/dist/ul-components.iife.js"></script>
  *
- * <ul-symbol script="point(existence)" width="200" height="200"></ul-symbol>
+ * <ul-symbol script="●" width="200" height="200"></ul-symbol>
  * <ul-composer width="400" height="300"></ul-composer>
  * <ul-dictionary columns="3"></ul-dictionary>
  */

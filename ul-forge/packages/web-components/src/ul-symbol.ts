@@ -2,14 +2,14 @@
  * <ul-symbol> — Static UL glyph display element.
  *
  * Attributes:
- *   script  — UL-Script text to parse and render (e.g., "point(existence)")
+ *   script  — UL-Script text to parse and render (e.g., "●")
  *   width   — SVG width in pixels (default: 200)
  *   height  — SVG height in pixels (default: 200)
  *   theme   — "light" | "dark" (default: "light")
  *
  * @example
- * <ul-symbol script="point(existence)" width="200" height="200"></ul-symbol>
- * <ul-symbol script="enclosure(circle, point(existence))"></ul-symbol>
+ * <ul-symbol script="●" width="200" height="200"></ul-symbol>
+ * <ul-symbol script="○{●}"></ul-symbol>
  */
 
 import { ensureWasmLoaded, getWasm, isWasmReady } from "./wasm-loader.js";
