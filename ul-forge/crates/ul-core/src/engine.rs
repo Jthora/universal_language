@@ -37,7 +37,7 @@ pub struct System {
 }
 
 /// One side of a rule's right-hand-side connection.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum RPort {
     /// Index into the freed interface: the LHS pair's auxiliary ports, first agent's in order,
     /// then the second agent's.
@@ -210,13 +210,30 @@ impl Net {
         );
 
         // the freed interface: what each auxiliary port was wired to
+        let arity_first = sys.arity(sf);
         let mut iface: Vec<Port> = Vec::new();
-        for s in 1..=sys.arity(sf) {
+        for s in 1..=arity_first {
             iface.push(self.partner[&(first, s)]);
         }
         for s in 1..=sys.arity(ss) {
             iface.push(self.partner[&(second, s)]);
         }
+        // An interface wire may run from one auxiliary port of the pair to another: a loop on one
+        // agent, or a wire between the two. Its far end is then another interface index rather
+        // than a port outside the pair, and whatever the rule joins to its two ends must be joined
+        // to each other directly once the pair is gone.
+        let inner: Vec<Option<usize>> = iface
+            .iter()
+            .map(|&(agent, slot)| {
+                if agent == first && slot >= 1 {
+                    Some(slot - 1)
+                } else if agent == second && slot >= 1 {
+                    Some(arity_first + slot - 1)
+                } else {
+                    None
+                }
+            })
+            .collect();
 
         // remove the pair
         for agent in [first, second] {
@@ -231,23 +248,48 @@ impl Net {
 
         // instantiate the right-hand side
         let fresh: Vec<usize> = rule.rhs_agents.iter().map(|&s| self.add(s)).collect();
-        let resolve = |rp: RPort, iface: &[Port], fresh: &[usize]| -> Port {
-            match rp {
-                RPort::Iface(i) => iface[i],
-                RPort::New(t, s) => (fresh[t], s),
+        // Registration made every endpoint appear in exactly one link, so each has one partner.
+        let mut joined: HashMap<RPort, RPort> = HashMap::new();
+        for &(p, q) in &rule.links {
+            joined.insert(p, q);
+            joined.insert(q, p);
+        }
+        // From an endpoint, follow the rule's link, then any old wire that ran between two
+        // auxiliary ports of the pair, until the path reaches a new port or a port outside the pair.
+        // Paths start at a new port or an outside port, so a path never enters a closed loop made
+        // only of interface wires; such a loop carries no agent and is dropped with the pair.
+        let far_end = |start: RPort| -> Port {
+            let mut cur = joined[&start];
+            loop {
+                match cur {
+                    RPort::New(t, s) => return (fresh[t], s),
+                    RPort::Iface(i) => match inner[i] {
+                        None => return iface[i],
+                        Some(j) => cur = joined[&RPort::Iface(j)],
+                    },
+                }
             }
         };
-        for (p, q) in &rule.links {
-            let pp = resolve(*p, &iface, &fresh);
-            let qq = resolve(*q, &iface, &fresh);
-            self.wire(pp, qq);
+        for (t, &sym) in rule.rhs_agents.iter().enumerate() {
+            for s in 0..=sys.arity(sym) {
+                let far = far_end(RPort::New(t, s));
+                self.wire((fresh[t], s), far);
+            }
+        }
+        for (i, pair_port) in inner.iter().enumerate() {
+            if pair_port.is_none() {
+                let far = far_end(RPort::Iface(i));
+                self.wire(iface[i], far);
+            }
         }
         Ok(())
     }
 
     /// Reduce to normal form. Returns the number of interactions. Strong confluence makes the
-    /// scan order irrelevant to the result — `reduction_order_does_not_change_the_answer` checks
-    /// this rather than assumes it.
+    /// scan order irrelevant to the result and to the number of interactions —
+    /// `reduction_order_does_not_change_the_answer` and
+    /// `reduction_order_does_not_change_the_number_of_interactions` check this rather than assume
+    /// it. A net with no normal form keeps this loop running: `a_net_need_not_end`.
     pub fn normalize(&mut self, sys: &System) -> usize {
         let mut steps = 0;
         loop {
@@ -624,5 +666,266 @@ mod tests {
         assert_eq!(mf.vertices().len(), 6);
         assert_eq!(mf.edge_count(), 5);
         assert_eq!(mf.genus(), Some(0));
+    }
+
+    /// Two independent `2 + 1` adders: six interactions whichever active pair is taken first.
+    /// With the one-step diamond every maximal reduction has the same length (random descent),
+    /// so the scan order may change only the order of the interactions, never their number.
+    #[test]
+    fn reduction_order_does_not_change_the_number_of_interactions() {
+        let (sys, z, s, add, ..) = arithmetic();
+        let build = |net: &mut Net| {
+            for _ in 0..2 {
+                let a = num(net, z, s, 2);
+                let b = num(net, z, s, 1);
+                let adder = net.add(add);
+                let r = net.free_port();
+                net.wire((adder, 0), a);
+                net.wire((adder, 1), b);
+                net.wire((adder, 2), (r, 0));
+            }
+        };
+        let mut counts = Vec::new();
+        for pick in 0..3 {
+            let mut net = Net::new();
+            build(&mut net);
+            let mut steps = 0;
+            loop {
+                let pairs = net.active_pairs(&sys);
+                if pairs.is_empty() {
+                    break;
+                }
+                let k = match pick {
+                    0 => 0,
+                    1 => pairs.len() - 1,
+                    _ => pairs.len() / 2,
+                };
+                net.apply(&sys, pairs[k].0, pairs[k].1).unwrap();
+                steps += 1;
+            }
+            counts.push(steps);
+        }
+        assert_eq!(counts, vec![6, 6, 6], "first, last and middle pair first");
+    }
+
+    /// The interaction combinators of Lafont (1997): a constructor γ, a duplicator δ and an
+    /// eraser ε, with six rules. In the term notation δ[x,y] ⋈ δ[x,y] joins the two δ's ports
+    /// in order and γ[x,y] ⋈ γ[y,x] joins them crossed; interface indices run over the first
+    /// agent's auxiliary ports, then the second's.
+    fn combinators() -> (System, SymbolId, SymbolId, SymbolId) {
+        let mut sys = System::new();
+        let g = sys.symbol("gamma", 2);
+        let d = sys.symbol("delta", 2);
+        let e = sys.symbol("epsilon", 0);
+        let ok = |r: Result<(), String>| r.expect("a combinator rule is linear");
+        // annihilation
+        ok(sys.rule(
+            g,
+            g,
+            Rule {
+                rhs_agents: vec![],
+                links: vec![
+                    (RPort::Iface(0), RPort::Iface(3)),
+                    (RPort::Iface(1), RPort::Iface(2)),
+                ],
+            },
+        ));
+        ok(sys.rule(
+            d,
+            d,
+            Rule {
+                rhs_agents: vec![],
+                links: vec![
+                    (RPort::Iface(0), RPort::Iface(2)),
+                    (RPort::Iface(1), RPort::Iface(3)),
+                ],
+            },
+        ));
+        ok(sys.rule(
+            e,
+            e,
+            Rule {
+                rhs_agents: vec![],
+                links: vec![],
+            },
+        ));
+        // erasure: an eraser meets an agent with two auxiliary ports and leaves one eraser on each
+        for x in [g, d] {
+            ok(sys.rule(
+                x,
+                e,
+                Rule {
+                    rhs_agents: vec![e, e],
+                    links: vec![
+                        (RPort::New(0, 0), RPort::Iface(0)),
+                        (RPort::New(1, 0), RPort::Iface(1)),
+                    ],
+                },
+            ));
+        }
+        // commutation: γ(x1,x2) ⋈ δ(y1,y2) leaves a δ on each of x1, x2 and a γ on each of y1,
+        // y2, every new δ joined to every new γ
+        ok(sys.rule(
+            g,
+            d,
+            Rule {
+                rhs_agents: vec![d, d, g, g],
+                links: vec![
+                    (RPort::New(0, 0), RPort::Iface(0)),
+                    (RPort::New(1, 0), RPort::Iface(1)),
+                    (RPort::New(2, 0), RPort::Iface(2)),
+                    (RPort::New(3, 0), RPort::Iface(3)),
+                    (RPort::New(0, 1), RPort::New(2, 1)),
+                    (RPort::New(0, 2), RPort::New(3, 1)),
+                    (RPort::New(1, 1), RPort::New(2, 2)),
+                    (RPort::New(1, 2), RPort::New(3, 2)),
+                ],
+            },
+        ));
+        (sys, g, d, e)
+    }
+
+    /// No wire may end on a port of an agent that has been rewritten away.
+    fn no_wire_touches_a_removed_agent(net: &Net) -> bool {
+        net.partner.keys().all(|&(agent, _)| net.symbol_of(agent).is_some())
+    }
+
+    #[test]
+    fn the_interaction_combinators_pass_the_linear_registration() {
+        let (sys, g, d, e) = combinators();
+        for (a, b) in [(g, g), (d, d), (e, e), (g, e), (d, e), (g, d)] {
+            assert!(sys.rules.contains_key(&(a, b)), "six rules registered");
+        }
+        assert_eq!(sys.rules.len(), 6);
+    }
+
+    /// An eraser meets γ1, whose auxiliary ports hold γ2 and δ, each closed by two erasers.
+    /// Erasure travels down the tree and the erasers it leaves annihilate in pairs: three
+    /// erasures and four ε ⋈ ε, seven interactions, and nothing is left.
+    #[test]
+    fn the_eraser_consumes_a_combinator_net() {
+        let (sys, g, d, e) = combinators();
+        let mut net = Net::new();
+        let top = net.add(e);
+        let g1 = net.add(g);
+        let g2 = net.add(g);
+        let dd = net.add(d);
+        net.wire((top, 0), (g1, 0));
+        net.wire((g1, 1), (g2, 0));
+        net.wire((g1, 2), (dd, 0));
+        for x in [g2, dd] {
+            for s in 1..=2 {
+                let leaf = net.add(e);
+                net.wire((x, s), (leaf, 0));
+            }
+        }
+        assert_eq!(net.normalize(&sys), 7);
+        assert_eq!(net.live_agents(), 0);
+        assert!(no_wire_touches_a_removed_agent(&net));
+    }
+
+    /// γ ⋈ δ with γ's auxiliary port k wired to δ's auxiliary port k: every interface wire of the
+    /// pair runs back into the pair. Commutation then joins each new δ to a new γ principal to
+    /// principal, so one interaction leaves four agents in two active pairs.
+    #[test]
+    fn an_active_pair_wired_to_itself_rewires_through_its_own_loops() {
+        let (sys, g, d, _) = combinators();
+        let mut net = Net::new();
+        let a = net.add(g);
+        let b = net.add(d);
+        net.wire((a, 0), (b, 0));
+        net.wire((a, 1), (b, 1));
+        net.wire((a, 2), (b, 2));
+        net.apply(&sys, a, b).unwrap();
+        assert!(
+            no_wire_touches_a_removed_agent(&net),
+            "the loops are followed through, not left pointing at the removed pair"
+        );
+        assert_eq!(net.live_agents(), 4);
+        assert_eq!(net.active_pairs(&sys).len(), 2);
+        assert!(net.to_map(&sys).validate().is_ok());
+    }
+
+    /// γ ⋈ γ where each γ's two auxiliary ports are wired to each other: the annihilation leaves
+    /// only a closed loop of wire with no agent on it, which goes with the pair.
+    #[test]
+    fn a_pair_whose_loops_close_on_themselves_leaves_nothing() {
+        let (sys, g, ..) = combinators();
+        let mut net = Net::new();
+        let a = net.add(g);
+        let b = net.add(g);
+        net.wire((a, 0), (b, 0));
+        net.wire((a, 1), (a, 2));
+        net.wire((b, 1), (b, 2));
+        assert_eq!(net.normalize(&sys), 1);
+        assert_eq!(net.live_agents(), 0);
+        assert!(net.partner.is_empty(), "no wire is left behind");
+    }
+
+    /// Registration checks linearity and says nothing about ending. A ⋈ B, each with one auxiliary
+    /// port held by a free handle, rewrites to a fresh A ⋈ B on the same two handles: the rule is
+    /// linear, and after every interaction the net is its starting net again under new agent
+    /// names, so no reduction of it ends.
+    #[test]
+    fn a_net_need_not_end() {
+        let mut sys = System::new();
+        let a = sys.symbol("A", 1);
+        let b = sys.symbol("B", 1);
+        sys.rule(
+            a,
+            b,
+            Rule {
+                rhs_agents: vec![a, b],
+                links: vec![
+                    (RPort::New(0, 0), RPort::New(1, 0)),
+                    (RPort::New(0, 1), RPort::Iface(0)),
+                    (RPort::New(1, 1), RPort::Iface(1)),
+                ],
+            },
+        )
+        .expect("the rule is linear");
+        let mut net = Net::new();
+        let x = net.add(a);
+        let y = net.add(b);
+        let hx = net.free_port();
+        let hy = net.free_port();
+        net.wire((x, 0), (y, 0));
+        net.wire((x, 1), (hx, 0));
+        net.wire((y, 1), (hy, 0));
+        for _ in 0..100 {
+            let pairs = net.active_pairs(&sys);
+            assert_eq!(pairs.len(), 1, "one active pair, as at the start");
+            net.apply(&sys, pairs[0].0, pairs[0].1).unwrap();
+            // the starting net again: A's free port on hx, B's on hy, A and B face to face
+            let pa = net.partner[&(hx, 0)];
+            let pb = net.partner[&(hy, 0)];
+            assert_eq!((net.symbol_of(pa.0), pa.1), (Some(a), 1));
+            assert_eq!((net.symbol_of(pb.0), pb.1), (Some(b), 1));
+            assert_eq!(net.partner[&(pa.0, 0)], (pb.0, 0));
+            assert_eq!(net.live_agents(), 2);
+        }
+    }
+
+    /// The γ ⋈ δ loop above, reduced on: each of its first 200 interactions is a commutation that
+    /// turns two agents into four and leaves active pairs. By random descent, if this net has a
+    /// normal form, every order of reduction takes more than 200 interactions to reach it.
+    #[test]
+    fn a_combinator_loop_keeps_growing() {
+        let (sys, g, d, _) = combinators();
+        let mut net = Net::new();
+        let a = net.add(g);
+        let b = net.add(d);
+        net.wire((a, 0), (b, 0));
+        net.wire((a, 1), (b, 1));
+        net.wire((a, 2), (b, 2));
+        for n in 1..=200 {
+            let pairs = net.active_pairs(&sys);
+            assert!(!pairs.is_empty(), "active pairs remain after {} interactions", n - 1);
+            net.apply(&sys, pairs[0].0, pairs[0].1).unwrap();
+            assert_eq!(net.live_agents(), 2 + 2 * n, "each interaction is a commutation");
+        }
+        assert!(!net.active_pairs(&sys).is_empty());
+        assert!(no_wire_touches_a_removed_agent(&net));
+        assert!(net.to_map(&sys).validate().is_ok());
     }
 }
