@@ -2,14 +2,14 @@
  * @ul-forge/core — Universal Language for AI Agents
  *
  * Parse, validate, render, and compose geometric meaning structures.
- * 5 primitives, 4 sorts, 13 operations — unique up to isomorphism.
+ * Five of the six primitives (the Wave is the next to add), 4 sorts, 13 operations — unique up to isomorphism.
  *
  * @example
  * ```typescript
  * import { initialize, parse, render, validate } from '@ul-forge/core';
  *
  * await initialize();
- * const gir = parse('point(existence)');
+ * const gir = parse('●');
  * const validation = validate(gir);
  * const svg = render(gir, 200, 200);
  * ```

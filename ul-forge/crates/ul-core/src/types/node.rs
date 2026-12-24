@@ -2,29 +2,44 @@ use serde::{Deserialize, Serialize};
 use std::fmt;
 
 use super::sort::Sort;
+use crate::primitives::{by_name, Primitive};
 
 /// A unique identifier for a node within a GIR document.
 pub type NodeId = String;
 
-/// The geometric type of a node — one of the 5 UL primitives.
+/// The geometric type of a node: five of the six primitives, each by its definition
+/// (`crate::primitives::PRIMITIVES`), and the variable slot. The Wave is the next node type to add.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum NodeType {
-    /// `•` — Existence, identity, position.
+    /// `•` The Point: a location with no extent.
     Point,
-    /// `→` — Directed or undirected connection.
+    /// `→` The Line: a straight run between two ends. A directed Line's two ends differ.
     Line,
-    /// `∠` — Measure between two relations.
+    /// `∠` The Angle: two straight runs joined at one corner. `measure` is its opening.
     Angle,
-    /// `~` — Parameterized path, process.
+    /// `~` The Curve: a run turning smoothly one way. `curvature` is how fast it turns.
     Curve,
-    /// `◯ △ □` — Bounded region, concept.
+    /// `◯ △ □` The Enclosure: a run that closes on itself, separating inside from outside; the
+    /// Circle is its ideal. `shape` chooses the run.
     Enclosure,
     /// `○_x` — Variable slot for binding (co-reference).
     VariableSlot,
 }
 
 impl NodeType {
+    /// The primitive this node type is, by its definition. The variable slot is none of the six.
+    pub fn primitive(self) -> Option<&'static Primitive> {
+        match self {
+            NodeType::Point => by_name("Point"),
+            NodeType::Line => by_name("Line"),
+            NodeType::Angle => by_name("Angle"),
+            NodeType::Curve => by_name("Curve"),
+            NodeType::Enclosure => by_name("Enclosure"),
+            NodeType::VariableSlot => None,
+        }
+    }
+
     /// The default sort for this geometric type, per Σ_UL grounding.
     pub fn default_sort(self) -> Sort {
         match self {
@@ -158,7 +173,8 @@ pub struct Node {
     #[serde(default = "Sort::default_from_context")]
     pub sort: Sort,
 
-    /// Human-readable label (e.g., "concept", "existence").
+    /// A free-text label a writer attaches, such as an id. The node's construction places it;
+    /// the label never does.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
 

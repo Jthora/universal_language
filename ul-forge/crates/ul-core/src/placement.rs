@@ -56,6 +56,11 @@ impl MirrorAxes {
 /// One of the six marks. The six are the complete 3 x 2 product of rotation class by curvature
 /// class (`MARKS-ARE-A-COMPLETE-PRODUCT`), and handedness is a single cell of that grid — so it is
 /// a function of neither coordinate alone.
+///
+/// Each mark is one of the six primitives (`Mark::primitive`), at the settings the register draws
+/// it: the Angle's arms equal, the Curve even about its middle, the Wave with two lobes, and the
+/// closed mark the Circle, the Enclosure's ideal. At other settings what a turn and a mirror leave
+/// unchanged moves, as each primitive's `unchanged_by` says.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Mark {
     Point,
@@ -122,6 +127,15 @@ impl Mark {
 
     pub fn from_name(s: &str) -> Option<Mark> {
         Mark::ALL.into_iter().find(|m| m.name() == s)
+    }
+
+    /// The primitive this mark is, by its definition. The register's `Circle` is the Enclosure.
+    pub fn primitive(self) -> &'static crate::primitives::Primitive {
+        let name = match self {
+            Mark::Circle => "Enclosure",
+            m => m.name(),
+        };
+        crate::primitives::by_name(name).expect("every mark of the register names a primitive")
     }
 }
 

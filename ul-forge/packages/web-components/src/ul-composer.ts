@@ -16,14 +16,16 @@
 import { ensureWasmLoaded, getWasm, isWasmReady } from "./wasm-loader.js";
 import { composerStyles } from "./styles.js";
 
+// Five of the six primitives, each inserted as the UL-Script token that writes it. The Wave has no
+// token yet; it is the next one to add.
 const PRIMITIVES = [
-  { label: "● Point", insert: "point(existence)" },
-  { label: "— Line", insert: "line(relation)" },
-  { label: "∠ Angle", insert: "angle(quality)" },
-  { label: "↝ Curve", insert: "curve(process)" },
-  { label: "○ Circle", insert: "enclosure(circle, )" },
-  { label: "△ Triangle", insert: "enclosure(triangle, )" },
-  { label: "□ Square", insert: "enclosure(square, )" },
+  { label: "● Point", insert: "●" },
+  { label: "→ Line", insert: "→" },
+  { label: "∠ Angle", insert: "∠90" },
+  { label: "~ Curve", insert: "~" },
+  { label: "○ Circle", insert: "○" },
+  { label: "△ Triangle", insert: "△" },
+  { label: "□ Square", insert: "□" },
 ];
 
 export class ULComposer extends HTMLElement {
@@ -50,7 +52,7 @@ export class ULComposer extends HTMLElement {
       <style>${composerStyles}</style>
       <div class="composer">
         <div class="input-area">
-          <textarea class="script-input" placeholder="Type UL-Script… e.g. point(existence)" rows="2">${this.escapeHtml(value)}</textarea>
+          <textarea class="script-input" placeholder="Type UL-Script… e.g. ○{●}" rows="2">${this.escapeHtml(value)}</textarea>
           <div class="palette"></div>
         </div>
         <div class="preview"><span class="loading">Loading WASM…</span></div>
