@@ -1,5 +1,6 @@
 {
   "orbit": 0,
+  "key": "1.0-7JTTK5T6-NLJ7X65L",
   "members": [
     "reflect_pair(Point)",
     "superpose_concentric(Point,Point)",
@@ -7,10 +8,18 @@
     "concatenate(Point,Point)",
     "nest(Point,Point)"
   ],
+  "member_keys": {
+    "reflect_pair(Point)": "1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C2",
+    "superpose_concentric(Point,Point)": "1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C2",
+    "cross(Point,Point)": "1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C2",
+    "concatenate(Point,Point)": "1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C2",
+    "nest(Point,Point)": "1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C2"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-PXX96V-56KNT9-PDK8V87X-XT98"
+  ],
   "symmetry": "inf",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 1,
   "mirror_axes": "inf",

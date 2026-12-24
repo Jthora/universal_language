@@ -37,7 +37,7 @@
       "id": "signs",
       "title": "The twelve",
       "href": "cells/signs.html",
-      "blurb": "twelve positions from one rule; the astrological reading of them is Universal Astrological Symbology's"
+      "blurb": "twelve positions from one rule"
     },
     {
       "id": "explore",
@@ -73,8 +73,8 @@
     },
     {
       "id": "alphabet",
-      "title": "The alphabet itself",
-      "why": "The six marks, the wave forms they make, and how the two most basic of them stand to each other.",
+      "title": "The generating set itself",
+      "why": "The six primitives, the wave forms they make, and how the two most basic of them stand to each other.",
       "sheets": [
         "insert",
         "marks",
@@ -212,17 +212,17 @@
     {
       "id": "frontier",
       "title": "The frontier",
-      "why": "Every permitted figure, including the ones nothing is claimed about.",
+      "why": "Every permitted figure, including the ones nothing is stated about.",
       "sheets": []
     },
     {
       "id": "beside",
       "title": "Beside the notation",
-      "why": "Writing systems compared to each other. Not compared to this notation.",
+      "why": "Existing drawing sets compared to each other. Not compared to this notation.",
       "sheets": [
         "writing-systems"
       ]
     }
   ],
-  "each_sheet_has": "an HTML page beside it carrying its claims and what it teaches, plus a .json twin"
+  "each_sheet_has": "a HTML page beside it carrying its entries and what it teaches, plus a .json twin"
 }

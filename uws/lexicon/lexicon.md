@@ -1,150 +1,181 @@
 # Universal Lexicon
 
-> **The Enclosure sibling.** This document contains the bounded definitions of Universal Language — constructions whose meanings are determined (to varying degrees) by geometry itself. Every entry is a geometric construction first, a natural-language label second.
+> This document draws a boundary around each record, as a closed run separates an inside from an
+> outside: here is the construction, here are the definitions it uses, here is what it produces.
+> Every entry is a geometric construction first. Where a word would go, the key goes; words set
+> beside a construction belong to the lore.
+>
+> Frame: [the ontology](../../ONTOLOGY.md). Universal means the universe itself: anywhere the
+> mathematics is the same, these records are recomputed and read the same way.
 
 ### How This Document Relates to Its Siblings
 
 | If you need... | Consult | Why |
 |----------------|---------|-----|
-| What the atomic symbols look like | **Symbology** (symbology/symbol-map.md) | Symbology defines the drawing primitives that Lexicon entries compose |
+| What the primitives look like | **Symbology** (symbology/symbol-map.md) | Symbology defines the primitives that the records compose |
 | Rules for valid combinations | **Syntax** (syntax-dictionary.md) | Syntax defines which compositions are well-formed |
-| Why meanings emerge from geometry | **Grammar** (grammar-book.md) | Grammar provides the semantic theory; Lexicon records the results |
-| Synonyms and related meanings | **Thesaurus** (thesaurus/thesaurus.md) | Thesaurus maps relationships between the entries defined here |
-| Practical writing and reading | **Writer's Companion** (writing-system/writers-companion.md) | How to draw and parse Lexicon entries on paper |
-| Stability criteria for compounds | **Glyph Composition** (composition/glyph-composition.md) | When compound constructions earn canonical status |
+| How meaning emerges from geometry | **Grammar** (grammar-book.md) | Grammar reads relationships; the Lexicon records the results |
+| Neighbouring constructions | **Thesaurus** (thesaurus/thesaurus.md) | The Thesaurus maps the categories around the records written here |
+| Practical writing and reading | **Writer's Companion** (writing-system/writers-companion.md) | How to draw and parse these constructions on paper |
+| Stability of compounds | **Composition** (composition/glyph-composition.md) | When compound constructions settle into units |
 
-> **This document is normative.** Where Symbology, Grammar, or Thesaurus provide constructions with natural-language labels (e.g., "Truth = ○{•}"), those are illustrative. Only entries in this Lexicon with tier justifications (T1/T2/T3) are canonical. See §8.3 for what is excluded and why.
+> Records are written from the definitions. Where Symbology, Grammar or Thesaurus write a compound
+> construction, it is a point of the same space; §8.3 points to those constructions.
+
+### Settings
+
+- **Keys:** scheme 1 at stepping 24 (ratios at 1/24, angles at 3.75°), computed from the
+  construction string given beside each key; see [the ontology](../../ONTOLOGY.md) under Keys.
+- **Chosen settings of the generic records:** the Angle at an opening of 90°, the Curve at a rise of
+  1, the Wave with two lobes, rise 1, hand −1, the Enclosure as the Circle. Any other setting gives
+  a neighbouring key in the same category.
 
 ---
 
-## 0. WHAT THIS DOCUMENT IS AND IS NOT
+## 0. WHAT THIS DOCUMENT IS
 
-### 0.1 The Problem
+### 0.1 Where the records come from
 
-The four other siblings — Symbology, Syntax, Grammar, Thesaurus — kept leaking definitions. The Symbology catalogued ~50 compound constructions with assigned meanings ("Truth = ○{•}"). The Thesaurus provided ~16 canonical definitions dressed as synonym tables. The Grammar gave worked examples that were really lexicon entries ("Democracy," "Evolution").
+The sibling documents write compound constructions as they need them: Symbology §V writes about
+fifty, the Thesaurus about sixteen in its tables of neighbours, the Grammar its worked
+constructions (Grammar §VII). This document gathers the constructions the definitions single out
+into one place and gives each a record.
 
-These entries had no home. They accumulated wherever they fit. This document gives them a home — and, more importantly, subjects them to rigor.
+### 0.2 What this is
 
-### 0.2 What This Is
+A **lexicon**: records of constructions, each with its structural description, its Σ_UL
+expression, its key where the generator builds it, the definitions it uses and what it produces.
 
-A **lexicon**: a catalogue of compound constructions with their structural descriptions, Σ_UL expressions, justification tiers, and optional natural-language annotations.
+It is organized by **constructive level** (§0.7), the construction steps a record needs, not
+alphabetically. The construction IS the entry, and its key is the entry's name.
 
-It is organized by **constructive level** (see §0.7) — defined by the geometric construction steps required — not alphabetically. The construction IS the entry. The natural-language word is a convenience label, not a primary key.
+### 0.3 What this is not
 
-### 0.3 What This Is Not
+- Not a dictionary of words. There is no entry for "cat" or "table".
+- Not a list of the space. The space is generated without end; this lexicon writes out the
+  constructions the definitions single out from the continuous families around them.
+- Not a gate. A construction with no record here is read geometrically, by the Writing System
+  reading procedure. The lexicon does not gatekeep meaning.
 
-- Not a dictionary in the natural-language sense. There is no entry for "cat" or "table."
-- Not exhaustive. UL is infinitely generative — you can always compose more complex constructions. This lexicon contains the constructions that are **structurally distinguished** from the infinite alternatives.
-- Not authority. A reader encountering a construction not in this lexicon should analyze it geometrically (per the Writing System reading procedure). The lexicon does not gatekeep meaning.
+### 0.4 What singles a record out
 
-### 0.4 The Justification Tiers
+Each record names the definitions it uses and what singles its construction out of the
+neighbouring constructions: a uniqueness (the one construction with zero features, the one angle
+that reverses direction), an extreme of a continuous setting (the polygon with fewest sides, the
+closed run with the largest symmetry group), or a pattern the operations of Σ_UL produce.
 
-Every entry carries one of three tier labels:
+### 0.5 How Records Are Structured
 
-| Tier | Name | Criterion | Example |
-|------|------|-----------|---------|
-| **T1** | **Geometrically Forced** | There is exactly one construction with these structural properties. It is a theorem, not a choice. The meaning follows necessarily from the geometry. | The Void (∅) — the unique construction with zero primitives |
-| **T2** | **Structurally Distinguished** | The construction occupies an extremal, minimal, or maximally symmetric position in the space of possible constructions. It is motivated and canonical, but not the only possible construction at its complexity level. | ○{•} — the highest-symmetry enclosure containing the simplest entity. Distinguished, but other single-entity enclosures exist (△{•}, □{•}). |
-| **T3** | **Conventional** | The construction is one of multiple reasonable options for expressing the intended structure. It is a design decision, not a geometric fact. Included where a standard referent is useful for communication. | "Democracy" — one of many possible compound constructions for participatory governance |
+Each record gives:
 
-**Honest accounting:** Tier 1 is mathematics. Tier 2 is motivated mathematics. Tier 3 is engineering. All three are legitimate, but confusing them is not.
-
-### 0.5 How Entries Are Structured
-
-Each entry provides:
-
-1. **Construction** — the geometric description (what you draw)
-2. **Σ_UL⁺** — the formal algebraic expression using the composition operations on sorts, OR "—" when the construction has no clean single-term Σ_UL⁺ expression (see §0.8)
-3. **Geometric** — *(only when Σ_UL is "—")* the geometric characterization that stands in place of a formal expression
-4. **Tier** — T1, T2, or T3
-5. **Justification** — why this construction, at this tier
-6. **Labels** — optional natural-language annotations (in italics, to mark them as commentary)
+1. **Construction**: the geometric description (what you draw)
+2. **Σ_UL⁺**: the formal algebraic expression using the composition operations on sorts, OR "—"
+   when the construction has no clean single-term Σ_UL⁺ expression (see §0.8)
+3. **Geometric**: *(only when Σ_UL is "—")* the geometric characterization that stands in place of
+   a formal expression
+4. **Key**: where the generator builds the construction, its key and construction string
+5. **Definitions used**: what singles this construction out
+6. **What it produces**: what its relationships produce, in the terms of the ontology's table of
+   meaning
 
 ### 0.6 The Governing Principle
 
-> **A construction's meaning IS its geometry.**
+> **A construction's meaning is what its geometry and its relationships produce.**
 >
-> ○{•} does not "mean" Truth. It IS "the maximally symmetric bounded region containing the minimal existence." If a human culture associates that structure with their word for truth — or purity, or God, or unity, or the number one — that is a grounding decision external to UL. The lexicon records the geometry. The labels are gifts to the reader, not claims about the world.
+> ○{•} is a Circle, the closed run with the largest symmetry group, holding a single point: one
+> region, one location inside it, and no turn or mirror about the centre that changes it. Words
+> people set beside such a construction belong to the lore. The lexicon records the geometry and
+> what it produces.
 
 ### 0.7 Constructive Level Definitions
 
-Entries are organized by **constructive level** — the minimum number of geometric construction steps required to produce the construction from the empty glyph space.
+Records are organized by **constructive level**: the fewest geometric construction steps that
+produce the construction from the empty symbol disc.
 
 | Level | Name | Definition | Examples |
 |-------|------|------------|----------|
-| **0** | Pre-Constructive | Zero primitives applied. The glyph space before any construction. | Void |
-| **1** | Atomic Carriers | Exactly one instance of one of the 5 geometric primitives (as a generic class, not parameterized). | Single point, single line, single angle (generic), single curve (generic), single empty enclosure |
-| **2** | Distinguished Parameters and Single Operations | A single primitive with a specific parameter value that is structurally forced or distinguished, OR a single Σ_UL operation applied to atomic inputs. | 0° angle, 90° angle, circular enclosure, modify_entity, modify_relation |
-| **3** | Two-Primitive Combinations | Two distinct primitives combined in a single construction. | Point in circle (○{•}), point in triangle (△{•}), unbounded ray (•→) |
-| **4** | Multi-Primitive Compositions | Three or more primitives, or two or more operations, combined. | Trinity (△{•,•,•}), concept-to-concept (○──○), self-nesting (○{○{...}}) |
-| **5+** | Higher Compositions | Constructions requiring complex setup of multiple primitives and operations. | Conjunction (overlapping frames), quantification (scaled entity in frame) |
+| **0** | Pre-Constructive | Zero primitives placed. The symbol disc before any construction. | The empty surface |
+| **1** | Atomic Carriers | Exactly one instance of one of the six primitives (as a generic class, not parameterized). | Single point, line, angle (generic), curve (generic), wave (generic), empty enclosure |
+| **2** | Distinguished Parameters and Single Operations | One primitive with a specific parameter value the definitions single out, OR one Σ_UL operation applied to atomic inputs. | 0° angle, 90° angle, circular enclosure, modify_entity, modify_relation |
+| **3** | Two-Primitive Combinations | Two distinct primitives combined in one construction. | Point in circle (○{•}), point in triangle (△{•}), unbounded ray (•→) |
+| **4** | Multi-Primitive Compositions | Three or more primitives, or two or more operations, combined. | Three points in a triangle (△{•,•,•}), circle-to-circle (○──○), self-nesting (○{○{...}}) |
+| **5+** | Higher Compositions | Constructions that set up several primitives and operations together. | Conjunction (overlapping frames), quantification (scaled entity in frame) |
 
-**Note:** The construction space is a partial order (a DAG), not a linear sequence. Items at the same level are not necessarily comparable. Level assignment reflects minimum construction steps, not unique ranking.
+**Note:** the construction space is a partial order (a DAG), not a linear sequence. Records at the
+same level are not necessarily comparable. A level gives the fewest construction steps, not a
+unique rank.
 
 ### 0.8 On Geometric vs. Algebraic Expressions
 
-The geometric system **G**  and the algebraic signature **Σ_UL** (§1.5) are different algebras connected by a structure-preserving homomorphism. They are NOT identical. This has consequences for lexicon entries:
+The geometric system **G** and the algebraic signature **Σ_UL** are different algebras joined by a
+structure-preserving homomorphism. They are NOT identical. This shapes the records:
 
-- **Some geometric constructions have clean Σ_UL expressions.** Example: two entities connected by a directed relation = `predicate(e₁, r, e₂) → a`. These entries carry a **Σ_UL** expression.
+- **Some geometric constructions have clean Σ_UL expressions.** Example: two entities joined by a
+  directed relation = `predicate(e₁, r, e₂) → a`. These records carry a **Σ_UL** expression.
 
-- **Some geometric constructions have no single Σ_UL term.** Example: the specific *shape* of an enclosure boundary (triangle vs. circle) is a continuous geometric property. It enters Σ_UL indirectly through the modifier sort (via `abstract()`), but the shape itself is geometric data, not an algebraic term. These entries carry **Σ_UL: —** with a **Geometric** explanation.
+- **Some geometric constructions have no single Σ_UL term.** Example: the specific *shape* of an
+  enclosure's boundary (triangle or circle) is a continuous geometric property. It enters Σ_UL
+  indirectly through the modifier sort (via `abstract()`), but the shape itself is geometric data,
+  not an algebraic term. These records carry **Σ_UL: —** with a **Geometric** description.
 
-- **Some geometric constructions realize multiple sort-distinct operations.** Example: 180° rotation is ONE geometric angle but realizes THREE algebraically distinct operations on THREE different sorts (see §3.1.3). The lexicon entry must distinguish these carefully.
+- **Some geometric constructions realize several sort-distinct operations.** Example: the 180°
+  rotation is ONE geometric angle and realizes THREE algebraically distinct operations on THREE
+  different sorts (see §3.1.3). The record keeps them apart.
 
-But the embedding may require multiple operations and parameter choices — not every geometric form maps to a single algebraic term.
+The embedding may need several operations and parameter choices: not every geometric form maps to a
+single algebraic term.
 
 ---
 
 ## 1. CONSTRUCTIVE LEVEL 0 — Pre-Constructive
 
-There is exactly one construction at Level 0.
+Level 0 holds one construction.
 
-### 1.1 The Void
+### 1.1 The Empty Surface
 
 | | |
 |---|---|
-| **Construction** | (empty glyph space) |
+| **Construction** | (the empty symbol disc) |
 | **Symbol** | Ø |
-| **Σ_UL** | — (pre-linguistic; the null element) |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | Before any primitive is applied, the glyph space is empty. This is the unique construction with zero components. Every formal system requires a null element. ∅ in set theory, 0 in arithmetic, silence in music. |
-| **Labels** | *Void, Silence, Nothing, Absence, The Undifferentiated* |
+| **Σ_UL** | — (before any operation; the null element) |
+| **Definitions used** | Before any primitive is placed, the symbol disc is empty. This is the one construction with zero components. Every formal system has a null element: ∅ in set theory, 0 in arithmetic, silence in music. |
+| **What it produces** | the ground every construction starts from |
 
 ---
 
 ## 2. CONSTRUCTIVE LEVEL 1 — Atomic Carriers
 
-There are exactly 5 classes of construction at Level 1, corresponding to the 5 geometric primitives. Within each class, we list the generic (unparameterized) form. One additional entry (Ray) captures the concept of oriented line.
+Level 1 holds one class of construction for each of the six primitives, each in its generic,
+unparameterized form, and one further record (the ray, §2.3) for the run whose ends differ.
 
 ### 2.1 Single Point
 
 | | |
 |---|---|
-| **Construction** | A single point in the glyph space: • |
+| **Construction** | A single point in the symbol disc: • |
 | **Σ_UL** | e₁ (an atomic entity) |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | The unique construction consisting of exactly one instance of the simplest primitive. Point is Existence ((retired grounding argument), (retired foundations) §4.5). A single point is the minimum act of meaning: asserting that something IS. |
-| **Labels** | *Existence, Being, Something, "This is"* |
+| **Key** | `1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C2` (`v1 n24 z1 t0 \| dot()*0`) |
+| **Definitions used** | Point: a location with no extent. The one construction made of exactly one instance of the simplest primitive. |
+| **What it produces** | one location; every turn and mirror about it leave it unchanged |
 
 ### 2.2 Single Line Segment
 
 | | |
 |---|---|
-| **Construction** | Two points connected by a straight segment: •──• |
+| **Construction** | Two points joined by a straight segment: •──• |
 | **Σ_UL** | predicate(e₁, r, e₂) → a (the minimal assertion: subject + relation + object) |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | A line requires exactly two points (Euclid Postulate 1). This is the unique minimal construction that introduces Relation. It is the simplest possible statement — two things connected. Line is Relation ((retired grounding argument)). This entry is also the geometric realization of the `predicate` operation — the most fundamental of the 13 Σ_UL operations. |
-| **Labels** | *Relation, Connection, "This relates to that"* |
+| **Key** | `1.24-K6LVDV-V2C795-J56LT859-7TNP-92V6-K8KT8V` (`v1 n24 z1 t0 \| seg() + dot()@0,0*0 + dot()@1,0*0`); the bare run is the Line, `1.24-67T578-V7P5JP-TX9TKDJN-C2XL-69JP-LTNDJL` |
+| **Definitions used** | Line: a straight run between two ends. A line joins exactly two points (Euclid Postulate 1). The minimal construction that joins two entities. It is the geometric realization of `predicate`, the operation every assertion begins from. |
+| **What it produces** | contact between two locations; a length |
 
 ### 2.3 Single Directed Line (Ray)
 
 | | |
 |---|---|
-| **Construction** | Two points connected by an arrow: •──→• |
+| **Construction** | Two points joined by an arrow: •──→• |
 | **Σ_UL** | predicate(e₁, r, e₂) → a, where r carries an orientation parameter |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | Given a line, there are exactly two possible orientations (one endpoint to the other). The concept of directed relation is geometrically forced — every asymmetric relation must pick a direction. But a specific direction choice is a selection from two equally valid options, not a geometric theorem. The ray is structurally distinguished as the minimal directed connection, occupying a canonical position between undirected line and fully parameterized relation. |
-| **Labels** | *Action, Causation, "This acts on that"* |
+| **Definitions used** | A line has exactly two orientations (from one endpoint to the other). Every asymmetric relation picks one of them; a particular ray is one of two equivalent choices. The ray is the minimal directed connection, between the undirected line and the fully parameterized relation. |
+| **What it produces** | direction: the run's two ends differ |
 
 ### 2.4 Single Angle
 
@@ -152,11 +183,12 @@ There are exactly 5 classes of construction at Level 1, corresponding to the 5 g
 |---|---|
 | **Construction** | Two rays sharing a vertex, with angle θ between them |
 | **Σ_UL** | modify_relation(m, r) → r', where m is parameterized by θ |
-| **Tier** | T1 (as a class) — Geometrically Forced |
-| **Justification** | An angle requires exactly two lines meeting at a point (Euclid Definition 8). The angle is the unique way to introduce Quality — the character of a relationship. Angle is Quality ((retired grounding argument)). The specific angle value θ parameterizes a continuous spectrum of quality. |
-| **Labels** | *Quality, Character, Manner, "Relates in this way"* |
+| **Key** | at the chosen opening of 90°: `1.24-67T578-LVJX5J-X7JCTNVT-TXD9-7CTT-T7KN6X` (`v1 n24 z1 t90 \| lobe.angled(opening=90)`) |
+| **Definitions used** | Angle: two straight runs joined at one corner (Euclid Definition 8). All of its turning sits at the corner. The value θ parameterizes a continuous family. |
+| **What it produces** | the opening between two runs, continuous in θ |
 
-**The distinguished values within this continuous spectrum are listed at Level 2 (§3.1), since each requires a specific geometric configuration.**
+**The values the definitions single out on this continuous opening are listed at Level 2 (§3.1),
+since each is a specific geometric configuration.**
 
 ### 2.5 Single Curve
 
@@ -164,43 +196,63 @@ There are exactly 5 classes of construction at Level 1, corresponding to the 5 g
 |---|---|
 | **Construction** | A non-straight continuous path between two points: • ⌒ • |
 | **Σ_UL** | — (the curvature profile κ(s) is geometric data, not an algebraic term; see §0.8) |
-| **Geometric** | A relation whose direction changes continuously along its length. The curvature κ(s) parameterizes the rate of change at each point. |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | A curve is the unique primitive that introduces continuously varying direction. Where a line holds constant direction, a curve changes it. This is Process — the geometric basis of becoming, change, transformation. Curve is Process ((retired grounding argument)). |
-| **Labels** | *Process, Change, Becoming, Transformation, "This becomes that through continuous change"* |
+| **Geometric** | A relation whose direction changes continuously along its length. The curvature κ(s) gives the rate of change at each point. |
+| **Key** | at the chosen rise of 1: `1.24-67T578-L68NPX-CKPDDTCC-C7KD-VKPL-6L92P6` (`v1 n24 z1 t90 \| lobe.curved(rise=1)`) |
+| **Definitions used** | Curve: a run turning smoothly one way. Where a line holds its direction constant, a curve changes it, continuously and to one side. |
+| **What it produces** | turning spread along a run; a rate of turning |
 
 ### 2.6 Single Enclosure (Empty)
 
 | | |
 |---|---|
 | **Construction** | A closed boundary with nothing inside |
-| **Σ_UL** | — (a boundary with empty interior; the closed-curve property is geometric) |
+| **Σ_UL** | — (a boundary with an empty interior; the closed-curve property is geometric) |
 | **Geometric** | A closed curve partitioning the plane into interior and exterior (Jordan Curve Theorem). The interior is empty. |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | An enclosure requires a closed curve (Jordan Curve Theorem: partitions the plane into interior and exterior). The empty enclosure is the unique construction that introduces Concept without yet instantiating it. It is a definition with nothing defined — a category with no members. Enclosure is Concept ((retired grounding argument)). |
-| **Labels** | *Empty concept, Null set, Category without members, Potential* |
+| **Key** | as the Circle, its ideal: `1.24-CP9C7K-2PTP82-P686NJP8-5D2L-C9DK-TX6XXJ` (`v1 n24 z1 t0 \| ell(ratio=1)`) |
+| **Definitions used** | Enclosure: a run that closes on itself, separating inside from outside. By the Jordan Curve Theorem a simple closed curve partitions the plane. The empty enclosure separates an inside before anything is placed in it. |
+| **What it produces** | inside and outside: two regions, and the standing *inside* ready for contents |
 
-**The specific shapes of enclosure (△, □, ⬠, ⬡, ○) are classified at Level 2 (§3.2), since each requires a specific boundary configuration.**
+**The specific enclosure shapes (△, □, ⬠, ⬡, ○) are at Level 2 (§3.2), since each is a specific
+boundary configuration.**
+
+### 2.7 Single Wave
+
+| | |
+|---|---|
+| **Construction** | A run whose turning alternates side to side: ~ |
+| **Σ_UL** | — (the alternating curvature is a geometric property; see §0.8) |
+| **Geometric** | A run whose curvature changes sign along its length, lobe by lobe. |
+| **Key** | at the chosen two lobes, rise 1, hand −1: `1.24-67T578-X7DNJP-T5TLKLV6-8872-2VKK-99667V` (`v1 n24 z1 t0 \| wave.curved(hand=-1,lobes=2,rise=1,slant=0)`) |
+| **Definitions used** | Wave: a run whose smooth turning alternates side to side. With an even number of lobes, as at the chosen two, a half-turn leaves it unchanged and its mirror differs; with an odd number, a mirror through the middle lobe leaves it unchanged. |
+| **What it produces** | alternation; repetition along a run (the number of lobes); handedness, at an even number of lobes |
+
+**The sine wave, the Wave the definitions single out by its harmonic content, is at Level 2
+(§3.3.3).**
 
 ---
 
 ## 3. CONSTRUCTIVE LEVEL 2 — Distinguished Parameters and Single Operations
 
-These are constructions that fix a specific parameter value within a Level 1 primitive's continuous spectrum, or that apply a single Σ_UL operation to atomic inputs. Each is included because its parameter value occupies a structurally singular or extremal position.
+These constructions fix a specific value on a Level 1 primitive's continuous setting, or apply one
+Σ_UL operation to atomic inputs. Each value sits at a singular or extremal position of its setting.
 
 ### 3.1 Distinguished Angles
 
-These are the angles whose geometric properties are structurally unique — they occupy singular or extremal positions in the angular spectrum. For each, we give the geometric property that forces the distinction.
+These are the angles whose geometric properties are unique on the angular continuum. For each, the
+record gives the property that singles it out.
 
-#### 3.1.1 — θ = 0° (Coincidence)
+At openings of 60°, 90° and 120° the keys share the structure block `1.24-67T578-LVJX5J` (one run
+with one corner) and part at the scale block, where the opening is written.
+
+#### 3.1.1 — θ = 0° (Coinciding runs)
 
 | | |
 |---|---|
 | **Construction** | Two rays from the same vertex, pointing in the same direction |
 | **Σ_UL** | modify_relation(m₀, r) → r, where m₀ is the identity modifier |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | The unique angle at which two relations become indistinguishable — zero inclination. This is the only angle that acts as an identity element under composition. Geometrically: parallelism/coincidence. |
-| **Labels** | *Identity, Agreement, Equivalence, Sameness, "is the same as"* |
+| **Key** | next construction to add: the angled run at zero opening |
+| **Definitions used** | The unique angle at which two relations lie along one another: zero inclination. The only angle that acts as an identity element under composition. Geometrically: parallel directions, coinciding runs. |
+| **What it produces** | one shared direction |
 
 #### 3.1.2 — θ = 90° (Perpendicularity)
 
@@ -208,39 +260,43 @@ These are the angles whose geometric properties are structurally unique — they
 |---|---|
 | **Construction** | Two rays from the same vertex, at right angles |
 | **Σ_UL** | modify_relation(m₉₀, r) → r', where the dot product r·r' = 0 |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | The unique angle at which two directions are maximally independent in Euclidean geometry (dot product = 0, zero projection). This is not one distinction among many — it is THE structural definition of independence. Euclid Postulate 4: all right angles are equal. |
-| **Labels** | *Independence, Orthogonality, "has nothing to do with", "and" without interaction* |
+| **Key** | `1.24-67T578-LVJX5J-X7JCTNVT-TXD9-7CTT-T7KN6X` (the Angle of §2.4 at its chosen opening) |
+| **Definitions used** | The unique angle at which two directions have zero projection on each other in Euclidean geometry (dot product = 0). This is the definition of orthogonality. Euclid Postulate 4: all right angles are equal. |
+| **What it produces** | orthogonality: a run at 90° has no component along the other |
 
-#### 3.1.3 — θ = 180° (Opposition)
+#### 3.1.3 — θ = 180° (Opposite directions)
 
 | | |
 |---|---|
 | **Construction** | Two rays from the same vertex, pointing in opposite directions |
 | **Σ_UL** | modify_relation(m₁₈₀, r) → r' (as an angular modifier applied to a relation) |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | The unique angle at which a relation reverses direction. 180° is the only non-trivial involution in the angle group: applying it twice returns to the starting direction. This self-inverse property is what makes 180° structurally singular. |
-| **Labels** | *Opposition, Reversal, Inversion, "the opposite direction"* |
+| **Key** | `1.24-67T578-V7P5JP-TX9TKDJN-C2XL-69JP-LTNDJL` (`lobe.angled(opening=180)` reads back to `v1 n24 z1 t0 \| seg()`): the Line's key in every block |
+| **Definitions used** | The unique angle at which a relation reverses direction. 180° is the only non-trivial involution in the rotation group: applied twice, it returns to the starting direction. |
+| **What it produces** | the reverse direction; the two runs form one straight run, so the opened-out angle is the Line |
 
-> **Sort Disambiguation (see §0.8).** The 180° angle is ONE geometric object but realizes THREE algebraically distinct operations on THREE different Σ_UL sorts:
+> **Sort disambiguation (see §0.8).** The 180° angle is ONE geometric object and realizes THREE
+> algebraically distinct operations on THREE different Σ_UL sorts:
 >
 > | Operation | Signature | What it does |
 > |-----------|-----------|-------------|
-> | `modify_relation(m₁₈₀, r)` | m × r → r | Applies the 180° modifier to a relation — changes its angular quality |
-> | `invert(r)` | r → r | Reverses a directed relation — swaps source and target |
-> | `negate(a)` | a → a | Negates an assertion — logical complement |
+> | `modify_relation(m₁₈₀, r)` | m × r → r | Applies the 180° modifier to a relation: changes its angle |
+> | `invert(r)` | r → r | Reverses a directed relation: swaps source and target |
+> | `negate(a)` | a → a | Negates an assertion: the logical complement |
 >
-> These are sort-distinct: `modify_relation` takes a Modifier and a Relation, `invert` takes a Relation alone, `negate` takes an Assertion. In the geometric algebra G, all three collapse to "180° rotation applied at the appropriate level." In Σ_UL, they are three separate primitives. The lexicon entry is for the *geometric angle* — the individual operations have their own entries at §6.6 (`invert`) and §5.6 (`negate`).
+> They are sort-distinct: `modify_relation` takes a Modifier and a Relation, `invert` takes a
+> Relation alone, `negate` takes an Assertion. In the geometric algebra G, all three are "180°
+> rotation applied at the appropriate level". In Σ_UL, they are three separate operations. This
+> record is for the *geometric angle*; the operations have their own records at §6.6 (`invert`) and
+> §5.6 (`negate`).
 
 #### 3.1.4 — θ = 360° (Full Rotation)
 
 | | |
 |---|---|
 | **Construction** | A ray rotated fully back to its starting direction |
-| **Σ_UL** | modify_relation(m₃₆₀, r) → r, where m₃₆₀ is the identity transformation via cycle |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | The unique angle at which rotation returns to the starting direction. Unlike 0° (which is the identity achieved by doing nothing), 360° is the identity achieved by completing a full cycle. These are topologically distinct — the winding number is 0 vs. 1. |
-| **Labels** | *Completion, Return, Full cycle, Closure, "comes back to the beginning"* |
+| **Σ_UL** | modify_relation(m₃₆₀, r) → r, where m₃₆₀ is the identity transformation via a cycle |
+| **Definitions used** | The unique angle at which rotation returns to its starting direction. 0° is the identity reached by doing nothing; 360° is the identity reached by completing a full cycle. They are topologically distinct: winding number 0 against 1. |
+| **What it produces** | a full cycle: winding number 1 |
 
 #### 3.1.5 — θ = 60° (Equilateral Angle)
 
@@ -248,9 +304,9 @@ These are the angles whose geometric properties are structurally unique — they
 |---|---|
 | **Construction** | Two rays from the same vertex, at 60° |
 | **Σ_UL** | modify_relation(m₆₀, r) → r' |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | 60° = π/3 is the interior angle of the equilateral triangle — the polygon where all angles and all sides are equal. It is the minimal equal partition of 180° (into three equal parts). This gives it the property of maximal balance among the minimum number of parts. It is distinguished but not forced: 72° (regular pentagon) and 45° (square bisector) are also structurally notable. |
-| **Labels** | *Harmony, Balance, Equal partnership, "relates in perfect balance"* |
+| **Key** | `1.24-67T578-LVJX5J-859P7NNK-872C-D78T-CNJJ86` (`v1 n24 z1 t90 \| lobe.angled(opening=60)`) |
+| **Definitions used** | 60° = π/3 is the interior angle of the equilateral triangle, the polygon whose angles and sides are all equal. It divides 180° into three equal parts. Neighbouring landmarks on the same continuum: 72° (regular pentagon) and 45° (half a right angle, the square's bisector). |
+| **What it produces** | three such corners close a triangle with equal sides; six fill the full turn |
 
 #### 3.1.6 — θ = 120° (Hexagonal Interior Angle)
 
@@ -258,13 +314,17 @@ These are the angles whose geometric properties are structurally unique — they
 |---|---|
 | **Construction** | Two rays from the same vertex, at 120° |
 | **Σ_UL** | modify_relation(m₁₂₀, r) → r' |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | 120° is the interior angle of the regular hexagon, the polygon that achieves optimal circle-packing (filling the plane with equal circles). This gives hexagonal geometry its association with efficiency and tessellation. Also: 120° = 180° − 60°, the supplement of the harmony angle. It is the angle at which three relations can meet at a point with equal spacing around it (3 × 120° = 360°). |
-| **Labels** | *Efficiency, Complementarity, Optimal distribution, "fills the space"* |
+| **Key** | `1.24-67T578-LVJX5J-TT7TL782-JKL9-KXND-N9DK88` (`v1 n24 z1 t90 \| lobe.angled(opening=120)`) |
+| **Definitions used** | 120° is the interior angle of the regular hexagon, the cell of the hexagonal tiling; equal circles with their centres on the hexagonal lattice pack the plane most densely. 120° = 180° − 60°, the supplement of the equilateral angle. It is the angle at which three relations meet at a point with equal spacing around it (3 × 120° = 360°). |
+| **What it produces** | three runs dividing the full turn equally; the hexagonal tiling |
 
 ### 3.2 Distinguished Enclosure Shapes
 
-The shape of a closed boundary determines the symmetry group of the enclosure. The Erlangen Program (Klein, 1872) establishes that a geometric object IS its symmetry group. So the enclosure classification is not arbitrary — it follows from the structural hierarchy of symmetry.
+The shape of a closed boundary sets the symmetry group of the enclosure. The Erlangen Program
+(Klein, 1872) characterizes a geometric object by its symmetry group, so the enclosure shapes order
+by the hierarchy of their symmetry groups.
+
+The triangle, square and circle keys share the connectivity block `1.24-CP9C7K`: one closed run.
 
 #### 3.2.1 — Triangle (△)
 
@@ -273,9 +333,9 @@ The shape of a closed boundary determines the symmetry group of the enclosure. T
 | **Construction** | 3-sided closed polygon |
 | **Symmetry** | D₃ (dihedral group, order 6) |
 | **Σ_UL** | — (boundary shape is geometric; enters Σ_UL via the modifier sort through `abstract()`; see §0.8) |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | The triangle is the minimum polygon (fewest sides that can enclose area). There is no 2-sided polygon in Euclidean geometry. 3 is the structural minimum. Therefore the triangle is the unique minimum-complexity enclosure. Minimum polygon = minimum complete structure = fundamental/atomic/irreducible. |
-| **Labels** | *Fundamental, Atomic, Irreducible, Basic, "the simplest kind of"* |
+| **Key** | equilateral: `1.24-CP9C7K-KPLC7L-2CV8P65V-CL5J-CLXN-7L966D` (`v1 n24 z1 t90 \| lobe.angled(closed,opening=60)`) |
+| **Definitions used** | The triangle is the polygon with the fewest sides that encloses area. There is no 2-sided polygon in Euclidean geometry; 3 is the minimum. |
+| **What it produces** | one region; three corners; three turns and three mirrors leave the equilateral triangle unchanged |
 
 #### 3.2.2 — Square (□)
 
@@ -284,9 +344,9 @@ The shape of a closed boundary determines the symmetry group of the enclosure. T
 | **Construction** | 4-sided closed polygon with equal sides and right angles |
 | **Symmetry** | D₄ (dihedral group, order 8) |
 | **Σ_UL** | — (boundary shape is geometric; enters Σ_UL via the modifier sort through `abstract()`; see §0.8) |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | The square is the unique regular polygon that tessellates the Euclidean plane by itself with only translations (not rotations). This gives it the property of systematic, ordered coverage. It is distinguished among 4-sided polygons but the step from 3 to 4 sides is not uniquely forced — any polygon with more sides is also possible. |
-| **Labels** | *Structural, Systematic, Ordered, "the organized kind of"* |
+| **Key** | `1.24-CP9C7K-5PX87V-7N7D687K-5VT9-DP7K-NC5K88` (`v1 n24 z1 t90 \| lobe.flat(closed,rise=2,roundness=0)`) |
+| **Definitions used** | The square is one of the three regular polygons that tile the Euclidean plane (with the triangle and the hexagon), and one of the two whose translated copies alone tile it (with the hexagon). Four squares meet at each corner at 90°, so its tiling runs along two perpendicular directions. Every polygon with more sides is in the space too. |
+| **What it produces** | one region; four right corners; four turns and four mirrors leave it unchanged |
 
 #### 3.2.3 — Pentagon (⬠)
 
@@ -295,9 +355,9 @@ The shape of a closed boundary determines the symmetry group of the enclosure. T
 | **Construction** | 5-sided closed polygon |
 | **Symmetry** | D₅ (dihedral group, order 10) |
 | **Σ_UL** | — (boundary shape is geometric; enters Σ_UL via the modifier sort through `abstract()`; see §0.8) |
-| **Tier** | T3 — Conventional |
-| **Justification** | The pentagon's diagonals divide in the golden ratio φ = (1+√5)/2, which appears in biological growth patterns (phyllotaxis, shell spirals). The association of pentagon with "living" or "organic" is based on this φ-connection, which is empirically motivated but not geometrically forced. Other polygons also appear in biology. |
-| **Labels** | *Organic, Living, Self-similar, Growth-related — convention based on golden-ratio association* |
+| **Key** | next construction to add: one closed run with five equal corners |
+| **Definitions used** | The regular pentagon's diagonals divide one another in the golden ratio φ = (1+√5)/2. φ also appears in biological growth patterns (phyllotaxis, shell spirals). |
+| **What it produces** | one region; five corners; five turns and five mirrors leave it unchanged; the ratio φ between diagonal and side |
 
 #### 3.2.4 — Hexagon (⬡)
 
@@ -306,142 +366,147 @@ The shape of a closed boundary determines the symmetry group of the enclosure. T
 | **Construction** | 6-sided closed polygon |
 | **Symmetry** | D₆ (dihedral group, order 12) |
 | **Σ_UL** | — (boundary shape is geometric; enters Σ_UL via the modifier sort through `abstract()`; see §0.8) |
-| **Tier** | T3 — Conventional |
-| **Justification** | The hexagon achieves optimal circle-packing (honeycomb conjecture, proven Hales 2001). The association with "network" or "community" is based on this packing optimality — the most efficient way to fill a plane with equal bounded regions. Empirically motivated (beehives, basalt columns) but the semantic label is not forced. |
-| **Labels** | *Networked, Communal, Efficient — convention based on optimal packing* |
+| **Key** | next construction to add: one closed run with six equal corners |
+| **Definitions used** | The regular hexagonal tiling divides the plane into equal areas with the least total boundary (the honeycomb conjecture, proved by Hales in 2001), and equal circles centred on the hexagonal lattice pack the plane most densely. The tiling appears in beehives and basalt columns. |
+| **What it produces** | one region; six corners at 120°; six turns and six mirrors leave it unchanged |
 
 #### 3.2.5 — Circle (○)
 
 | | |
 |---|---|
-| **Construction** | Closed curve with constant curvature (all points equidistant from center) |
-| **Symmetry** | SO(2) (continuous rotation group, infinite order) |
+| **Construction** | Closed curve with constant curvature (all points equidistant from the centre) |
+| **Symmetry** | O(2): every rotation (SO(2), the continuous rotation group) and every reflection through the centre; infinite order |
 | **Σ_UL** | — (boundary shape is geometric; enters Σ_UL via the modifier sort through `abstract()`; see §0.8) |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | The circle has the highest symmetry of any planar closed curve — it is invariant under all rotations and all reflections through the center. Maximum symmetry = maximum generality. This is not a convention — it is the definition of "general" in the Erlangen Program: the more transformations leave an object invariant, the more general it is. The circle is the unique maximum of this hierarchy. |
-| **Labels** | *Universal, Complete, Abstract, Total, "the most general kind of"* |
+| **Key** | `1.24-CP9C7K-2PTP82-P686NJP8-5D2L-C9DK-TX6XXJ` (`v1 n24 z1 t0 \| ell(ratio=1)`) |
+| **Definitions used** | The circle has the highest symmetry of any planar closed curve: it is invariant under all rotations and all reflections through its centre. In the Erlangen Program the more transformations leave an object invariant, the more general it is, and the circle is the unique maximum of that ordering. It is the Enclosure's ideal. |
+| **What it produces** | one region; no turn or mirror changes it, so it carries no orientation |
 
-#### 3.2.6 — Circle Enclosing Void — ○{Ø}
+#### 3.2.6 — Circle Enclosing the Empty Surface — ○{Ø}
 
 | | |
 |---|---|
-| **Construction** | A circle enclosing nothing (empty interior, consciously constructed) |
+| **Construction** | A circle enclosing nothing (an empty interior, drawn on purpose) |
 | **Σ_UL** | — (combines a specific enclosure shape with empty content; no single Σ_UL term; see §0.8) |
-| **Geometric** | Maximum-symmetry boundary (○, SO(2)) with null interior. Distinguished from the bare empty enclosure (§2.6) in that a specific shape has been chosen, and from the bare Void (§1.1) in that a boundary exists. |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | The unique construction that combines maximum-symmetry concept with zero content. A boundary drawn around nothing — a fully general definition of nothing. This is distinct from the bare Void (Ø, §1.1): the Void is the absence of construction; ○{Ø} is the CONSTRUCTION of absence. The difference is whether the nothingness is bounded. Ø = "there is nothing." ○{Ø} = "there is a concept, and it is: nothing." |
-| **Labels** | *The concept of nothing, Empty set (as a concept), Defined absence, Zero (as distinguished from Nothing)* |
+| **Geometric** | Maximum-symmetry boundary (○, O(2)) with a null interior. It differs from the bare empty enclosure (§2.6) in that a specific shape has been chosen, and from the empty surface (§1.1) in that a boundary exists. |
+| **Key** | the Circle's key (§3.2.5): an empty inside adds no feature, so the construction string is the Circle's. The two records read one construction in two roles: a shape, and a boundary drawn around nothing. |
+| **Definitions used** | The construction that combines the maximum-symmetry boundary with zero content. The empty surface is the absence of construction; ○{Ø} is the construction of an absence. What sets them apart is whether the nothing is bounded. |
+| **What it produces** | one empty region, bounded |
 
-### 3.3 Distinguished Curves
+### 3.3 Distinguished Curves and Waves
 
-#### 3.3.1 — Constant Curvature, Closed (Circle as Process)
+#### 3.3.1 — Constant Curvature, Closed (Circle as a Run)
 
 | | |
 |---|---|
-| **Construction** | ○ read as a curve (not as an enclosure) — a closed path with constant curvature κ |
+| **Construction** | ○ read as a curve (not as an enclosure): a closed path with constant curvature κ |
 | **Σ_UL** | — (constant curvature and closure are geometric properties of the relation; see §0.8) |
-| **Geometric** | The unique closed curve with constant curvature. Among all closed curves, the maximally symmetric one (SO(2)). As a process: the unique process that maintains constant rate of change and returns exactly to its starting state. |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | The unique closed curve with constant curvature. Among all closed curves, it is the maximally symmetric one (SO(2)). As a process, it is the unique process that maintains constant rate of change and returns exactly to its starting state. |
-| **Labels** | *Cycle, Self-reference, Return, Completeness-as-process, "returning to where it began"* |
+| **Geometric** | The unique closed curve with constant curvature. Among all closed curves, the maximally symmetric one (O(2)). As a run, the unique one that keeps a constant rate of turning and returns exactly to its starting point. |
+| **Key** | the Circle's key (§3.2.5), read as a run |
+| **Definitions used** | Constant curvature with closure. |
+| **What it produces** | a run that returns to its start: winding number 1, at a constant rate of turning |
 
 #### 3.3.2 — Monotonically Increasing Radius (Spiral)
 
 | | |
 |---|---|
-| **Construction** | 𝒮 — a curve whose distance from a center point monotonically increases |
+| **Construction** | 𝒮: a curve whose distance from a centre point increases monotonically |
 | **Σ_UL** | — (the monotonic radial increase is a geometric property; see §0.8) |
-| **Geometric** | A curve that simultaneously rotates (angular change) and expands (radial increase). The unique curve class that is periodic in angle and monotonic in radius. |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | The spiral is the simplest curve that combines rotation (angular change) with expansion (radial increase). It is the unique curve class that is simultaneously periodic in angle and monotonic in radius. Distinguished among open curves, but not the only expanding curve. |
-| **Labels** | *Growth, Development, Evolution, Unfolding* |
+| **Geometric** | A curve that turns (angular change) and expands (radial increase) at once: periodic in angle and monotonic in radius. |
+| **Key** | at two turns, hand 1: `1.24-67T578-PXK55L-T295PXL5-XX5N-KVL7-8T9KCV` (`v1 n24 z1 t0 \| spiral(hand=1,turns=2)`) |
+| **Definitions used** | The simplest curve that combines rotation with expansion. Other expanding curves sit beside it in the space. |
+| **What it produces** | turning while the distance from the centre grows; a hand (its mirror differs) |
 
 #### 3.3.3 — Periodic Curvature (Sine Wave)
 
 | | |
 |---|---|
-| **Construction** | ~ — a curve whose curvature alternates sign periodically |
+| **Construction** | ~: a Wave whose curvature alternates sign periodically |
 | **Σ_UL** | — (the alternating curvature is a geometric property; see §0.8) |
-| **Geometric** | A curve whose direction oscillates. The simplest periodic function (single Fourier component) with minimal harmonic content. |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | The sine wave is the simplest periodic function (single Fourier component). Among all oscillating curves, it is the one with minimal harmonic content. This makes it the canonical oscillation — distinguished but not unique among periodic curves. |
-| **Labels** | *Rhythm, Oscillation, Alternation, Wave* |
+| **Geometric** | A run whose direction oscillates. The simplest periodic function (a single Fourier component), with the least harmonic content. |
+| **Definitions used** | Among all periodic waves, the sine wave has the least harmonic content; other periodic waves sit beside it in the space. |
+| **What it produces** | alternation at one period: repetition along a run |
 
 ### 3.4 Point-on-Point Constructions
 
-#### 3.4.1 — Coincident Points (•═•)
+#### 3.4.1 — Coinciding Points (•═•)
 
 | | |
 |---|---|
-| **Construction** | Two points placed at the same position, connected by a zero-length relation |
+| **Construction** | Two points placed at the same position, joined by a zero-length relation |
 | **Σ_UL** | predicate(e₁, r₀, e₂) → a, where r₀ has zero length; or modify_relation(m₀, r) with θ = 0° |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | The unique configuration in which two distinct entities occupy the same position. The relation between them has zero length — they are maximally close. This is the geometric realization of identity: two things that are one. |
-| **Labels** | *Identity, "this is that", Self-relation* |
+| **Key** | a construction string writes a feature drawn twice in one place once, so two coinciding points carry the Point's key (§2.1); this record reads the zero-length relation between them |
+| **Definitions used** | The unique configuration in which two distinct entities occupy one position. The relation between them has zero length. This is the geometric realization of identity, x = y. |
+| **What it produces** | distance zero |
 
 ### 3.5 Generic Modification Operations
 
-These two entries give the 11-operation primitives `modify_entity` and `modify_relation` their own dedicated lexicon entries. The individual angle entries (§3.1) are distinguished *instances* of `modify_relation`; these entries capture the *generic* operations.
+These two records give the operations `modify_entity` and `modify_relation` their own entries. The
+individual angle records (§3.1) are distinguished *instances* of `modify_relation`; these records
+hold the *generic* operations.
 
 #### 3.5.1 — modify_entity
 
 | | |
 |---|---|
-| **Construction** | A transformation (modifier) applied to an entity glyph, altering its properties while preserving its identity as an entity |
+| **Construction** | A transformation (modifier) applied to an entity's construction, changing its properties while keeping it an entity |
 | **Σ_UL** | modify_entity(m, e) → e' |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | One of the 13 primitive Σ_UL operations (retired — see `claims.yaml`). This is the geometric realization of qualification applied to entities: "the *large* point," "the *red* entity," "the *wooden* thing." Without this operation, modifiers cannot affect entities — every entity would be structurally identical except by position. Minimal: removing it makes the system unable to express modified entities. |
-| **Labels** | *Qualification of entity, "the [adjective] thing", Entity transformation* |
+| **Definitions used** | An operation of Σ_UL: qualification applied to entities. With it, a modifier can change an entity; without it, entities would differ only by position. |
+| **What it produces** | a scaled, turned or reshaped entity: a ratio, an orientation, a shape |
 
 #### 3.5.2 — modify_relation (generic)
 
 | | |
 |---|---|
-| **Construction** | A transformation (modifier) applied to a relation, altering its quality while preserving its identity as a relation |
+| **Construction** | A transformation (modifier) applied to a relation, changing its character while keeping it a relation |
 | **Σ_UL** | modify_relation(m, r) → r' |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | One of the 13 primitive Σ_UL operations (retired — see `claims.yaml`). The parameterized family of which the distinguished angle entries (§3.1.1–3.1.6) are specific instances. Geometrically: applying an angular modifier to a relation changes its character without changing its endpoints. Minimal: removing it makes the system unable to distinguish the quality of different relations ("loves" vs. "hates" vs. "ignores"). |
-| **Labels** | *Qualification of relation, "relates [adverb]", Relation transformation* |
+| **Definitions used** | An operation of Σ_UL: the parameterized family of which the distinguished angle records (§3.1.1–3.1.6) are instances. Geometrically, applying an angular modifier to a relation changes its character and leaves its endpoints as they were. Without it, relations would differ only by their endpoints. |
+| **What it produces** | an angle, a stroke weight, a curvature or a position on a relation |
 
-**Note:** Every distinguished angle entry in §3.1 is an instance of this operation with a specific modifier value. This entry captures the general pattern; those entries capture the structurally singular instances.
+**Note:** every distinguished angle record in §3.1 is an instance of this operation with a specific
+modifier value. This record holds the general pattern; those records hold the singular instances.
 
 ---
 
 ## 4. CONSTRUCTIVE LEVEL 3 — Two-Primitive Combinations
 
-An entity placed inside an enclosure is the simplest construction that gives Concept content. The meaning depends on which entity and which enclosure shape. This level also includes open-ended constructions with two primitives.
+An entity placed inside an enclosure is the simplest construction with something inside a region.
+What it produces depends on which entity and which enclosure shape. This level also holds
+open-ended constructions of two primitives.
 
 ### 4.1 Entity-in-Enclosure Constructions
+
+The three keys below share the connectivity block `1.24-T2NX65` (a closed run with a point inside
+it) and part at the structure block, where the shape of the run is written.
 
 #### 4.1.1 — Point in Circle — ○{•}
 
 | | |
 |---|---|
-| **Construction** | A single point centered in a circle |
+| **Construction** | A single point centred in a circle |
 | **Σ_UL** | embed(a₁) → e, where a₁ is an assertion involving e₁ (the specific ○ boundary shape is geometric; see §0.8) |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | This combines the highest-symmetry enclosure (○, T1) with the simplest entity (•, T1). It is the simplest construction that has BOTH concept AND content. Among all single-entity-in-enclosure constructions, ○{•} has maximal boundary symmetry. It is distinguished as the most universal/general instance of "defined existence" — but △{•}, □{•}, etc. are equally valid constructions at the same complexity. |
-| **Labels** | *Truth, Completeness-of-existence, Unity, "what is, fully defined" — BUT: the label "Truth" is a T3 conventional choice. The geometry says "maximally general concept containing minimal existence." Whether that maps to a culture's word for truth, God, essence, or the number one is a grounding decision.* |
+| **Key** | `1.24-T2NX65-5VT8CP-2298V8DX-X7L8-V5TD-VD98VJ` (`v1 n24 z1 t0 \| ell(ratio=1) + dot()@0,0*0`) |
+| **Definitions used** | The highest-symmetry enclosure (○, §3.2.5) with the simplest entity (•, §2.1): the simplest construction with both a boundary and content. Among single-entity-in-enclosure constructions, ○{•} has the greatest boundary symmetry; △{•} and □{•} are its neighbours at the same level. |
+| **What it produces** | one region holding one location; every turn and mirror about the centre leave it unchanged |
 
 #### 4.1.2 — Point in Triangle — △{•}
 
 | | |
 |---|---|
-| **Construction** | A single point centered in a triangle |
+| **Construction** | A single point centred in a triangle |
 | **Σ_UL** | embed(a₁) → e, with D₃ boundary (geometric; see §0.8) |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | Combines the minimum-polygon enclosure (△, T1) with the simplest entity (•, T1). The most fundamental/irreducible instance of "defined existence." Distinguished as the most specific/atomic container for existence. |
-| **Labels** | *Atom, Element, Irreducible unit, "the simplest defined thing"* |
+| **Key** | `1.24-T2NX65-XP886K-LV2LK9DN-PD77-79PV-LK7KPJ` (`v1 n24 z1 t90 \| lobe.angled(closed,opening=60) + dot()@0.2917,0*0`: the centroid, 1/(2√3) ≈ 0.289 of the side above the base, stepped to 7/24) |
+| **Definitions used** | The minimum-polygon enclosure (△, §3.2.1) with the simplest entity (•, §2.1). |
+| **What it produces** | one region holding one location; three corners; the point at the centroid keeps the triangle's D₃ |
 
 #### 4.1.3 — Point in Square — □{•}
 
 | | |
 |---|---|
-| **Construction** | A single point centered in a square |
+| **Construction** | A single point centred in a square |
 | **Σ_UL** | embed(a₁) → e, with D₄ boundary (geometric; see §0.8) |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | Combines the systematic-tessellation enclosure (□, T2) with the simplest entity (•, T1). An existence bounded by structure — a defined, located, constrained thing. |
-| **Labels** | *Constraint, Bounded existence, Located thing, "an existence within structure"* |
+| **Key** | `1.24-T2NX65-2CP2D8-P8P9X969-LP8C-6J2X-VNX67D` (`v1 n24 z1 t90 \| lobe.flat(closed,rise=2,roundness=0) + dot()@0.3333,0*0`: the centre, half a side above the base, 1/(2√2) ≈ 0.354 of the diagonal, stepped to 8/24) |
+| **Definitions used** | The square enclosure (□, §3.2.2) with the simplest entity (•, §2.1). |
+| **What it produces** | one region holding one location; four right corners; the centred point keeps the square's D₄ |
 
 ### 4.2 Open-Ended Constructions
 
@@ -449,26 +514,24 @@ An entity placed inside an enclosure is the simplest construction that gives Con
 
 | | |
 |---|---|
-| **Construction** | A point with a ray extending outward without termination: •→ |
-| **Σ_UL** | — (the unspecified target has no clean Σ_UL expression; the closest approximation involves existential quantification over the target entity) |
-| **Geometric** | An entity with a directed relation extending to no fixed endpoint — a connection whose object is open/unresolved. |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | The simplest construction with an open-ended relation — a connection to something unspecified/unbounded. Distinguished as the minimal expression of directed unboundedness. |
-| **Labels** | *Potential, Reaching, Freedom-as-direction, Aspiration, "this directs toward..."* |
+| **Construction** | A point with a ray extending outward without an end: •→ |
+| **Σ_UL** | — (the unspecified target has no clean Σ_UL expression; the closest approximation uses existential quantification over the target entity) |
+| **Geometric** | An entity with a directed relation running to no fixed endpoint: a connection whose object is left open. |
+| **Definitions used** | The simplest construction with an open-ended relation: the minimal directed run with one end free. |
+| **What it produces** | direction from a location, with the far end open |
 
 ---
 
 ## 5. CONSTRUCTIVE LEVEL 4 — Multi-Primitive Compositions
 
-### 5.1 Two Points in Opposition — • ∠180° •
+### 5.1 Two Points at 180° — • ∠180° •
 
 | | |
 |---|---|
-| **Construction** | Two points connected by a relation at 180° (through the center, opposite sides) |
+| **Construction** | Two points joined by a relation at 180° (through the centre, on opposite sides) |
 | **Σ_UL** | predicate(e₁, invert(r), e₂) → a |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | Combines the two simplest entities with the forced opposition angle. The minimum expression of duality — two things in maximal opposition. Distinguished because 180° is T1 (forced), so this construction inherits that necessity. Note: this uses `invert(r)` (Relation → Relation), not `negate(a)` (Assertion → Assertion) — the opposition is between the entities via their relation, not a negation of the whole assertion. See §3.1.3 sort disambiguation. |
-| **Labels** | *Duality, Opposition, Binary, Polarity, "this opposes that"* |
+| **Definitions used** | The two simplest entities with the 180° angle (§3.1.3). This uses `invert(r)` (Relation → Relation), not `negate(a)` (Assertion → Assertion): the opposition is between the entities through their relation, not a negation of the whole assertion. See the §3.1.3 sort disambiguation. |
+| **What it produces** | two locations in opposite directions from a centre |
 
 ### 5.2 Three Points in Equilateral Relation — △{•,•,•}
 
@@ -476,29 +539,26 @@ An entity placed inside an enclosure is the simplest construction that gives Con
 |---|---|
 | **Construction** | Three points at the vertices of an equilateral triangle, mutually connected at ∠60° |
 | **Σ_UL** | conjoin(predicate(e₁, r, e₂), conjoin(predicate(e₂, r', e₃), predicate(e₃, r'', e₁))) where all angles between relations = 60° |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | The minimum configuration where all pairwise relations are equal. In a triangle, three entities ALL relate at 60° — the harmony angle (T2). This is the simplest construction with total symmetry among its parts. It is the geometric realization of perfect balance among the minimum plurality. |
-| **Labels** | *Trinity, Perfect balance, Three-in-harmony, "three things in complete mutual equality"* |
+| **Definitions used** | The minimum configuration in which all pairwise relations are equal: three entities, each pair related at 60° (§3.1.5). The simplest construction with total symmetry among its parts. |
+| **What it produces** | three equal distances; three 60° corners; D₃ permuting the three points |
 
 ### 5.3 Point Connected to Enclosure — •→○
 
 | | |
 |---|---|
-| **Construction** | An entity directing a relation toward a circular concept |
-| **Σ_UL** | predicate(e₁, r, embed(a)) — entity relates to a nominalized concept |
-| **Tier** | T3 — Conventional |
-| **Justification** | This combines basic primitives in a common pattern (entity-relates-to-concept), but the specific pairing of • with ○ is one of many possible combinations. The construction is structurally unremarkable — it is included because directional-entity-to-concept is a frequently needed pattern. |
-| **Labels** | *Aspiration-toward-totality, Seeking, "existence reaching toward completeness"* |
+| **Construction** | An entity directing a relation toward a circular enclosure |
+| **Σ_UL** | predicate(e₁, r, embed(a)): an entity related to an embedded assertion |
+| **Definitions used** | A pattern the operations produce: an entity related to an embedded assertion. The pairing of • with ○ is one of many; the record holds the template. |
+| **What it produces** | direction from a location to a region |
 
 ### 5.4 Enclosure-to-Enclosure — ○──○
 
 | | |
 |---|---|
-| **Construction** | Two circular enclosures connected by a line |
-| **Σ_UL** | predicate(embed(a₁), r, embed(a₂)) — two nominalized concepts in relation |
-| **Tier** | T3 — Conventional |
-| **Justification** | Concept-relates-to-concept is a general pattern with no structurally unique instance. The specific shapes and relation type are free parameters. Included as the template for inter-concept relations. |
-| **Labels** | *Analogy, Connection-between-ideas, "this concept relates to that concept"* |
+| **Construction** | Two circular enclosures joined by a line |
+| **Σ_UL** | predicate(embed(a₁), r, embed(a₂)): two embedded assertions in relation |
+| **Definitions used** | A pattern the operations produce. The specific shapes and the relation type are free settings; the record holds the template for relations between enclosures. |
+| **What it produces** | contact between two regions through a run |
 
 ### 5.5 Self-Nesting — ○{○{○{...}}}
 
@@ -506,9 +566,9 @@ An entity placed inside an enclosure is the simplest construction that gives Con
 |---|---|
 | **Construction** | Enclosure containing enclosure containing enclosure, recursively |
 | **Σ_UL** | embed(a₁) where a₁ contains embed(a₂) where a₂ contains embed(a₃)... |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | The unique recursive construction using only enclosures. This is structurally distinguished because recursion/self-reference occupies a special role in formal systems (Gödel, Turing). The self-nesting enclosure is the geometric realization of a construction that refers to its own type-level structure. It is the simplest fractal in UL. |
-| **Labels** | *Infinity, Self-reference, Recursion, Meta-structure, Strange loop* |
+| **Key** | three levels, at sizes 1, ½ and ¼: `1.24-7PCX7L-VJV5JK-8NX682J8-99NT-X5PC-D767KL` (`v1 n24 z1 t0 \| ell(ratio=1) + ell(ratio=1)@0,0*0.25 + ell(ratio=1)@0,0*0.5`) |
+| **Definitions used** | The recursive construction that uses only enclosures. Recursion and self-reference have a special role in formal systems (Gödel, Turing). It is the simplest fractal in UL. |
+| **What it produces** | n nested closed runs separate n + 1 regions; containment repeated; a fixed point of "place a copy inside" |
 
 ### 5.6 Boundary-Inverted Assertion — Negation via frame boundary flip
 
@@ -516,25 +576,24 @@ An entity placed inside an enclosure is the simplest construction that gives Con
 |---|---|
 | **Construction** | A complete sentence frame with its boundary style flipped (solid → dashed or dashed → solid) |
 | **Σ_UL** | negate(a) → a' |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | Boundary inversion is an involution (flipping twice returns to the original) and satisfies all four required properties: N1 (involution), N2 (contradiction), N3 (excluded middle), N4 (De Morgan). The boundary's connected/disconnected topology is a genuine geometric property. Content is unchanged — only the assertional sign flips. Solid boundary = asserted; dashed boundary = denied. This replaces the previous reflection-based definition, which was incorrect . |
-| **Labels** | *Not, Negation, Denial, "it is not the case that"* |
+| **Definitions used** | Boundary inversion is an involution (flipping twice returns the original) and satisfies the four properties of negation: N1 (involution), N2 (contradiction), N3 (every assertion or its negation holds: a ∨ ¬a), N4 (De Morgan). Whether the boundary is unbroken or broken is a geometric property. The content is unchanged; only the assertional sign flips. Solid boundary = asserted; dashed boundary = denied. |
+| **What it produces** | the assertional sign σ, flipped |
 
 ---
 
 ## 6. CONSTRUCTIVE LEVEL 5+ — Higher Compositions
 
-At this constructive level, the combinatorial space expands rapidly. Most constructions are T3 (conventional). We include only those with clear structural motivation.
+At this level the space opens out quickly. The records here are the constructions that the
+operations of Σ_UL single out.
 
 ### 6.1 Overlapping Sentence Frames — Conjunction
 
 | | |
 |---|---|
-| **Construction** | Two sentence frames whose boundaries partially overlap (shared region) |
+| **Construction** | Two sentence frames whose boundaries partially overlap (a shared region) |
 | **Σ_UL** | conjoin(a₁, a₂) → a |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | When two bounded regions overlap, the overlap region belongs to BOTH — this is the geometric definition of "and." There is no other geometric way to express simultaneous truth of two assertions within a planar spatial framework. (Adjacency = "or"; overlap = "and"; containment = "if-then".) |
-| **Labels** | *And, Both, Conjunction, "this AND that"* |
+| **Definitions used** | Where two bounded regions overlap, the overlap belongs to BOTH: the geometric definition of "and". In the plane, the shared region is where both hold. (Adjacency: or; overlap: and; containment: if-then.) |
+| **What it produces** | a shared region belonging to both frames |
 
 ### 6.2 Adjacent Sentence Frames — Disjunction
 
@@ -542,19 +601,17 @@ At this constructive level, the combinatorial space expands rapidly. Most constr
 |---|---|
 | **Construction** | Two sentence frames placed touching but not overlapping |
 | **Σ_UL** | disjoin(a₁, a₂) → a |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | When two bounded regions are adjacent (touching boundary, no interior overlap), either can be read independently — this is the geometric definition of "or." The reader encounters the boundary and must choose one frame or the other. |
-| **Labels** | *Or, Either, Disjunction, "this OR that"* |
+| **Definitions used** | Where two bounded regions are adjacent (touching boundary, no interior overlap), either can be read on its own: the geometric definition of "or". The reader meets the boundary and takes one frame or the other. |
+| **What it produces** | two regions in contact with no shared interior |
 
 ### 6.3 Nested Sentence Frame — Embedding
 
 | | |
 |---|---|
-| **Construction** | A sentence frame shrunk and placed inside an enclosure, converting it to an entity |
+| **Construction** | A sentence frame shrunk and placed inside an enclosure, making it an entity |
 | **Σ_UL** | embed(a) → e |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | Placing a complete assertion inside a boundary converts it from a statement into a thing-that-can-be-talked-about. This is nominalization — the geometric realization of "the fact that..." One of the 13 primitive operations. |
-| **Labels** | *Nominalization, Reification, "the fact that...", "that [clause]"* |
+| **Definitions used** | Placing a complete assertion inside a boundary makes it an entity that other assertions can relate. An operation of Σ_UL. |
+| **What it produces** | containment of a whole assertion, at a smaller scale |
 
 ### 6.4 Shape-Properties-as-Modifier — Abstraction
 
@@ -562,19 +619,17 @@ At this constructive level, the combinatorial space expands rapidly. Most constr
 |---|---|
 | **Construction** | Extracting the boundary shape of an entity and applying it as a modifier to another entity |
 | **Σ_UL** | abstract(e) → m |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | The shape of an entity's boundary IS a transformation (a symmetry group action). Extracting it and applying it to another entity is the geometric realization of adjectivalization: "wood" → "wooden," "circle" → "circular." One of the 13 primitive operations. |
-| **Labels** | *Adjectivalization, Quality-extraction, "-ness", "-like", "having the quality of"* |
+| **Definitions used** | The shape of an entity's boundary IS a transformation (a symmetry group action). Extracting it and applying it to another entity carries the shape across. An operation of Σ_UL. |
+| **What it produces** | one entity's boundary shape on another |
 
 ### 6.5 Composed Relations — •→•→•
 
 | | |
 |---|---|
-| **Construction** | Three entities connected by two sequential directed relations |
+| **Construction** | Three entities joined by two sequential directed relations |
 | **Σ_UL** | compose(r₁, r₂) → r₃, applied as predicate(e₁, compose(r₁, r₂), e₃) |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | When the endpoint of one relation is the startpoint of another, they compose — the resulting relation goes from the start of the first to the end of the second. This is the geometric realization of transitivity. One of the 13 primitive operations. |
-| **Labels** | *Transitivity, Chain, Sequence, "through", "A relates to C via B"* |
+| **Definitions used** | When the endpoint of one relation is the startpoint of another, they compose: the resulting relation runs from the start of the first to the end of the second. This is the geometric realization of transitivity. An operation of Σ_UL. |
+| **What it produces** | order along a chain: transitivity |
 
 ### 6.6 Reversed Relation — •←•
 
@@ -582,174 +637,129 @@ At this constructive level, the combinatorial space expands rapidly. Most constr
 |---|---|
 | **Construction** | A directed relation with its arrow reversed |
 | **Σ_UL** | invert(r) → r' |
-| **Tier** | T1 — Geometrically Forced |
-| **Justification** | Reversing a directed connection is the geometric realization of voice inversion: active ↔ passive, cause ↔ effect. It is the unique operation that reverses directionality without changing any other property of the relation. One of the 13 primitive operations. See also §3.1.3 (180° sort disambiguation): this entry is `invert` on the Relation sort (r → r), distinct from `negate` on Assertions (§5.6) and `modify_relation(m₁₈₀, r)` (§3.1.3). |
-| **Labels** | *Passive voice, Reversal, Inverse relation, "is [verb]ed by"* |
+| **Definitions used** | The operation that reverses directionality and changes no other property of the relation. An operation of Σ_UL. See also §3.1.3 (the 180° sort disambiguation): this record is `invert` on the Relation sort (r → r), distinct from `negate` on Assertions (§5.6) and `modify_relation(m₁₈₀, r)` (§3.1.3). |
+| **What it produces** | the reverse direction, everything else kept |
 
 ### 6.7 Quantification — Scaling of Entity within Frame
 
 | | |
 |---|---|
-| **Construction** | An entity scaled relative to its sentence frame: large (fills frame) = universal; small (point-like) = particular |
+| **Construction** | An entity scaled relative to its sentence frame: large (fills the frame) = universal; small (point-like) = particular |
 | **Σ_UL** | quantify(m_scale, e) → a |
-| **Tier** | T2 — Structurally Distinguished |
-| **Justification** | Quantification is one of the 13 primitive Σ_UL operations. Its geometric realization as scaling is motivated: entity filling the frame = "applies everywhere" = universal; entity as point within frame = "applies somewhere specific" = existential. The scaling interpretation is natural but not the only possible realization of quantification. |
-| **Labels** | *All/Some/None (depending on scale), Quantification, "for all...", "there exists..."* |
+| **Definitions used** | An operation of Σ_UL, realized by scaling: an entity filling the frame holds everywhere in it (universal); an entity as a point within the frame holds at one place (existential). Other realizations of `quantify` may sit beside scaling in the space. |
+| **What it produces** | a fill proportion p ∈ [0, 1]: a ratio of areas |
 
 ---
 
 ## 7. OPERATIONS CROSS-REFERENCE
 
-The 13 Σ_UL⁺ operations are themselves "words" in UL — they are the verbs of the language, the ways of combining. Each has a dedicated entry elsewhere in this lexicon (or is realized through its distinguished instances). **This section is a navigation aid — it does not contribute additional entries to the count in §8.**
+The operations of Σ_UL⁺ have records too: each is realized by the construction listed. **This
+section is a navigation aid; it adds no records to §8.**
 
-| # | Operation | Signature | Entry Location | Tier |
-|---|-----------|-----------|----------------|------|
-| 1 | `predicate` | e × r × e → a | §2.2 (Single Line) | T1 |
-| 2 | `modify_entity` | m × e → e | §3.5.1 | T1 |
-| 3 | `modify_relation` | m × r → r | §3.5.2 (generic) + §3.1.x (instances) | T1 |
-| 4 | `negate` | a → a | §5.6 (Boundary-Inverted Assertion) | T1 |
-| 5 | `conjoin` | a × a → a | §6.1 (Conjunction) | T1 |
-| 6 | `disjoin` | a × a → a | §6.2 (Disjunction) | T1 |
-| 7 | `embed` | a → e | §6.3 (Embedding) | T1 |
-| 8 | `abstract` | e → m | §6.4 (Abstraction) | T1 |
-| 9 | `compose` | r × r → r | §6.5 (Composed Relations) | T1 |
-| 10 | `invert` | r → r | §6.6 (Reversed Relation) | T1 |
-| 11 | `quantify` | m × e → a | §6.7 (Quantification) | T2 |
-| 12 | `bind` | e × a → a | §6.7 (Variable Binding — co-reference + scope) | T1 |
-| 13 | `modify_assertion` | m × a → a | §6.7 (Assertion Modification — evidentiality, emphasis) | T1 |
-| — | `conjoin` (derived) | a × a → a | Row 5 above (derived from negate + disjoin) | T1 |
+| # | Operation | Signature | Record |
+|---|-----------|-----------|----------------|
+| 1 | `predicate` | e × r × e → a | §2.2 (Single Line) |
+| 2 | `modify_entity` | m × e → e | §3.5.1 |
+| 3 | `modify_relation` | m × r → r | §3.5.2 (generic) + §3.1.x (instances) |
+| 4 | `negate` | a → a | §5.6 (Boundary-Inverted Assertion) |
+| 5 | `conjoin` | a × a → a | §6.1 (Conjunction) |
+| 6 | `disjoin` | a × a → a | §6.2 (Disjunction) |
+| 7 | `embed` | a → e | §6.3 (Embedding) |
+| 8 | `abstract` | e → m | §6.4 (Abstraction) |
+| 9 | `compose` | r × r → r | §6.5 (Composed Relations) |
+| 10 | `invert` | r → r | §6.6 (Reversed Relation) |
+| 11 | `quantify` | m × e → a | §6.7 (Quantification) |
+| 12 | `bind` | e × a → a | Syntax §3.12; formal-grammar.md C12 (co-reference and scope) |
+| 13 | `modify_assertion` | m × a → a | Syntax §3.13; formal-grammar.md C13 (evidentiality, emphasis) |
+| — | `conjoin` (derived) | a × a → a | Row 5 above (derivable from negate + disjoin) |
 
-all composition operations are Tier 1 or Tier 2. None is conventional. This is expected — they are the primitive operations of the algebraic signature, proved minimal in (retired foundations) §1.5.
+Each operation has its geometric realization written as a construction rule in formal-grammar.md
+(C1–C13).
 
 ---
 
-## 8. TIER SUMMARY AND HONEST ACCOUNTING
+## 8. HOW THE RECORDS ARE COUNTED
 
-### 8.1 Count by Tier
+### 8.1 Records written, by level
 
-| Tier | Count | Percentage | What this means |
-|------|-------|------------|----------------|
-| T1 — Geometrically Forced | 24 | ~57% | More than half the lexicon is mathematics. These entries cannot be otherwise. |
-| T2 — Structurally Distinguished | 14 | ~33% | A third occupies extremal positions — motivated, canonical, but with alternatives. |
-| T3 — Conventional | 4 | ~10% | A small minority are design decisions. Clearly labeled as such. |
-| **Total** | **42** | **100%** | |
+| Level | Records written here |
+|------|-------|
+| 0 | 1 |
+| 1 | 7 (the six primitives and the ray) |
+| 2 | 18 |
+| 3 | 4 |
+| 4 | 6 |
+| 5+ | 7 |
 
-### 8.2 Changes from v1
+These numbers count records written, not symbols. A record such as the generic Angle covers a
+whole continuous family, two records (§3.2.5, §3.2.6) read one construction in two roles, and every
+level holds further constructions the space generates in the same way.
 
-| Change | Old | New | Reason |
-|--------|-----|-----|--------|
-| Ray (§2.3) | T1 | T2 | Direction choice is a selection, not a theorem (Fix D) |
-| ○{Ø} placement | Level 3 (§4.4) | Level 2 (§3.2.6) | It parameterizes a single enclosure shape, not a two-primitive combo (Fix A/D) |
-| modify_entity (§3.5.1) | Missing | T1 entry | Primitive operation with no prior dedicated entry (Fix B) |
-| modify_relation (§3.5.2) | Implicit in angle entries | T1 entry | Generic operation made explicit; angle entries are instances (Fix B) |
-| 180° (§3.1.3) | Conflated negate/invert/modify_relation | Sort-separated | Three sort-distinct operations on one geometric angle (Fix C) |
-| §7 Operations table | Ambiguous count source | Cross-reference only | Eliminated double-counting risk (Fix B) |
-| "Complexity N" sections | Undefined metric | Defined Constructive Levels (§0.7) | Levels now have formal definitions (Fix A) |
-| Σ_UL field | Mixed algebraic and geometric | Split: Σ_UL (algebraic or "—") + Geometric (when needed) | Honest about G ≠ Σ_UL (Fix C) |
+### 8.2 Version notes
 
-### 8.3 What Is NOT in This Lexicon
+The changes between versions are listed in §11.
 
-The following constructions appear in other siblings but are **not included here** because they are T3 entries without sufficient motivation for first inclusion:
+### 8.3 Compound Constructions in the Sibling Documents
 
-- **"Democracy"** (Grammar §VII) — a compound construction of community + mutual relations + equality. Valid UL, but one of infinitely many possible governance constructions. No geometric reason to privilege it.
-- **"Evolution"** (Grammar §VII) — a compound construction of living + spiral + time + change. Valid UL, but one of many possible growth-over-time constructions.
-- **"Love"** as ○{•≅•} (Symbology §V) — the label "love" for "complete enclosure of identified pair" is a grounding decision. The geometry says "two identified existences within maximal-symmetry boundary." Whether that's love, marriage, fusion, or identity-in-unity depends on context.
-- **"Knowledge"** as ○{○{•}─∠60°─○} (Symbology §V) — a multi-component compound with a conventional label. The geometry is valid; the word "knowledge" is a choice.
-- **"Fear"** as •←══□ (Thesaurus §VII) — one of many possible constructions for threat-response. The structural reading "entity receiving emphatic relation from constraint" could equally be labeled deference, submission, or awe.
+Constructions written in the sibling documents are points of the same space. Their constructions
+are given where they appear:
 
-These entries remain in their sibling files as **examples and illustrations** — they are useful for showing how UL constructions work. But they are not canonical definitions. They are applications of the lexicon, not the lexicon itself.
+- **Grammar §VII, worked construction A:** ⬡{□{↔∠60°↔∠60°↔},{•,•,•}}, a hexagon holding three
+  points and a square of two-way runs meeting at 60°. One construction among the many of its kind.
+- **Grammar §VII, worked construction B:** ⬠{𝒮⧖◠}⁺, a pentagon holding a spiral, a helix and a
+  curve, scaled up.
+- **Symbology §V.20:** ○{•≅•}, two points marked congruent inside a Circle.
+- **Symbology §V.3:** ○{○{•}─∠60°─○}, a Circle holding a point-in-Circle joined at 60° to an empty
+  Circle.
+- **Thesaurus §VII:** •←══□, an entity receiving a doubled directed run from a square.
 
-**Modal operators (□, ◇, □→) and illocutionary forces (φ):** Evaluated for inclusion in Pass 3. These are *defined operators*, not primitives — they are composed from existing operations plus distinguished elements (e.g., `□a = quantify(m_∀, bind(e_w, predicate(e_w, r_alethic, embed(a))))`). Since they require choosing distinguished elements (r_alethic, r_closeness, etc.) that are contextual rather than geometrically forced, they are T3 at best. Their definitions live in `claims.yaml` (retired); their symbol notation in `symbol-map.md` §VII; their syntactic rules in `syntax-dictionary.md` §3.15–3.16. No lexicon entries are warranted.
+They are records of the same kind as those above, and they may be written out here as the lexicon
+grows; their neighbours are mapped in the Thesaurus.
+
+**Modal operators (□, ◇, □→) and illocutionary forces (φ)** are defined operators built from the
+existing operations with chosen accessibility relations (r_alethic, r_closeness, ...): for example
+`□a = quantify(m_∀, bind(e_w, predicate(e_w, r_alethic, embed(a))))`. Their notation is in
+symbol-map.md §VII and their rules in syntax-dictionary.md §3.14–3.16. Their records are the next to
+add here, once each accessibility relation has a construction of its own.
 
 ### 8.4 The Boundary Principle
 
-> **If two competent geometers, given only the primitives and operations, could independently arrive at the same construction for the same structural concept — it belongs in the lexicon at T1 or T2.**
+> **A record is written from the definitions alone, so two geometers anywhere, given the primitives
+> and the operations, compute the same construction string and the same key.**
 >
-> **If they would need to agree on a convention first — it belongs at T3 or not at all.**
-
-This principle is the filter. It is why most of what was bleeding across the siblings does NOT appear here as its own entry: those compounds require conventions (choosing "love" over "fusion," choosing "democracy" over "participatory-governance-structure"), and conventions are external to geometry.
+> **A word set beside a construction needs agreement first, and words belong to the lore.**
 
 ---
 
 ## 9. RELATIONSHIP TO SIBLINGS
 
-> **Navigation tip:** Each sibling now includes a cross-reference table at the top of the document. If you arrived here from another sibling, you can use the table below to understand how these documents relate, or return to any sibling via its cross-reference block.
+> **Navigation tip:** each sibling has a cross-reference table at the top. The table below shows how
+> the documents relate.
 
-| Sibling | Primitive | Concern | Lexicon's Relation |
-|---------|-----------|---------|-------------------|
-| **Symbology** (symbol-map.md) | Point | What the atomic marks ARE | Symbology defines the drawing primitives. Lexicon says what their combinations structurally mean. |
-| **Syntax** (syntax-dictionary.md) | Line | How marks CONNECT | Syntax defines valid composition rules. Lexicon provides the results of applying those rules to distinguished cases. |
-| **Grammar** (grammar-book.md) | Angle | Rules governing valid CONSTRUCTIONS | Grammar says what operations you CAN perform. Lexicon shows the constructions that result when you perform them on distinguished inputs. |
-| **Thesaurus** (thesaurus.md) | Curve | Paths between RELATED meanings | Thesaurus maps relationships between constructions. Lexicon defines the constructions that the thesaurus relates. |
-| **Lexicon** (this file) | Enclosure | BOUNDED canonical DEFINITIONS | This file. |
+| Sibling | Concern | Lexicon's relation |
+|---------|---------|-------------------|
+| **Symbology** (symbol-map.md) | What the primitives ARE | Symbology defines the primitives. The Lexicon records what their combinations produce. |
+| **Syntax** (syntax-dictionary.md) | How marks CONNECT | Syntax defines the composition rules. The Lexicon records the results of those rules at distinguished inputs. |
+| **Grammar** (grammar-book.md) | What relationships produce | Grammar reads the operations and relationships. The Lexicon shows the constructions they give at distinguished inputs. |
+| **Thesaurus** (thesaurus.md) | Paths between neighbouring constructions | The Thesaurus maps relationships between constructions. The Lexicon defines the constructions it relates. |
+| **Lexicon** (this file) | Records of distinguished constructions | This file. |
 
-The Lexicon is the Enclosure sibling: it draws a boundary around each construction and says "this is defined; this is IN." Just as an enclosure in geometry separates inside from outside, the Lexicon separates "structurally motivated construction" from "the infinite space of all possible constructions."
-
----
-
-## 10. OPEN PROBLEMS
-
-| Problem | Status | Impact |
-|---------|--------|--------|
-| **Exhaustive enumeration of T1 constructions** | Believed complete for Level ≤ 5. Not proven. An enumeration audit (v2) checked for omissions at each level but cannot guarantee completeness. | If a forced construction is missing, the lexicon is incomplete. |
-| **Tier boundary for quantify** | Listed as T2. Some arguments for T1 (it's a primitive operation). | Affects the T1/T2 ratio. The geometric realization via scaling is motivated but may not be unique. |
-| **Higher-polygon enclosures** (heptagon, octagon, ...) | Not included. D₇, D₈, ... symmetry groups exist but have no structurally distinguished status beyond D₆. | If a mathematical property distinguishes some higher polygon (as φ distinguishes the pentagon), it should be added. |
-| **3D and higher-dimensional constructions** | Not addressed. This lexicon is planar (2D). | UL's axiomatics work on any 2D surface. Extension to 3D introduces new primitives (volume, curvature of surfaces) — a genuine open problem. |
-| **G ≠ Σ_UL boundary** | Several entries have Σ_UL: — because their geometric properties don't map to single algebraic terms (§0.8). Enriching Σ_UL with shape/curvature sorts could close this gap. | This is a foundational question: should Σ_UL be extended, or is the geometric-only characterization correct? |
+Like a closed run separating an inside from an outside, the Lexicon draws a boundary around each
+record: this construction, these definitions, this is what it produces. Around every record lies
+the rest of the space, generated the same way.
 
 ---
 
-## 10.5 SEMANTIC INDEX — FIND YOUR CONCEPT
+## 10. NEXT CONSTRUCTIONS
 
-If you're looking for a specific meaning, use this index to jump to the right entry. Concepts are grouped by semantic category, not constructive level.
-
-**Existence & Non-Existence:**
-- Existence → §2, Entry 2.1 (Point) | Something exists → §4, Entry 4.1 (•-in-○)
-- Non-existence / Nothing → §1, Entry 1.0 (Void) | Emptiness → §3, Entry 3.2.5 (○{Ø})
-- Negated existence → §5, Entry 5.6 (Negation)
-
-**Relationships & Connections:**
-- Connection between things → §2, Entry 2.2 (Line)
-- Directed relationship → §2, Entry 2.2.1 (Ray)
-- Identity / sameness → §3, Entry 3.1.1 (0° Angle)
-- Opposition / conflict → §3, Entry 3.1.3 (180° Angle)
-- Independence / orthogonality → §3, Entry 3.1.2 (90° Angle)
-- Harmony / cooperation → §3, Entry 3.1.5 (60° Angle)
-- Complementarity → §3, Entry 3.1.6 (120° Angle)
-- Transitivity / chains → §6, Entry 6.5 (Composition)
-- Reversal / passivity → §6, Entry 6.6 (Reversal)
-
-**Qualities & Modifications:**
-- Quality in general → §2, Entry 2.3 (Angle, generic)
-- Entity transformation → §2, Entry 2.6 (modify_entity)
-- Relation qualification → §2, Entry 2.7 (modify_relation)
-- Abstraction (entity → quality) → §6, Entry 6.4 (abstract)
-
-**Processes & Change:**
-- Process / change → §2, Entry 2.4 (Curve, generic)
-- Cyclical process → §3, Entry 3.3.1 (Closed curve)
-- Expanding growth → §3, Entry 3.3.2 (Spiral)
-- Completeness → §3, Entry 3.1.4 (360° / full rotation)
-
-**Concepts & Categories:**
-- Concept / bounded idea → §2, Entry 2.5 (Enclosure, generic)
-- Fundamental thing → §3, Entry 3.2.1 (△, Triangle)
-- Structural system → §3, Entry 3.2.2 (□, Square)
-- Living / organic → §3, Entry 3.2.3 (⬠, Pentagon)
-- Community / network → §3, Entry 3.2.4 (⬡, Hexagon)
-- Universal / complete → §3, Entry 3.2.5 (○, Circle)
-- Thing-in-concept → §4, Entries 4.1–4.5
-
-**Logical & Compositional:**
-- Claiming something is true → §5, Entry 5.1 (Predication / Assertion frame)
-- "A AND B" → §6, Entry 6.1 (Conjunction)
-- "A OR B" → §6, Entry 6.2 (Disjunction)
-- "The fact that A" → §6, Entry 6.3 (Embedding)
-- "NOT A" → §5, Entry 5.6 (Negation)
-- "How many?" → §6, Entry 6.7 (Quantification)
-
-**Not in this Lexicon:**
-- Love, Fear, Joy, Democracy, Evolution, Knowledge → See Lexicon §8.3 (excluded as T3/conventional); see Thesaurus §VII for synonym navigation; see Symbology §V for illustrative constructions.
+| Construction | What it would build |
+|---------|--------|
+| **A generator for the distinguished constructions at each level** | The v2 audit checked each level up to 5 for constructions the definitions single out. A generator that lists them level by level would carry that check into every level. |
+| **Further realizations of quantify** | Scaling realizes `quantify` here (§6.7); other realizations may sit beside it, and each would get a record. |
+| **Higher-polygon enclosures** (heptagon, octagon, ...) | D₇, D₈, ... are symmetry groups of further regular polygons. A property that singles out a higher polygon, as φ singles out the pentagon, would give it a record. The generator's closed run with n equal corners would key the pentagon (§3.2.3), the hexagon (§3.2.4) and every higher polygon. |
+| **3D and higher-dimensional constructions** | This lexicon is planar (2D). The axioms work on any 2D surface; extending to 3D brings in volumes and the curvature of surfaces. |
+| **G and Σ_UL** | Several records carry Σ_UL "—" because their geometric properties do not map to single algebraic terms (§0.8). Extending Σ_UL with shape and curvature sorts may give them terms. |
+| **The angled run at zero opening** | A key for §3.1.1. |
 
 ---
 
@@ -757,5 +767,6 @@ If you're looking for a specific meaning, use this index to jump to the right en
 
 | Version | Date | Changes |
 |---------|------|---------|
-| v1 | 2026-03-13 | Initial construction. 40 entries. Built bottom-up from geometry with 3-tier justification system. |
-| v2 | 2026-03-13 | 42 entries. Five fixes applied: (A) "Complexity N" → defined Constructive Levels §0.7; (B) modify_entity and modify_relation given dedicated entries, §7 restructured as cross-reference; (C) Σ_UL/Geometric fields split, 180° sort conflation resolved with disambiguation table, §0.8 added; (D) Ray downgraded T1→T2, ○{Ø} relocated to Level 2, enumeration audit performed; (E) deferred to sibling-cleaning pass. |
+| v1 | 2026-03-13 | Initial construction. 40 entries, built bottom-up from geometry. |
+| v2 | 2026-03-13 | 42 entries. Five changes: (A) "Complexity N" sections became the defined constructive levels of §0.7; (B) modify_entity and modify_relation given records of their own (§3.5), and §7 made a cross-reference with no records of its own; (C) the Σ_UL field split into Σ_UL (algebraic, or "—") and Geometric, the three operations on the 180° angle separated (§3.1.3), and §0.8 added; (D) the ray placed as the minimal directed connection (§2.3), ○{Ø} placed at level 2 (§3.2.6) since it sets a single enclosure's shape, and an audit of every level for missing constructions; (E) carried to the pass over the sibling documents. |
+| v3 | 2026-11-15 | Rebuilt from [the ontology](../../ONTOLOGY.md): each record gives its construction, the definitions it uses, what it produces and its key where the generator builds it; the six primitives at level 1; words set beside the constructions left to the lore. |

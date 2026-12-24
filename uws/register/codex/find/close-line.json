@@ -1,5 +1,6 @@
 {
   "orbit": 1,
+  "key": "1.0-LLKDL67P-D772N8JL",
   "members": [
     "reflect_pair(Line)",
     "close(Line)",
@@ -16,10 +17,32 @@
     "nest(Line,Point)",
     "nest(Line,Line)"
   ],
+  "member_keys": {
+    "reflect_pair(Line)": "1.24-67T578-V7P5JP-TX9TKDJN-C2XL-69JP-LTNDJL",
+    "close(Line)": "1.24-67T578-V7P5JP-TX9TKDJN-C2XL-69JP-LTNDJL",
+    "superpose_concentric(Point,Line)": "1.24-7257KX-9K8TK8-2NL9T6TL-TVCV-6DXL-NVC56D",
+    "superpose_concentric(Line,Point)": "1.24-7257KX-9K8TK8-2NL9T6TL-TVCV-6DXL-NVC56D",
+    "superpose_concentric(Line,Line)": "1.24-67T578-V7P5JP-TX9TKDJN-C2XL-69JP-LTNDJL",
+    "superpose_displaced(Line,Line)": "1.24-NNNK8T-VLL6KD-C76XDP5L-PJ99-2X67-D2N2NT",
+    "cross(Point,Line)": "1.24-7257KX-9K8TK8-2NL9T6TL-TVCV-6DXL-9L9798",
+    "cross(Line,Point)": "1.24-7257KX-9K8TK8-2NL9T6TL-TVCV-6DXL-NVC56D",
+    "concatenate(Point,Line)": "1.24-7257KX-9K8TK8-N77LDD85-NL7C-DVCN-7D2TK6",
+    "concatenate(Line,Point)": "1.24-7257KX-9K8TK8-N77LDD85-NL7C-DVCN-7CT8D8",
+    "concatenate(Line,Line)": "1.24-2JN9PX-7865N5-D25L2XPK-7NN7-VL52-5N6VK8",
+    "nest(Point,Line)": "1.24-7257KX-9K8TK8-2NL9T6TL-TVCV-6DXL-NVC56D",
+    "nest(Line,Point)": "1.24-7257KX-9K8TK8-2NL9T6TL-TVCV-6DXL-NVC56D",
+    "nest(Line,Line)": "1.24-2JN9PX-VCXT6L-P9V7L8VN-TDD6-56TK-C2N2P6"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-2JN9PX-7865N5-D25L2XPK-7NN7",
+    "1.24-2JN9PX-VCXT6L-P9V7L8VN-TDD6",
+    "1.24-67T578-V7P5JP-TX9TKDJN-C2XL",
+    "1.24-7257KX-9K8TK8-2NL9T6TL-TVCV",
+    "1.24-7257KX-9K8TK8-N77LDD85-NL7C",
+    "1.24-NNNK8T-VLL6KD-C76XDP5L-PJ99"
+  ],
   "symmetry": "2",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "2",

@@ -1,12 +1,17 @@
 {
   "orbit": 62,
+  "key": "1.0-JX5PPT25-PKP9VCLC",
   "members": [
     "nest(Curve,Line)"
   ],
+  "member_keys": {
+    "nest(Curve,Line)": "1.24-NNNK8T-2J7K2N-TCV96V95-JJKV-JVLP-79T78T"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-NNNK8T-2J7K2N-TCV96V95-JJKV"
+  ],
   "symmetry": "1",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "1",

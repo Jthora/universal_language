@@ -6,14 +6,14 @@
   "steps": [
     {
       "id": "marks",
-      "heading": "A mark is a figure, not a letter",
+      "heading": "A mark is a figure, not a unit",
       "body": "Two independent properties fix the whole set. Is the figure straight or curved? And what can you do to it — turn it, flip it — that leaves it looking identical? Choose one answer to each and you have named a mark. Every mark below is that pair of answers, drawn.",
       "sheet": "cells/marks.html"
     },
     {
       "id": "signs",
       "heading": "A sign is arithmetic",
-      "body": "The signs are not designed. Each one is the product of a number's remainder on division by three and its remainder on division by four. Nothing about the drawing is a choice: change the number and the figure changes with it, the same way every time.",
+      "body": "The composites are not designed. Each one is the product of a number's remainder on division by three and its remainder on division by four. Nothing about the drawing is a choice: change the number and the figure changes with it, the same way every time.",
       "sheet": "cells/signs.html"
     },
     {
@@ -24,7 +24,7 @@
     },
     {
       "id": "status",
-      "heading": "Every claim carries its licence",
+      "heading": "Every entry carries its licence",
       "body": "Every statement here carries a badge giving the standing of its derivation. The badge is drawn rather than spelled, so it reads identically in every language.",
       "sheet": "primers/status.html"
     }

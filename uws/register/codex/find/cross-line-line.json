@@ -1,12 +1,17 @@
 {
   "orbit": 91,
+  "key": "1.0-PXKD6L6D-K8J676XN",
   "members": [
     "cross(Line,Line)"
   ],
+  "member_keys": {
+    "cross(Line,Line)": "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX-KLC6PV"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2"
+  ],
   "symmetry": "4",
   "curvature": "singular",
-  "meaning": "+ (SymbolFolds)",
-  "status": "recorded",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "4",

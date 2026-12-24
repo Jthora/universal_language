@@ -1,12 +1,17 @@
 {
   "orbit": 88,
+  "key": "1.0-LJXKNNXV-P86PLN86",
   "members": [
     "nest(Curve,Circle)"
   ],
+  "member_keys": {
+    "nest(Curve,Circle)": "1.24-TXJJKP-6PX5PV-58XK656N-JD55-8N7J-JNT9PT"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-TXJJKP-6PX5PV-58XK656N-JD55"
+  ],
   "symmetry": "1",
   "curvature": "smooth",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "1",

@@ -1,12 +1,17 @@
 {
   "orbit": 39,
+  "key": "1.0-VC66VJ9P-VXJ6JJ5J",
   "members": [
     "superpose_displaced(Angle,Angle)"
   ],
+  "member_keys": {
+    "superpose_displaced(Angle,Angle)": "1.24-NNNK8T-6P2VJT-5L59JP52-CXJP-PX8V-JKP8K9"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-NNNK8T-6P2VJT-5L59JP52-CXJP"
+  ],
   "symmetry": "1",
   "curvature": "singular",
-  "meaning": "Chaos pair (F44)",
-  "status": "recorded",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "1",

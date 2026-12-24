@@ -1,12 +1,17 @@
 {
   "orbit": 60,
+  "key": "1.0-5KK8P7XL-N5T7LJ8C",
   "members": [
     "nest(Angle,Wave)"
   ],
+  "member_keys": {
+    "nest(Angle,Wave)": "1.24-2JN9PX-VPTKTP-XLD7LC5J-NK58-VJK8-PNP72T"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-2JN9PX-VPTKTP-XLD7LC5J-NK58"
+  ],
   "symmetry": "1",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "0",

@@ -1,13 +1,19 @@
 {
   "orbit": 48,
+  "key": "1.0-TXJ9CXTD-LXL998LJ",
   "members": [
     "cross(Angle,Wave)",
     "cross(Wave,Angle)"
   ],
+  "member_keys": {
+    "cross(Angle,Wave)": "1.24-2JN9PX-D7V9LL-85P7T525-5L88-6LP5-T5NV7N",
+    "cross(Wave,Angle)": "1.24-2JN9PX-D7V9LL-85P7T525-5L88-6LP5-KXK62P"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-2JN9PX-D7V9LL-85P7T525-5L88"
+  ],
   "symmetry": "1",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "0",

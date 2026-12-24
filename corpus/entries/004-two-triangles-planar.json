@@ -1,39 +1,23 @@
 {
   "id": "004-two-triangles-planar",
-  "tier": "VERIFIED",
+  "construction": {
+    "string": "v1 n24 z1 t90 | lobe.angled(closed,opening=60) + lobe.angled(closed,opening=60)@0,-1.5^0*1",
+    "key": "1.24-89N8TN-9299TC-7X7X8PCL-98V9-6V7L-XKCL8L",
+    "reached_by": "written for 003 from its parts: two equilateral triangles side by side",
+    "grain": "The same construction as 003. Here the map carries the nesting that the construction's placement already holds: both components at top level."
+  },
   "description": "The same two triangles WITH nesting: both components at top level in the plane. The two outer faces are identified; three regions, V - E + F = 1 + c.",
   "n_darts": 12,
   "rotations": {
-    "v0": [
-      0,
-      5
-    ],
-    "v1": [
-      2,
-      1
-    ],
-    "v2": [
-      4,
-      3
-    ],
-    "v3": [
-      6,
-      11
-    ],
-    "v4": [
-      8,
-      7
-    ],
-    "v5": [
-      10,
-      9
-    ]
+    "v0": [0, 5],
+    "v1": [2, 1],
+    "v2": [4, 3],
+    "v3": [6, 11],
+    "v4": [8, 7],
+    "v5": [10, 9]
   },
   "nesting": {
-    "top_level_outer_darts": [
-      1,
-      7
-    ]
+    "top_level_outer_darts": [1, 7]
   },
   "expected": {
     "vertices": 6,
@@ -41,14 +25,7 @@
     "components": 2,
     "planar_faces": 3,
     "euler_planar": 3,
-    "degree_sequence": [
-      2,
-      2,
-      2,
-      2,
-      2,
-      2
-    ]
+    "degree_sequence": [2, 2, 2, 2, 2, 2]
   },
   "provenance": "map.rs::tests::nesting_recovers_the_correct_planar_face_count",
   "teaches": "Module F: the nesting relation is genuinely extra structure — choosing an outer face is choosing a point at infinity."

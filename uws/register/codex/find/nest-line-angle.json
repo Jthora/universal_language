@@ -1,13 +1,20 @@
 {
   "orbit": 57,
+  "key": "1.0-XVTDN5DP-7N6772PV",
   "members": [
     "nest(Line,Angle)",
     "nest(Line,Curve)"
   ],
+  "member_keys": {
+    "nest(Line,Angle)": "1.24-2JN9PX-CTV9DN-5V7XPPV8-T876-82J7-727PX9",
+    "nest(Line,Curve)": "1.24-2JN9PX-KPD56X-VN7289C9-C8PN-NX85-VTTV7N"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-2JN9PX-CTV9DN-5V7XPPV8-T876",
+    "1.24-2JN9PX-KPD56X-VN7289C9-C8PN"
+  ],
   "symmetry": "1",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "1",

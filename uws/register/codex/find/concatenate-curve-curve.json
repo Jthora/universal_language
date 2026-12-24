@@ -1,12 +1,17 @@
 {
   "orbit": 82,
+  "key": "1.0-NC58PNVV-6597D79C",
   "members": [
     "concatenate(Curve,Curve)"
   ],
+  "member_keys": {
+    "concatenate(Curve,Curve)": "1.24-2JN9PX-CD29JT-NTTXX92T-52XJ-XJND-6DDT8C"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-2JN9PX-CD29JT-NTTXX92T-52XJ"
+  ],
   "symmetry": "1",
   "curvature": "smooth",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "1",

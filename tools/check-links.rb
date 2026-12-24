@@ -8,7 +8,7 @@
 # WHAT IT CHECKS
 #   - markdown links:   [text](path/to/file.md)
 #   - backtick paths:   `research/framework/foo.md`
-#   - claims.yaml evidence / rationale / superseded_by paths
+#   - catalog.yaml checked_by / worked_in / settings.why / rebuilt_as paths
 #
 # DELIBERATE EXCEPTIONS
 #   - FAILURES.md is append-only and immutable. Its references record what existed when each failure
@@ -93,10 +93,11 @@ Dir.glob('**/*.md').sort.each do |path|
   end
 end
 
-# claims.yaml evidence paths must resolve unconditionally — no historical exemption.
-if File.exist?('claims.yaml')
-  YAML.load_file('claims.yaml')['claims'].each do |c|
-    %w[evidence rationale superseded_by].each do |field|
+# catalog.yaml paths must resolve unconditionally — no historical exemption.
+if File.exist?('catalog.yaml')
+  YAML.load_file('catalog.yaml')['entries'].each do |c|
+    c = c.merge('why' => (c['settings'] || {})['why'])
+    %w[checked_by worked_in why rebuilt_as].each do |field|
       v = c[field]
       next unless v.is_a?(String) && v.include?('.md')
       path = v.split('#').first.strip
@@ -106,7 +107,7 @@ if File.exist?('claims.yaml')
       # silently skipping them is what hid them in the first place (notes 074).
       next if path.match?(%r{\A[a-z_]+:})
       checked += 1
-      failures << "claims.yaml##{c['id']}  ->  #{v}  (#{field})" unless File.exist?(path)
+      failures << "catalog.yaml##{c['key']}  ->  #{v}  (#{field})" unless File.exist?(path)
     end
   end
 end

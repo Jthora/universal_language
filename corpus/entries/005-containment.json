@@ -1,16 +1,34 @@
 {
   "id": "005-containment",
-  "tier": "VERIFIED",
-  "lexicon": "CONTAINMENT — X is inside C",
-  "description": "A segment enclosed by a triangle. The meaning is Jordan's theorem about the mark: the ring separates the plane, and the segment lies in the bounded region. Machine-checked as co-facality: the segment's darts share a planar region with the ring's bounded orbit and not with the unbounded one. Under the M1 exemplification reading (CONJECTURED route), this is 'encapsulation' — the mark does not depict containment, it instantiates it.",
+  "construction": {
+    "string": "v1 n24 z1 t0 | ell(ratio=1) + seg()@0,0^0*0.4167",
+    "key": "1.24-DJ6XC9-TNN69C-VLJC52PN-CJDD-TX76-CDV7X2",
+    "reached_by": "the combination generator: nest(Enclosure, Line)",
+    "grain": "The entry draws the ring as a triangle; at the grain of the map a triangle and a circle are one object (016). Shares the connectivity block 1.24-DJ6XC9 (a loop and a run, no contact) with 006; the two part at the structure block, where the standing is written: inside here, apart in 006."
+  },
+  "produces": "containment: the open run stands inside the closed run, in its bounded region",
+  "description": "A segment enclosed by a triangle. The meaning is Jordan's theorem about the mark: the ring separates the plane, and the segment lies in the bounded region. Machine-checked as co-facality: the segment's darts share a planar region with the ring's bounded orbit and not with the unbounded one. Read by M1 exemplification (note 051), this is encapsulation: the mark does not depict containment, it instantiates it.",
   "n_darts": 8,
-  "rotations": { "v0": [0, 5], "v1": [2, 1], "v2": [4, 3], "s0": [6], "s1": [7] },
-  "nesting": { "top_level_outer_darts": [1], "placements": [[6, 0]] },
+  "rotations": {
+    "v0": [0, 5],
+    "v1": [2, 1],
+    "v2": [4, 3],
+    "s0": [6],
+    "s1": [7]
+  },
+  "nesting": {
+    "top_level_outer_darts": [1],
+    "placements": [[6, 0]]
+  },
   "expected": {
-    "vertices": 5, "edges": 4, "components": 2,
-    "planar_faces": 2, "euler_planar": 3,
+    "vertices": 5,
+    "edges": 4,
+    "components": 2,
+    "planar_faces": 2,
+    "euler_planar": 3,
     "degree_sequence": [1, 1, 2, 2, 2],
-    "same_face": [[0, 6]], "different_face": [[1, 6]]
+    "same_face": [[0, 6]],
+    "different_face": [[1, 6]]
   },
   "provenance": "map.rs::tests::enclosure_is_a_derived_composite_not_a_primitive",
   "teaches": "Module N: circling something means encapsulation — and here that meaning is a theorem."

@@ -1,12 +1,17 @@
 {
   "orbit": 65,
+  "key": "1.0-LNX5L8VJ-2J5LXJC5",
   "members": [
     "nest(Circle,Angle)"
   ],
+  "member_keys": {
+    "nest(Circle,Angle)": "1.24-DJ6XC9-LT85L6-JXNK6JDK-X7V2-N7VD-JCTVL8"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-DJ6XC9-LT85L6-JXNK6JDK-X7V2"
+  ],
   "symmetry": "1",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "1",

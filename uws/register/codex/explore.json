@@ -1093,134 +1093,134 @@
       "layout": "subgroup lattice",
       "structure": "a partial order (subgroups of O(2) under inclusion)",
       "form": "Hasse diagram; marks placed at their own group",
-      "shows": "which groups the alphabet realises, and which it leaves empty",
-      "status": "drawn (F105)"
+      "shows": "which groups the six realise as drawn here (an Angle with equal arms, a Curve whose turning is even about its middle, a Wave with two lobes), and which they leave empty at those settings",
+      "progress": "drawn (F105)"
     },
     {
       "layout": "Cayley table",
       "structure": "a group's multiplication",
       "form": "square matrix, |G| x |G|",
       "shows": "how a mark's own symmetries compose; D2 is 4x4",
-      "status": "drawn (F105)"
+      "progress": "drawn (F105)"
     },
     {
       "layout": "fixed-point table",
       "structure": "a group action's stabilisers",
       "form": "marks x transformations, cell = moved or not",
       "shows": "the symmetry group of each mark, as data rather than a label",
-      "status": "drawn (F105)"
+      "progress": "drawn (F105)"
     },
     {
       "layout": "capacity table",
       "structure": "orbit size = index of the stabiliser",
       "form": "marks x operators, cell = how many distinct states",
       "shows": "what a turn or a mirror can SAY on each mark",
-      "status": "drawn (F105)"
+      "progress": "drawn (F105)"
     },
     {
       "layout": "enantiomorph sheet",
       "structure": "the mirror pairing",
       "form": "two columns: figure, its mirror; a mark per row",
-      "shows": "that exactly one mark is chiral",
-      "status": "drawn (F105)"
+      "shows": "that exactly one of the six is chiral as drawn here: the two-lobe Wave",
+      "progress": "drawn (F105)"
     },
     {
       "layout": "fundamental domain",
       "structure": "the quotient of the figure by its own symmetry",
       "form": "the figure with its generating wedge shaded",
       "shows": "how much of a figure is independent; a Circle's wedge is a point",
-      "status": "drawn (F105)"
+      "progress": "drawn (F105)"
     },
     {
       "layout": "orbit sheet",
       "structure": "a quotient (combinations modulo rotation and reflection)",
       "form": "grid of orbit representatives, members listed",
       "shows": "the thesaurus: which constructions are synonyms",
-      "status": "drawn (F101)"
+      "progress": "drawn (F101)"
     },
     {
       "layout": "orbit collapse map",
       "structure": "the quotient map A x B -> orbits",
       "form": "6x6 per operator, cells coloured by destination orbit",
       "shows": "synonymy made visible: cells that share an orbit look identical",
-      "status": "drawn (F106)"
+      "progress": "drawn (F106)"
     },
     {
       "layout": "commutativity map",
       "structure": "the symmetry of a binary operation",
       "form": "6x6, cell = same / mirror / different",
       "shows": "that A-beside-B and B-beside-A are enantiomorphs",
-      "status": "drawn (F106)"
+      "progress": "drawn (F106)"
     },
     {
       "layout": "distance matrix",
       "structure": "a metric on the orbit set",
       "form": "95x95 heatmap of Hausdorff distance",
-      "shows": "which unnamed orbits are near which named ones",
-      "status": "drawn (F107)"
+      "shows": "which orbits without a sheet word (lore) are near which named ones",
+      "progress": "drawn (F107)"
     },
     {
       "layout": "dendrogram",
       "structure": "a hierarchy induced by that metric",
       "form": "tree, leaves are orbits",
-      "shows": "families among the 91 unnamed figures",
-      "status": "drawn (F107)"
+      "shows": "families among the 91 without a sheet word (lore) figures",
+      "progress": "drawn (F107)"
     },
     {
       "layout": "MDS scatter",
       "structure": "the same metric, embedded",
       "form": "2-D scatter of the orbits",
       "shows": "the shape of the space itself, with its loss stated",
-      "status": "drawn (F107)"
+      "progress": "drawn (F107)"
     },
     {
       "layout": "reachability graph",
       "structure": "a relation: one operand substituted",
       "form": "chord diagram, orbits on a ring ordered by the distance tree",
       "shows": "which figures are one mark-swap apart; true reachability needs depth 3",
-      "status": "drawn (F108)"
+      "progress": "drawn (F108)"
     },
     {
       "layout": "incidence matrix",
       "structure": "a bipartite relation (marks participate in orbits)",
       "form": "6 x 80 boolean",
       "shows": "which marks are load-bearing and which are rare",
-      "status": "drawn (F108)"
+      "progress": "drawn (F108)"
     },
     {
       "layout": "schema join",
       "structure": "a partial function (schema -> operator)",
       "form": "10 rows, operator or a gap",
       "shows": "that four schemas have no operator",
-      "status": "drawn (F108)"
+      "progress": "drawn (F108)"
     },
     {
       "layout": "frame table",
       "structure": "invariance of each relation under reorientation",
       "form": "schemas x drift under a global turn",
       "shows": "that the attested operators are exactly the frame-free ones",
-      "status": "drawn (F108)"
+      "progress": "drawn (F108)"
     },
     {
       "layout": "chirality source map",
       "structure": "a three-valued classification of the orbits",
       "form": "6x6 per operator: achiral / inherited / from arrangement",
-      "shows": "that placement manufactures handedness the alphabet lacks",
-      "status": "drawn (F105)"
+      "shows": "that placement manufactures handedness where neither part carries it",
+      "progress": "drawn (F105)"
     },
     {
       "layout": "depth ladder",
       "structure": "composition beyond two marks",
       "form": "tree or nested cells, depth 3+",
-      "shows": "the triangle and hexagram, which depth 2 cannot reach",
-      "status": "drawn (F109)"
+      "shows": "the triangle and six-pointed star, which depth 2 does not reach",
+      "progress": "drawn (F109)"
     },
     {
       "layout": "modulation strip",
       "structure": "a parameter varying ALONG a mark's extent",
       "form": "one mark, a sweep of the varying parameter",
       "shows": "the second operator family; the spiral needs it",
-      "status": "blocked: modulation-is-a-second-operator-family"
+      "progress": "blocked: 1.0-59VD5KT8-DL2NDTNX"
     }
   ],
   "operator_coordinates": {

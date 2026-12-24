@@ -1,8 +1,8 @@
 # INTEGRITY — verifying a copy of this artifact
 
-**The threat model** (`research/notes/053`): in an adversarial network, copies of a load-bearing
-artifact get tampered with. A reader must be able to distinguish the real artifact from a poisoned
-one **without contacting the authors** (the Voyager constraint).
+**The threat model** (note `053`): in an adversarial network, copies of a load-bearing
+artifact get tampered with. A reader must be able to tell the real artifact from a poisoned one
+**without contacting the authors** (the Voyager constraint).
 
 ## What works today
 
@@ -10,18 +10,21 @@ one **without contacting the authors** (the Voyager constraint).
   head hashes have identical content. Cross-check a copy's history against independent mirrors of
   the repository (GitHub origin, archives) — divergent history is the tamper signal.
 - **The DOI record** (Zenodo, on `README.md`) pins snapshots independently of any git host.
+- **Symbol keys are content-addressed too.** Each key is recomputed from its construction string,
+  so a copy's keys can be checked anywhere against nothing but the constructions, with nothing
+  registered (`KEYS.md` in the UL fluency bundle).
 - **Self-consistency is checkable offline:** `ruby tools/check.rb --strict` and the test suite
-  validate the artifact's internal integrity — a tampered claim registry, broken cross-references,
-  or altered tier contracts fail mechanically. This does not prove provenance; it proves coherence.
+  check the artifact's internal integrity — a tampered record, broken cross-references, or an
+  altered contract fail mechanically. This shows coherence; provenance comes from the hashes and
+  mirrors above.
 
-## Policy — recorded now, honestly marked not started
+## Next constructions
 
 - **Signed release tags**: each release tagged and cryptographically signed; the public key
   published in at least three independent locations (repo, DOI record, key server).
 - **Hash manifest per release**: a `SHA256SUMS` over the tree, inside the signed tag.
 - **Reproducible builds** for `ul-forge` artifacts (WASM, binaries), so a binary can be traced to
-  the source it claims.
+  the source it was built from.
 
-Status for all three: **not-started** (see `seed/INDEX.yaml`). Until they exist, the git-hash +
-mirror cross-check above is the verification path, and this document says so rather than implying
-otherwise — per `TIERS-TRAVEL-WITH-CONTENT`, integrity claims are tiered like everything else.
+`seed/INDEX.yaml` records all three as not started. Until they exist, the git hash and the mirror
+cross-check above are the way to check a copy.

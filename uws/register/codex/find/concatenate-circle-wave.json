@@ -1,15 +1,24 @@
 {
   "orbit": 78,
+  "key": "1.0-TD6K66CN-C6KN89V8",
   "members": [
     "superpose_displaced(Wave,Circle)",
     "superpose_displaced(Circle,Wave)",
     "concatenate(Wave,Circle)",
     "concatenate(Circle,Wave)"
   ],
+  "member_keys": {
+    "superpose_displaced(Wave,Circle)": "1.24-DJ6XC9-X9JLN5-XTD6JJ56-7VLC-2ND7-529CLK",
+    "superpose_displaced(Circle,Wave)": "1.24-DJ6XC9-X9JLN5-XTD6JJ56-7VLC-2ND7-2KTPTK",
+    "concatenate(Wave,Circle)": "1.24-TXJJKP-XPLV7X-7NX8K79T-D99X-CK82-DK7XTV",
+    "concatenate(Circle,Wave)": "1.24-TXJJKP-XPLV7X-7NX8K79T-D99X-CK82-N58LK5"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-DJ6XC9-X9JLN5-XTD6JJ56-7VLC",
+    "1.24-TXJJKP-XPLV7X-7NX8K79T-D99X"
+  ],
   "symmetry": "1",
   "curvature": "smooth",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "0",

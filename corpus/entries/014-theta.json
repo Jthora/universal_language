@@ -1,20 +1,17 @@
 {
   "id": "014-theta",
-  "tier": "VERIFIED",
-  "lexicon": "JUNCTION PAIR — two degree-3 junctions joined by three independent connections",
+  "construction": {
+    "string": "v1 n24 z1 t0 | ell(ratio=1) + seg()@0,0^0*1",
+    "key": "1.24-TXJJKP-L5PLK2-N7NK9VKP-D6N2-PK25-972PD5",
+    "reached_by": "the combination generator: superpose_concentric(Line, Enclosure), superpose_concentric(Enclosure, Line) and cross(Line, Enclosure)",
+    "grain": "A circle with a diameter: both ends of the run touch the loop, making two degree-3 junctions joined by three runs. Shares the connectivity block 1.24-TXJJKP with 007."
+  },
+  "produces": "a pair of junctions: two degree-3 junctions joined by three independent runs, bounding three regions in the plane",
   "description": "Two vertices joined by three parallel edges, the second junction traversed in the opposite sense to the first. Same vertices, same edges, same degree sequence as 015 — the ONLY difference is the cyclic order at one vertex. Read this way the graph bounds three regions in the plane. The degree sequence cannot see the difference and neither can the vertex or edge count; only the rotation carries it.",
   "n_darts": 6,
   "rotations": {
-    "a": [
-      0,
-      2,
-      4
-    ],
-    "b": [
-      1,
-      5,
-      3
-    ]
+    "a": [0, 2, 4],
+    "b": [1, 5, 3]
   },
   "expected": {
     "vertices": 2,
@@ -22,22 +19,9 @@
     "components": 1,
     "faces": 3,
     "genus": 0,
-    "degree_sequence": [
-      3,
-      3
-    ],
-    "same_face": [
-      [
-        0,
-        5
-      ]
-    ],
-    "different_face": [
-      [
-        0,
-        1
-      ]
-    ]
+    "degree_sequence": [3, 3],
+    "same_face": [[0, 5]],
+    "different_face": [[0, 1]]
   },
   "provenance": "map.rs::tests::theta_graph_planar_embedding_has_three_faces",
   "teaches": "Module S/F: the theta graph is the minimal drift case — vertex count, edge count and degree sequence are all blind to the embedding. The rotation is content. Compare 015: the same graph, one dart reordered, a different surface.",

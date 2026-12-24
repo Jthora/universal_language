@@ -77,13 +77,13 @@ EXEMPT = lambda do |path|
     path == 'research/surveys/research-register.md'   # a record of past threads
 end
 
-LIVE = (Dir.glob('**/*.{md,txt}') + Dir.glob('tools/**/*.rb') + ['claims.yaml', 'index.json'])
+LIVE = (Dir.glob('**/*.{md,txt}') + Dir.glob('tools/**/*.rb') + ['catalog.yaml', 'index.json'])
        .uniq.reject { |p| EXEMPT.call(p) }.select { |p| File.file?(p) }
 
 # Files where only the NARROW set applies. The broad inventory patterns would fire on checker
 # headers that quote stale counts as cautionary examples, and on claim prose like "Phase 5 tests
 # it", neither of which is an inventory.
-NARROW_ONLY = lambda { |path| path == 'claims.yaml' || path.start_with?('tools/') }
+NARROW_ONLY = lambda { |path| path == 'catalog.yaml' || path.start_with?('tools/') }
 
 # A bare count is only flagged in phrasings that have actually gone stale here. Deliberately
 # narrow: "191 constructions", "12/12", "Z/2" and "89-94" are results, not inventories.

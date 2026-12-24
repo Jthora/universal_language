@@ -1,13 +1,19 @@
 {
   "orbit": 72,
+  "key": "1.0-766KDVTN-6272VXV9",
   "members": [
     "superpose_displaced(Point,Wave)",
     "superpose_displaced(Wave,Point)"
   ],
+  "member_keys": {
+    "superpose_displaced(Point,Wave)": "1.24-7JTDV5-V2TDCC-879C62N8-PJJL-XN72-VLTJNP",
+    "superpose_displaced(Wave,Point)": "1.24-7JTDV5-V2TDCC-879C62N8-PJJL-XN72-5C5CCL"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-7JTDV5-V2TDCC-879C62N8-PJJL"
+  ],
   "symmetry": "1",
   "curvature": "smooth",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 1,
   "mirror_axes": "0",

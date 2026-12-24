@@ -1,12 +1,17 @@
 {
   "orbit": 52,
+  "key": "1.0-XJLP6NT6-TN6KT2X5",
   "members": [
     "concatenate(Angle,Angle)"
   ],
+  "member_keys": {
+    "concatenate(Angle,Angle)": "1.24-2JN9PX-NXNK2L-5LPJPP7C-55V8-NTJ9-6PD5XV"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-2JN9PX-NXNK2L-5LPJPP7C-55V8"
+  ],
   "symmetry": "1",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 1,
   "mirror_axes": "1",

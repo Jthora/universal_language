@@ -1,13 +1,19 @@
 {
   "orbit": 42,
+  "key": "1.0-C6KTPJ7D-V89KCP6P",
   "members": [
     "superpose_displaced(Angle,Circle)",
     "superpose_displaced(Circle,Angle)"
   ],
+  "member_keys": {
+    "superpose_displaced(Angle,Circle)": "1.24-DJ6XC9-CN9TNV-TJ5N7V8T-PJ7K-TC52-LNDV6N",
+    "superpose_displaced(Circle,Angle)": "1.24-DJ6XC9-CN9TNV-TJ5N7V8T-PJ7K-DVD9-D9K79V"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-DJ6XC9-CN9TNV-TJ5N7V8T-PJ7K"
+  ],
   "symmetry": "1",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "0",

@@ -1,12 +1,17 @@
 {
   "orbit": 89,
+  "key": "1.0-DPP2T5LL-2V6J6V98",
   "members": [
     "nest(Wave,Curve)"
   ],
+  "member_keys": {
+    "nest(Wave,Curve)": "1.24-2JN9PX-PLDTLL-D6686L8V-9722-TXNK-PDJP67"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-2JN9PX-PLDTLL-D6686L8V-9722"
+  ],
   "symmetry": "1",
   "curvature": "smooth",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "0",

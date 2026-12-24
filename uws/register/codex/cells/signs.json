@@ -1,198 +1,150 @@
 {
   "grid": "signs",
-  "title": "the signs",
-  "subtitle": "3 modalities × 4 elements — sign = (n mod 3) × (n mod 4), so Z/12 ≅ Z/3 × Z/4",
+  "title": "the composites",
+  "subtitle": "3 geometry classes × 4 cells — sign = (n mod 3) × (n mod 4), so Z/12 ≅ Z/3 × Z/4",
   "rows": [
-    "Cardinal",
-    "Fixed",
-    "Mutable"
+    "angle-class",
+    "square-class",
+    "arc-class"
   ],
   "cols": [
-    "Fire",
-    "Earth",
-    "Air",
-    "Water"
+    "up-unbarred",
+    "down-barred",
+    "up-barred",
+    "down-unbarred"
   ],
   "cells": [
     {
       "row": 0,
       "col": 0,
-      "kind": "sign",
-      "id": "Aries",
+      "kind": "composite",
       "n": 1,
       "geometry": "angle",
-      "modality": "Cardinal",
-      "element": "Fire",
       "apex": "up",
       "crossbar": "false",
-      "status": "derived",
       "rule": "geometry=n mod 3; apex=n mod 2; crossbar=n mod 4 in {2,3}",
-      "undetermined": "element-bit-assignment"
+      "rests_on": "1.0-NCJKL95D-NN69TN96"
     },
     {
       "row": 0,
       "col": 1,
-      "kind": "sign",
-      "id": "Capricorn",
+      "kind": "composite",
       "n": 10,
       "geometry": "angle",
-      "modality": "Cardinal",
-      "element": "Earth",
       "apex": "down",
       "crossbar": "true",
-      "status": "derived",
       "rule": "geometry=n mod 3; apex=n mod 2; crossbar=n mod 4 in {2,3}",
-      "undetermined": "element-bit-assignment"
+      "rests_on": "1.0-NCJKL95D-NN69TN96"
     },
     {
       "row": 0,
       "col": 2,
-      "kind": "sign",
-      "id": "Libra",
+      "kind": "composite",
       "n": 7,
       "geometry": "angle",
-      "modality": "Cardinal",
-      "element": "Air",
       "apex": "up",
       "crossbar": "true",
-      "status": "derived",
       "rule": "geometry=n mod 3; apex=n mod 2; crossbar=n mod 4 in {2,3}",
-      "undetermined": "element-bit-assignment"
+      "rests_on": "1.0-NCJKL95D-NN69TN96"
     },
     {
       "row": 0,
       "col": 3,
-      "kind": "sign",
-      "id": "Cancer",
+      "kind": "composite",
       "n": 4,
       "geometry": "angle",
-      "modality": "Cardinal",
-      "element": "Water",
       "apex": "down",
       "crossbar": "false",
-      "status": "derived",
       "rule": "geometry=n mod 3; apex=n mod 2; crossbar=n mod 4 in {2,3}",
-      "undetermined": "element-bit-assignment"
+      "rests_on": "1.0-NCJKL95D-NN69TN96"
     },
     {
       "row": 1,
       "col": 0,
-      "kind": "sign",
-      "id": "Leo",
+      "kind": "composite",
       "n": 5,
       "geometry": "square",
-      "modality": "Fixed",
-      "element": "Fire",
       "apex": "up",
       "crossbar": "false",
-      "status": "derived",
       "rule": "geometry=n mod 3; apex=n mod 2; crossbar=n mod 4 in {2,3}",
-      "undetermined": "element-bit-assignment"
+      "rests_on": "1.0-NCJKL95D-NN69TN96"
     },
     {
       "row": 1,
       "col": 1,
-      "kind": "sign",
-      "id": "Taurus",
+      "kind": "composite",
       "n": 2,
       "geometry": "square",
-      "modality": "Fixed",
-      "element": "Earth",
       "apex": "down",
       "crossbar": "true",
-      "status": "derived",
       "rule": "geometry=n mod 3; apex=n mod 2; crossbar=n mod 4 in {2,3}",
-      "undetermined": "element-bit-assignment"
+      "rests_on": "1.0-NCJKL95D-NN69TN96"
     },
     {
       "row": 1,
       "col": 2,
-      "kind": "sign",
-      "id": "Aquarius",
+      "kind": "composite",
       "n": 11,
       "geometry": "square",
-      "modality": "Fixed",
-      "element": "Air",
       "apex": "up",
       "crossbar": "true",
-      "status": "derived",
       "rule": "geometry=n mod 3; apex=n mod 2; crossbar=n mod 4 in {2,3}",
-      "undetermined": "element-bit-assignment"
+      "rests_on": "1.0-NCJKL95D-NN69TN96"
     },
     {
       "row": 1,
       "col": 3,
-      "kind": "sign",
-      "id": "Scorpio",
+      "kind": "composite",
       "n": 8,
       "geometry": "square",
-      "modality": "Fixed",
-      "element": "Water",
       "apex": "down",
       "crossbar": "false",
-      "status": "derived",
       "rule": "geometry=n mod 3; apex=n mod 2; crossbar=n mod 4 in {2,3}",
-      "undetermined": "element-bit-assignment"
+      "rests_on": "1.0-NCJKL95D-NN69TN96"
     },
     {
       "row": 2,
       "col": 0,
-      "kind": "sign",
-      "id": "Sagittarius",
+      "kind": "composite",
       "n": 9,
       "geometry": "arc",
-      "modality": "Mutable",
-      "element": "Fire",
       "apex": "up",
       "crossbar": "false",
-      "status": "derived",
       "rule": "geometry=n mod 3; apex=n mod 2; crossbar=n mod 4 in {2,3}",
-      "undetermined": "element-bit-assignment"
+      "rests_on": "1.0-NCJKL95D-NN69TN96"
     },
     {
       "row": 2,
       "col": 1,
-      "kind": "sign",
-      "id": "Virgo",
+      "kind": "composite",
       "n": 6,
       "geometry": "arc",
-      "modality": "Mutable",
-      "element": "Earth",
       "apex": "down",
       "crossbar": "true",
-      "status": "derived",
       "rule": "geometry=n mod 3; apex=n mod 2; crossbar=n mod 4 in {2,3}",
-      "undetermined": "element-bit-assignment"
+      "rests_on": "1.0-NCJKL95D-NN69TN96"
     },
     {
       "row": 2,
       "col": 2,
-      "kind": "sign",
-      "id": "Gemini",
+      "kind": "composite",
       "n": 3,
       "geometry": "arc",
-      "modality": "Mutable",
-      "element": "Air",
       "apex": "up",
       "crossbar": "true",
-      "status": "derived",
       "rule": "geometry=n mod 3; apex=n mod 2; crossbar=n mod 4 in {2,3}",
-      "undetermined": "element-bit-assignment"
+      "rests_on": "1.0-NCJKL95D-NN69TN96"
     },
     {
       "row": 2,
       "col": 3,
-      "kind": "sign",
-      "id": "Pisces",
+      "kind": "composite",
       "n": 12,
       "geometry": "arc",
-      "modality": "Mutable",
-      "element": "Water",
       "apex": "down",
       "crossbar": "false",
-      "status": "derived",
       "rule": "geometry=n mod 3; apex=n mod 2; crossbar=n mod 4 in {2,3}",
-      "undetermined": "element-bit-assignment"
+      "rests_on": "1.0-NCJKL95D-NN69TN96"
     }
   ],
   "machine_readable": "each <g class='cell'> carries title, desc and data-* attributes; no rendering required",
@@ -200,7 +152,7 @@
     "how": "Re-derive this bundle from source.",
     "commands": [
       "python3 tools/verify_symbology_grammar.py    # 12/12 off the sheets",
-      "python3 tools/symbology_glyph.py --check     # glyphs read back as their rule",
+      "python3 tools/symbology_glyph.py --check # figures read back as their rule",
       "python3 tools/symbol_combinations.py --closure"
     ]
   }

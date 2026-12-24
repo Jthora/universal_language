@@ -47,7 +47,7 @@ BANNER = /retired|superseded|historical|do not cite|archive|status note/i
 
 # Files whose PURPOSE is to discuss the retirement. Not violations.
 ALLOWLIST = %w[
-  FAILURES.md GLOSSARY.md claims.yaml CONTRIBUTING.md
+  FAILURES.md GLOSSARY.md catalog.yaml CONTRIBUTING.md
   RESEARCH-PROTOCOL.md
   STATE-OF-PLAY.md
   research/framework/provable-geometry.md

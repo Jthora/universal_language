@@ -1,388 +1,404 @@
 # Universal Language Thesaurus
 
-> A map of meaning-equivalence classes under geometric transformation.  
-> Two constructions are "synonyms" when related by structure-preserving maps.  
-> This thesaurus is organized by the Erlangen hierarchy: the deeper the equivalence class, the more fundamental the synonymy.
+> A map of categories of constructions under geometric transformation.
+> Two constructions are "synonyms" at a grain when a structure-preserving map of that grain relates them.
+> This thesaurus is organized by the Erlangen hierarchy: the coarser the grain, the more constructions share a category.
+>
+> Frame: [the ontology](../../ONTOLOGY.md). Universal means the universe itself: anywhere the
+> mathematics is the same, these categories hold and the same constructions are neighbours.
 
 ### How This Document Relates to Its Siblings
 
 | If you need... | Consult | Why |
 |----------------|---------|-----|
-| What the symbols look like | **Symbology** (symbology/symbol-map.md) | Symbology defines the marks this thesaurus relates |
-| Rules for valid combinations | **Syntax** (syntax-dictionary.md) | Syntax ensures any synonym you find is well-formed |
-| Why transformations preserve meaning | **Grammar** (grammar-book.md §IV) | Grammar defines the Erlangen hierarchy that organizes this thesaurus |
-| Whether a construction is canonical | **Lexicon** (lexicon/lexicon.md) | Lexicon is normative; Thesaurus is navigational |
+| What the primitives look like | **Symbology** (symbology/symbol-map.md) | Symbology defines the marks this thesaurus relates |
+| Rules for valid combinations | **Syntax** (syntax-dictionary.md) | Syntax makes sure any neighbour you find is well-formed |
+| Why transformations keep a category | **Grammar** (grammar-book.md §IV) | Grammar defines the Erlangen hierarchy that organizes this thesaurus |
+| Records of distinguished constructions | **Lexicon** (lexicon/lexicon.md) | The Lexicon writes records; the Thesaurus maps the neighbours around them |
 | Practical writing procedures | **Writer's Companion** (writing-system/writers-companion.md) | How to draw what the thesaurus helps you find |
-| Compositional equivalence space | **Glyph Composition** (composition/glyph-composition.md) | Defines when two different compositions yield equivalent meaning |
+| Compositional equivalence space | **Composition** (composition/glyph-composition.md) | Defines when two different compositions are the same at a grain |
 
 ---
 
 ## I. PRINCIPLE
 
-In natural-language thesauri, synonymy is a matter of judgment: is "big" really the same as "large"? There's no principled answer.
+In UL, **synonymy is mathematically defined.** Two constructions are synonyms at level L when a
+transformation in that level's symmetry group relates them:
 
-In UL, **synonymy is mathematically defined.** Two constructions are synonyms at level L if they are related by a transformation in that level's symmetry group:
-
-| Level | Group | Synonymy Type | Meaning |
+| Level | Group | Synonymy type | Same at this level |
 |-------|-------|---------------|---------|
-| **Euclidean** | E(n) | **Identical** | Same construction, different position/orientation |
-| **Similarity** | Sim(n) | **Synonym** | Same structure, different scale (emphasis) |
-| **Affine** | Aff(n) | **Paraphrase** | Same parallel structure, different proportions |
-| **Projective** | PGL(n) | **Structural analog** | Same incidence structure, different perspective |
-| **Topological** | Homeo | **Translation** | Same essential meaning, any form |
+| **Euclidean** | E(n) | **Identical** | the same construction at another position or orientation |
+| **Similarity** | Sim(n) | **Synonym** | the same structure at another scale |
+| **Affine** | Aff(n) | **Paraphrase** | the same parallel structure with other proportions |
+| **Projective** | PGL(n) | **Structural analog** | the same incidence structure from another perspective |
+| **Topological** | Homeo | **Translation** | the same topological type, in any form |
+
+The grains of sameness in [the ontology](../../ONTOLOGY.md) are a ladder of the same kind, and a
+computed key carries them as blocks: the key's mirror block holds the Euclidean rung (with position
+on the page a chosen setting), its scale block the similarity rung, and its structure and
+connectivity blocks record which features there are and what touches what. Two keys that share a
+prefix meet at the grain where the prefix ends.
 
 ---
 
-## II. THE EXISTENCE FAMILY (Point-Derived)
+## II. THE POINT FAMILY
 
-### Core: • (Existence)
+### Core: •
 
-| Construction | Level | Relation to Core | Meaning |
-|-------------|-------|------------------|---------|
-| • | — | Identity | "Something is" |
-| •⁺ (scaled up) | Similarity | Synonym | "Something significant is" |
-| •⁻ (scaled down) | Similarity | Synonym | "Something minor is" |
-| •₁ (positioned) | Euclidean | Identical (moved) | "This specific thing is" |
-| •̄ (reflected) | Euclidean | Identical (reflected) | "Something is" (negation requires assertion, not entity) |
-| Ø (void) | — | **Antonym** | "Nothing is" |
+| Construction | Level | Relation to core |
+|-------------|-------|------------------|
+| • | — | Identity |
+| •⁺ (scaled up) | Similarity | Synonym |
+| •⁻ (scaled down) | Similarity | Synonym |
+| •₁ (placed) | Euclidean | Identical (moved) |
+| •̄ (reflected) | Euclidean | Identical (reflected): every mirror leaves a point unchanged; negation acts on assertions, not entities |
+| Ø (the empty surface) | — | **Antonym** |
 
-### Extended Existence Family
+### Extended Point Family
 
-| Concept | Construction | Synonyms (Similarity level) |
-|---------|-------------|---------------------------|
-| **Being** | • | •⁺, •⁻ |
-| **Identity** (self-sameness) | •═• | ≅, ∠0° |
-| **Distinction** (difference) | •──•  | •···•, •╌╌• (at distance) |
-| **Multiplicity** | •,•,•,... | ••• (translation copies) |
-| **Individuality** | •₁ (unique position) | (no similarity synonyms — uniqueness is the point) |
+| # | Construction | Neighbours at the similarity grain |
+|---|-------------|---------------------------|
+| II.1 | • | •⁺, •⁻ |
+| II.2 | •═• | ≅, ∠0° |
+| II.3 | •──• | •···•, •╌╌• (at a distance) |
+| II.4 | •,•,•,... | ••• (translated copies) |
+| II.5 | •₁ (its own position) | none at this grain: its position sets it apart |
 
 ### Antonym Pairs
 
-| Concept | Construction | Antonym | Construction |
-|---------|-------------|---------|-------------|
-| Existence | • | Non-existence | Ø |
-| One | • | Many | •,•,•,... |
-| Here | •_center | There | •_periphery |
-| Specific | •₁ | General | ○ |
+| # | Construction | Antonym | How one reaches the other |
+|---|-------------|-------------|---------|
+| II.6 | • | Ø | removal |
+| II.7 | • | •,•,•,... | one copy against many |
+| II.8 | •_center | •_periphery | the centre of the disc against its edge |
+| II.9 | •₁ | ○ | an indexed point against the Circle |
 
 ---
 
-## III. THE RELATION FAMILY (Line-Derived)
+## III. THE LINE FAMILY
 
-### Core: ─ (Relation)
+### Core: ─
 
-| Construction | Level | Relation to Core | Meaning |
-|-------------|-------|------------------|---------|
-| ─ | — | Identity | "Something relates to something" |
-| → | Euclidean | Directed variant | "Something acts on something" |
-| ← | Euclidean | Inverse | "Something is acted upon" |
-| ↔ | Euclidean | Bidirectional | "Things relate mutually" |
-| ═ | Similarity | Intensified | "Strongly relates" |
-| ╌╌ | Similarity | Attenuated | "Weakly/possibly relates" |
-| ━ | Similarity | Necessitated | "Must relate" |
+| Construction | Level | Relation to core |
+|-------------|-------|------------------|
+| ─ | — | Identity |
+| → | Euclidean | Directed variant |
+| ← | Euclidean | Inverse |
+| ↔ | Euclidean | Both ends marked |
+| ═ | Similarity | Doubled |
+| ╌╌ | Similarity | Broken |
+| ━ | Similarity | Bold |
 
-### Synonymy Classes (Similarity Level)
+### Categories at the Similarity Level
 
-| Class | Members | Common Meaning |
+| # | Members | What they share |
 |-------|---------|---------------|
-| **Action** | →, ══→, →→ | "Directed force from A to B" |
-| **Reception** | ←, ←══, ←← | "Directed force received by A from B" |
-| **Connection** | ─, ═, ━ | "Undirected link between A and B" |
-| **Tentative link** | ╌╌, ···, - - - | "Possible/uncertain connection" |
+| III.1 | →, ══→, →→ | one marked end, pointing away from the first entity |
+| III.2 | ←, ←══, ←← | one marked end, pointing back toward the first entity |
+| III.3 | ─, ═, ━ | no marked end |
+| III.4 | ╌╌, ···, - - - | a broken run |
 
-### Relation Antonym Pairs
+### Antonym Pairs
 
-| Relation | Construction | Antonym | Construction |
-|----------|-------------|---------|-------------|
-| Acts on | → | Is acted upon | ← |
-| Connected | ─ | Disconnected | • •  (gap) |
-| Strong | ═ | Weak | ╌╌ |
-| Necessary | ━ | Possible | ╌╌ |
-| Direct | → | Indirect | →•→ (mediated) |
+| # | Construction | Antonym |
+|----------|-------------|-------------|
+| III.5 | → | ← |
+| III.6 | ─ | • • (a gap) |
+| III.7 | ═ | ╌╌ |
+| III.8 | ━ | ╌╌ |
+| III.9 | → | →•→ (mediated) |
 
 ---
 
-## IV. THE QUALITY FAMILY (Angle-Derived)
+## IV. THE ANGLE FAMILY
 
-### Core Qualities (Structurally Distinguished Angles)
+### Landmark Angles
 
-| Angle | Quality | Synonyms (nearby angles) | Antonym |
-|-------|---------|-------------------------|---------|
-| **0°** | Identity / Agreement | ~5° (near-identity) | 180° (Opposition) |
-| **60°** | Harmony / Balance | 55°–65° (near-harmony) | 120°? or 180° |
-| **90°** | Independence | 85°–95° (near-independence) | 0° (Identity) |
-| **120°** | Complementarity | 115°–125° | 60° (Harmony) |
-| **180°** | Opposition / Negation | 175°–180° (near-opposition) | 0° (Identity) |
-| **360°** | Completion / Return | 355°–360° (near-completion) | 0° (at origin, no journey) |
+| Angle | Neighbours (nearby angles) | Antonym |
+|-------|-------------------------|---------|
+| **0°** | ~5° | 180° |
+| **60°** | 55°–65° | 120°? or 180° |
+| **90°** | 85°–95° | 0° |
+| **120°** | 115°–125° | 60° |
+| **180°** | 175°–180° | 0° |
+| **360°** | 355°–360° | 0° (at the origin, no turn travelled) |
 
-### The Continuous Quality Spectrum
+### The Continuous Opening
 
-Between the structural landmarks, qualities form a continuous gradient. This is the thesaurus's richest space — analogous to a color wheel:
+Between the landmarks, the opening is one continuous gradient, like a colour wheel:
 
 ```
 0°────────60°──────90°──────120°──────180°──────270°──────360°
-Identity  Harmony  Orthog.  Compl.   Opposition  Reflexive  Completion
  ↑                                                           ↑
- └─────────── same point (0° = 360°) ──────────────────────┘
+ └─────────── one direction (0° = 360°) ─────────────────────┘
 ```
 
-**Reading the spectrum:**
-- 0°–60°: Agreement → Cooperation → Harmony
-- 60°–90°: Harmony → Differentiation → Independence
-- 90°–120°: Independence → Complementarity
-- 120°–180°: Complementarity → Tension → Opposition
-- 180°–270°: Opposition → Inversion → Reflexivity
-- 270°–360°: Reflexivity → Return → Completion → Identity
+0° and 360° give the same direction; as turns travelled they differ by one winding (Lexicon
+§3.1.4).
 
-### Quality Thesaurus Entries
+### Ranges of the Opening
 
-| Quality Region | Angular Range | Synonymous Concepts |
+The thesaurus divides the opening into ranges around the landmarks. The ranges are a chosen
+stepping of the continuous opening; a finer stepping gives more ranges.
+
+| # | Angular range | Landmark inside it |
 |---------------|--------------|---------------------|
-| **Agreement** | 0°–15° | same, identical, equivalent, matching, congruent |
-| **Cooperation** | 15°–45° | allied, sympathetic, aligned, concordant |
-| **Harmony** | 45°–75° | balanced, equitable, proportional, resonant |
-| **Differentiation** | 75°–85° | distinct, separate, other, alternative |
-| **Independence** | 85°–95° | orthogonal, unrelated, autonomous, free |
-| **Complementarity** | 95°–135° | complementary, completing, supplementary |
-| **Tension** | 135°–165° | conflicting, straining, competing, resistant |
-| **Opposition** | 165°–180° | opposite, contrary, antithetical, negating |
+| IV.1 | 0°–15° | 0° |
+| IV.2 | 15°–45° | |
+| IV.3 | 45°–75° | 60° |
+| IV.4 | 75°–85° | |
+| IV.5 | 85°–95° | 90° |
+| IV.6 | 95°–135° | 120° |
+| IV.7 | 135°–165° | |
+| IV.8 | 165°–180° | 180° |
 
 ---
 
-## V. THE PROCESS FAMILY (Curve-Derived)
+## V. THE CURVE AND WAVE FAMILY
 
-### Core Processes
+### Core Runs
 
-| Process | Curve | Synonyms | Antonym |
+| # | Construction | Neighbours | Antonym |
 |---------|-------|----------|---------|
-| **Change** | ◠ (generic arc) | ◠⁺ (big change), ◠⁻ (small change) | ─ (no change, straight) |
-| **Cycling** | ○ (circle) | ~~ (oscillation) | → (linear progression) |
-| **Growth** | 𝒮 (outward spiral) | ⌒⁺ (expanding arc) | 𝒮⁻¹ (inward spiral = decay) |
-| **Decay** | 𝒮⁻¹ (inward spiral) | ◠↓ (downward curve) | 𝒮 (growth) |
-| **Oscillation** | ~ (sine wave) | ○ (circle), ◠◠◠ (repeated arcs) | ─ (constant) |
-| **Progression** | ⧖ (helix) | 𝒮→ (spiral + direction) | ○ (cycling without advance) |
+| V.1 | ◠ (generic arc) | ◠⁺, ◠⁻ (scaled up, scaled down) | ─ (straight, no turning) |
+| V.2 | ○ (circle) | ~~ (a periodic wave) | → (a straight directed run) |
+| V.3 | 𝒮 (outward spiral) | ⌒⁺ (an expanding arc) | 𝒮⁻¹ (inward spiral) |
+| V.4 | 𝒮⁻¹ (inward spiral) | ◠↓ (a curve turning downward) | 𝒮 |
+| V.5 | ~ (sine wave) | ○ (circle), ◠◠◠ (repeated arcs) | ─ (constant) |
+| V.6 | ⧖ (helix) | 𝒮→ (spiral + direction) | ○ (a cycle without advance) |
 
-### Process Antonym Pairs
+### Antonym Pairs
 
-| Process | Symbol | Antonym | Symbol |
-|---------|--------|---------|--------|
-| Growth | 𝒮 | Decay | 𝒮⁻¹ |
-| Change | ◠ | Stasis | ─ |
-| Advance | ⧖ | Return | ○ |
-| Acceleration | κ↑ (increasing curvature) | Deceleration | κ↓ |
-| Creation | Ø → • | Destruction | • → Ø |
+| # | Construction | Antonym |
+|---------|--------|---------|
+| V.7 | 𝒮 | 𝒮⁻¹ |
+| V.8 | ◠ | ─ |
+| V.9 | ⧖ | ○ |
+| V.10 | κ↑ (increasing curvature) | κ↓ |
+| V.11 | Ø → • | • → Ø |
 
-### Process Synonymy Classes (Topological Level)
+### Categories at the Topological Level
 
-At the topological level, processes are classified by their **fundamental group**:
+At the topological level, runs are classified by their **fundamental group**:
 
-| π₁ | Topological Type | Process Class | Members |
-|----|-----------------|---------------|---------|
-| {e} | Simply connected (arc) | **One-shot process** | ◠, ⌒, any open curve |
-| ℤ | One loop | **Cyclic process** | ○, ~, oscillation |
-| ℤ×ℤ | Two loops | **Doubly-cyclic** | Lissajous, coupled oscillators |
-| Free | Figure-eight | **Self-crossing** | Paradoxical process, strange loop |
+| # | π₁ | Topological type | Members |
+|----|----|-----------------|---------------|
+| V.12 | {e} | Simply connected (an arc) | ◠, ⌒, any open run; the drawn wave ~ is an arc too |
+| V.13 | ℤ | One loop | ○, any single closed run; the phase of a periodic wave returns each period, so the phase lives on a circle |
+| V.14 | ℤ×ℤ | Two commuting loops: the torus | the phase space of two coupled periodic motions; a Lissajous figure is a run on that torus drawn onto the plane |
+| V.15 | F₂ (free) | Figure-eight | a run that crosses itself once and closes |
 
 ---
 
-## VI. THE CONCEPT FAMILY (Enclosure-Derived)
+## VI. THE ENCLOSURE FAMILY
 
-### Concept Types by Symmetry
+### Enclosure Shapes by Symmetry
 
-| Enclosure | Symmetry | Concept Class | Synonymous Enclosures |
-|-----------|----------|--------------|----------------------|
-| △ | D₃ | Fundamental | Any 3-sided enclosure |
-| □ | D₄ | Structural | Any 4-sided regular enclosure |
-| ⬠ | D₅ | Organic | Any 5-sided regular enclosure |
-| ⬡ | D₆ | Networked | Any 6-sided regular enclosure |
-| ○ | SO(2) | Universal | Any smooth closed curve |
+| Enclosure | Symmetry | Neighbours at the coarser grain |
+|-----------|----------|----------------------|
+| △ | D₃ | any 3-sided enclosure |
+| □ | D₄ | any 4-sided regular enclosure |
+| ⬠ | D₅ | any 5-sided regular enclosure |
+| ⬡ | D₆ | any 6-sided regular enclosure |
+| ○ | O(2) | any smooth closed curve |
 
-### Concept Antonym Pairs
+The keys of △, □ and ○ share the connectivity block `1.24-CP9C7K` (one closed run): at the
+connectivity grain they are one category.
 
-| Concept | Construction | Antonym | Construction |
-|---------|-------------|---------|-------------|
-| Whole | ○{...many...} | Part | △{•} |
-| Defined | □{clearly bounded} | Undefined | ╌╌╌{fuzzy boundary} |
-| Universal | ○ | Particular | △ |
-| Open | enclosure with gap in boundary | Closed | enclosure with complete boundary |
-| Simple | genus-0 enclosure | Complex | genus-2+ enclosure |
-| Full | enclosure with dense interior | Empty | enclosure with vacant interior |
+### Antonym Pairs
+
+| # | Construction | Antonym |
+|---------|-------------|---------|
+| VI.1 | ○{•,•,•,...} (many inside a Circle) | △{•} (one inside a triangle) |
+| VI.2 | □{...} with an unbroken boundary | ╌╌╌{...} with a broken boundary |
+| VI.3 | ○ | △ |
+| VI.4 | an enclosure with a gap in its boundary | an enclosure with a complete boundary |
+| VI.5 | a region with no holes (genus 0) | a region with two or more holes |
+| VI.6 | an enclosure with a dense interior | an enclosure with a vacant interior |
 
 ---
 
 ## VII. CROSS-CATEGORY THESAURUS
 
-> **Note:** The "Primary Construction" column provides reference anchors for the synonym relationships — it is not a source of canonical definitions. For the canonical treatment of structurally distinguished constructions (with tier justifications), see the **Lexicon** (lexicon/lexicon.md §8.3). The synonym and level-of-equivalence data in this section IS the thesaurus's unique contribution.
->
-> **Tier status:** Abstract concept entries below are **T2 (Structurally Distinguished)** or **T3 (Conventional)** — their geometric constructions are valid but the natural-language labels are grounding decisions, not geometric facts. Emotional/experiential concept entries are **T3 (Conventional)** and particularly speculative; they demonstrate how the thesaurus *could* extend into subjective domains but should not be treated as canonical.
+> The first construction in each row is an anchor for its neighbours. The Lexicon writes records for
+> the constructions the definitions single out (Lexicon §8.3 points here). The neighbour columns and
+> the level of each are this thesaurus's own map.
 
-### Abstract Concepts (Compound Synonymy)
+### Compound Constructions and Their Neighbours
 
-| Concept | Primary Construction | Synonym 1 | Synonym 2 | Level |
+| # | Anchor | Neighbour 1 | Neighbour 2 | Level |
 |---------|---------------------|-----------|-----------|-------|
-| **Truth** | ○{•} | ○{•⁺} | ○̄{Ø}̄ (double negation of emptiness) | Topological |
-| **Knowledge** | ○{○{•}─∠60°─○} | □{•↔○} | ○{•═○} | Affine |
-| **Change** | ◠ within □ | □{◠} | □{𝒮⁻} | Similarity |
-| **Freedom** | •↑ (unbounded ray) | •↑↑ | •⁺↑ | Similarity |
-| **Constraint** | □{•} | △{•} | ○small{•} | Affine |
-| **Cause** | •══→→• | •━→• | •→→• | Similarity |
-| **Time** | ⧖ | ◠→ | 𝒮→ | Topological |
-| **Space** | □{•,•,•,•} | ○{•,•,•,•} | grid of • | Affine |
+| VII.1 | ○{•} | ○{•⁺} | ○̄{Ø}̄ (double negation of emptiness) | Topological |
+| VII.2 | ○{○{•}─∠60°─○} | □{•↔○} | ○{•═○} | Affine |
+| VII.3 | ◠ within □ | □{◠} | □{𝒮⁻} | Similarity |
+| VII.4 | •↑ (unbounded ray) | •↑↑ | •⁺↑ | Similarity |
+| VII.5 | □{•} | △{•} | ○small{•} | Affine |
+| VII.6 | •══→→• | •━→• | •→→• | Similarity |
+| VII.7 | ⧖ | ◠→ | 𝒮→ | Topological |
+| VII.8 | □{•,•,•,•} | ○{•,•,•,•} | a grid of • | Affine |
 
-### Emotion/Experience Concepts
+Where the generator builds the anchors, the keys say at which grain two constructions meet. □{•},
+△{•} and ○{•} (rows VII.1 and VII.5) share the connectivity block `1.24-T2NX65` (a closed run with a
+point inside it) and part at the structure block, where the shape of the run is written (Lexicon
+§4.1).
 
-| Concept | Primary | Synonym at Similarity | Synonym at Topological |
+### Further Compound Constructions
+
+| # | Anchor | Neighbour at the similarity grain | Neighbours at the topological grain |
 |---------|---------|----------------------|----------------------|
-| **Love** | ○{•≅•} | ○{•═•} | any simply-connected region containing identified pair |
-| **Fear** | •←══□ | •←━□ | any receiving-relation from enclosure (constraint threatens existence) |
-| **Joy** | ⬠{𝒮}⁺ | ⬠{◠↑}⁺ | any living-enclosure with outward growth |
-| **Sorrow** | ⬠{𝒮⁻¹} | ⬠{◠↓} | any living-enclosure with inward decay |
-| **Anger** | •══∠180°══• | •━∠180°━• | any strong opposition between existences |
-| **Wonder** | ○{?} (rotated 180°) | ○{◠◠?} | any complete-concept containing questioning |
-| **Peace** | △∠60°△∠60°△ | ⬡{∠60°,∠60°,...} | any fully-harmonious balanced structure |
+| VII.9 | ○{•≅•} | ○{•═•} | any region without holes holding two identified points |
+| VII.10 | •←══□ | •←━□ | any run directed from an enclosure to a point |
+| VII.11 | ⬠{𝒮}⁺ | ⬠{◠↑}⁺ | any pentagon holding a run that turns outward |
+| VII.12 | ⬠{𝒮⁻¹} | ⬠{◠↓} | any pentagon holding a run that turns inward |
+| VII.13 | •══∠180°══• | •━∠180°━• | any two points joined by a doubled or bold run at 180° |
+| VII.14 | ○{?} (rotated 180°) | ○{◠◠?} | any Circle holding a half-turned construction |
+| VII.15 | △∠60°△∠60°△ | ⬡{∠60°,∠60°,...} | any construction whose angles are all 60° |
 
 ---
 
-## VII-B. ASSERTION-LEVEL SEMANTIC PATHWAYS
+## VII-B. ASSERTION-LEVEL PATHWAYS
 
 ### Epistemic Stance (modify_assertion Modifier Families)
 
-The `modify_assertion` operation decorates the assertion frame boundary. Different boundary styles encode different epistemic stances — the speaker's relationship to the truth of the assertion.
+The `modify_assertion` operation decorates the frame boundary of an assertion. Different boundary
+styles carry different epistemic stances toward the assertion's truth.
 
-| Modifier | Frame Style | Synonymous Expressions | Antonymous Stance |
-|----------|------------|----------------------|-------------------|
-| **Evidential** | Dotted (···) | "apparently," "reportedly," "I hear that," "it seems" | Emphatic (direct witness) |
-| **Emphatic** | Double (═══) | "definitely," "certainly," "I know that," "undeniably" | Hedged (uncertain) |
-| **Hedged** | Wavy (~~~) | "maybe," "sort of," "arguably," "to some extent" | Emphatic (certain) |
+| Modifier | Frame style | Antonymous stance |
+|----------|------------|-------------------|
+| **Evidential** | Dotted (···) | Emphatic |
+| **Emphatic** | Double (═══) | Hedged |
+| **Hedged** | Wavy (~~~) | Emphatic |
 
 **Epistemic gradient:** Emphatic → Default → Hedged → Evidential
 ```
 ═══ ──────── ─── ────────── ~~~ ────────── ···
-certain     plain          tentative      reported
-(direct)    (unmarked)     (uncertain)    (indirect)
+double       solid          wavy           dotted
 ```
 
-### Variable Binding Semantic Pathways
+### Variable Binding Pathways
 
-The `bind` operation (○_x → ●_x) establishes co-reference — all instances of the same variable refer to the same entity. Related semantic concepts:
+The `bind` operation (○_x → ●_x) establishes co-reference: every instance of the same variable
+refers to the same entity.
 
-| Concept | UL Construction | Synonymous Expressions |
-|---------|----------------|----------------------|
-| **Co-reference** | bind(x, a) with multiple ●_x | "the same x," "that x again," "it" (pronoun) |
-| **Universal scope** | bind(x, quantify(m_∀, e_x)) | "for all x," "every x," "each x" |
-| **Existential scope** | bind(x, quantify(m_∃, e_x)) | "there exists an x," "some x," "a certain x" |
-| **Nested scope** | outer-bind(x, inner-bind(y, ...)) | "for every x, there is some y such that..." |
+| Construction | What it produces |
+|----------------|----------------------|
+| bind(x, a) with several ●_x | co-reference |
+| bind(x, quantify(m_∀, e_x)) | universal scope |
+| bind(x, quantify(m_∃, e_x)) | existential scope |
+| outer-bind(x, inner-bind(y, ...)) | nested scope: ∀x ∃y |
 
 ### Graduated Quantification Spectrum
 
-The graduated `quantify` operation (p ∈ [0,1]) encodes quantificational force as a continuous spectrum:
+The graduated `quantify` operation (p ∈ [0,1]) gives quantificational force as a continuous
+spectrum:
 
-| Fill Proportion (p) | Quantifier | Synonymous Expressions |
-|---------------------|-----------|----------------------|
-| **p = 1.0** | Universal (∀) | "all," "every," "each," "the totality of" |
-| **p ≈ 0.8** | Most | "most," "the majority of," "almost all" |
-| **p ≈ 0.5** | About half | "about half," "roughly equal parts" |
-| **p ≈ 0.3** | Some/few | "some," "a few," "several" |
-| **p → 0⁺** | Existential (∃) | "at least one," "some," "there exists" |
-| **p = 0** | None (¬∃) | "no," "none," "not any" |
+| Fill proportion (p) | Quantifier |
+|---------------------|-----------|
+| **p = 1.0** | Universal (∀) |
+| **p ≈ 0.8** | Most |
+| **p ≈ 0.5** | About half |
+| **p ≈ 0.3** | Some, few |
+| **p → 0⁺** | Existential (∃) |
+| **p = 0** | None (¬∃) |
 
-### Modal Semantic Pathways
+### Modal Pathways
 
-The defined modal operators (`claims.yaml` (retired)) create pathways between actual assertions and their modal counterparts. Modality = quantification over possible worlds via accessibility relations.
+The defined modal operators (Syntax §3.14) open pathways between assertions and their modal
+counterparts. Modality is quantification over possible worlds through accessibility relations.
 
-| Concept | UL Construction | Synonymous Expressions |
-|---------|----------------|----------------------|
-| **Necessity** (alethic) | necessary(r_alethic, a) | "must be," "necessarily," "cannot be otherwise," "it is certain that" |
-| **Possibility** (alethic) | possible(r_alethic, a) | "might be," "possibly," "could be," "it is conceivable that" |
-| **Knowledge** | necessary(r_K_α, a) | "α knows that," "it is known that," "α is certain that" |
-| **Belief** | possible(r_K_α, a) | "α believes that," "for all α knows," "α considers it possible" |
-| **Obligation** | necessary(r_O, a) | "must," "should," "ought to," "is required to," "it is obligatory that" |
-| **Permission** | possible(r_O, a) | "may," "is allowed to," "is permitted to," "it is acceptable that" |
-| **Ability** | possible(r_ability_α, a) | "can," "is able to," "has the capacity to," "could" |
-| **Counterfactual** | counterfactual(a, b) | "if it were that a, then b," "had a, then b," "would have been" |
+| Modal operator | UL construction |
+|---------|----------------|
+| **Necessity** (alethic) | necessary(r_alethic, a) |
+| **Possibility** (alethic) | possible(r_alethic, a) |
+| **Knowledge** (epistemic) | necessary(r_K_α, a) |
+| **Belief** (epistemic) | possible(r_K_α, a) |
+| **Obligation** (deontic) | necessary(r_O, a) |
+| **Permission** (deontic) | possible(r_O, a) |
+| **Ability** | possible(r_ability_α, a) |
+| **Counterfactual** | counterfactual(a, b) |
 
 #### Modal Negation Spectrum
 
-| Expression | Formal | Synonyms |
-|-----------|--------|----------|
-| **Impossible** | negate(possible(r, a)) = necessary(r, negate(a)) | "cannot," "impossible," "ruled out" |
-| **Not necessary** | negate(necessary(r, a)) = possible(r, negate(a)) | "needn't," "not required," "optional" |
-| **Forbidden** | necessary(r_O, negate(a)) | "must not," "forbidden," "prohibited" |
-| **Contingent** | possible(r, a) ∧ possible(r, negate(a)) | "contingent," "may or may not," "undetermined" |
+| Operator | Formal |
+|-----------|--------|
+| **Impossible** | negate(possible(r, a)) = necessary(r, negate(a)) |
+| **Not necessary** | negate(necessary(r, a)) = possible(r, negate(a)) |
+| **Forbidden** | necessary(r_O, negate(a)) |
+| **Contingent** | possible(r, a) ∧ possible(r, negate(a)) |
 
 ---
 
 ## VIII. TRANSFORMATION THESAURUS
 
-How to navigate between related meanings by applying geometric transformations:
+The geometric transformations and operations that lead from a construction X to its neighbours:
 
-### From Any Concept X:
-
-| To Get: | Apply: | Example |
+| # | Apply | What it gives on X |
 |---------|--------|---------|
-| **Opposite of X** | Reflect (∠180°) | Truth → Falsity |
-| **More intense X** | Scale up | warm → hot → burning |
-| **Less intense X** | Scale down | warm → lukewarm → tepid |
-| **X as a quality** | abstract(X) | wood → wooden, structure → structural |
-| **X as a fact** | embed(predicate(•, →, X)) | rain → "the fact that it rains" |
-| **X in the past** | Translate leftward | is → was |
-| **X in the future** | Translate rightward | is → will be |
-| **X from another perspective** | Rotate by θ | "A kills B" → rotate → "B dies because of A" |
-| **X at a higher level** | Project (collapse dimension) | "this dog" → "dogs" → "animals" |
-| **X at a lower level** | Section (intersect plane) | "animals" → "dogs" → "this dog" |
-| **X as a question** | Rotate 180° | "It rains" → "Does it rain?" |
-| **Many X** | Translation copies | dog → dogs |
-| **Hypothetical X** | Dashed lines / possible(r, X) | "is" → "might be" |
-| **Necessary X** | Bold lines / necessary(r, X) | "is" → "must be" |
-| **If X were true, Y** | counterfactual(X, Y) | "if X, then Y would be" |
-| **X is known** | necessary(r_K_α, X) | "X" → "α knows that X" |
-| **X is obligatory** | necessary(r_O, X) | "X" → "X must be done" |
-| **X done to another** | compose with predicate | "run" → "make run" |
-| **Reversed X** | invert(X) | "A teaches B" → "B learns from A" |
-| **Apparently X** | modify_assertion(m_evidential, X) | "it rains" → "apparently it rains" |
-| **Certainly X** | modify_assertion(m_emphatic, X) | "it rains" → "it definitely rains" |
-| **Maybe X** | modify_assertion(m_hedged, X) | "it rains" → "it might rain" |
-| **For all, X** | bind(x, quantify(m_∀, e_x, ...)) | "dogs bark" → "every dog barks" |
-| **X as a question** | Set φ = query | "it rains" → "does it rain?" |
-| **X as a command** | Set φ = direct | "close the door" → "Close the door!" |
-| **X as a promise** | Set φ = commit | "I return" → "I promise to return" |
-| **X as an expression** | Set φ = express | "I am sorry" → "I apologize" |
-| **X as a declaration** | Set φ = declare | "you are married" → "I pronounce you married" |
+| VIII.1 | Reflect (∠180°) | X's antonym: the maximal inversion |
+| VIII.2 | Scale up | X at a larger ratio |
+| VIII.3 | Scale down | X at a smaller ratio |
+| VIII.4 | abstract(X) | X's outline as a modifier |
+| VIII.5 | embed(predicate(•, →, X)) | X inside an assertion, taken as an entity |
+| VIII.6 | Translate leftward | X earlier along the reading axis |
+| VIII.7 | Translate rightward | X later along the reading axis |
+| VIII.8 | Rotate by θ | X turned |
+| VIII.9 | Project (collapse a dimension) | a coarser description of X |
+| VIII.10 | Section (intersect with a plane) | a finer description of X |
+| VIII.11 | Rotate 180° | X half-turned |
+| VIII.12 | Translation copies | X repeated |
+| VIII.13 | Dashed lines / possible(r, X) | X under ◇ |
+| VIII.14 | Bold lines / necessary(r, X) | X under □ |
+| VIII.15 | counterfactual(X, Y) | Y in the closest worlds where X holds |
+| VIII.16 | necessary(r_K_α, X) | X under α's epistemic □ |
+| VIII.17 | necessary(r_O, X) | X under the deontic □ |
+| VIII.18 | compose with predicate | X as one step of a composed relation |
+| VIII.19 | invert(X) | X with its direction reversed |
+| VIII.20 | modify_assertion(m_evidential, X) | X in a dotted frame |
+| VIII.21 | modify_assertion(m_emphatic, X) | X in a double frame |
+| VIII.22 | modify_assertion(m_hedged, X) | X in a wavy frame |
+| VIII.23 | bind(x, quantify(m_∀, e_x, ...)) | X under ∀ |
+| VIII.24 | Set φ = query | X with force query |
+| VIII.25 | Set φ = direct | X with force direct |
+| VIII.26 | Set φ = commit | X with force commit |
+| VIII.27 | Set φ = express | X with force express |
+| VIII.28 | Set φ = declare | X with force declare |
 
 #### Illocutionary Force Spectrum
 
-| Expression | Force (φ) | Synonyms / paraphrases |
-|-----------|-----------|----------------------|
-| **Assertion** | assert (default) | "state," "claim," "report," "describe," "affirm" |
-| **Question** | query | "ask," "inquire," "wonder," "interrogate" |
-| **Command** | direct | "order," "request," "demand," "instruct," "tell to" |
-| **Promise** | commit | "vow," "pledge," "swear," "guarantee," "commit to" |
-| **Expression** | express | "apologize," "thank," "congratulate," "lament," "bewail" |
-| **Declaration** | declare | "pronounce," "decree," "declare," "name," "christen," "rule" |
+| Force (φ) |
+|-----------|
+| assert (default) |
+| query |
+| direct |
+| commit |
+| express |
+| declare |
 
-#### Force Negation vs. Content Negation
+#### Force Negation and Content Negation
 
-| Expression | Formal | Meaning |
+| Operation | Formal | What changes |
 |-----------|--------|---------|
-| **Content negation** | negate(a[φ]) = a'[φ] | "I promise NOT to return" (still a promise) |
-| **Force retraction** | modify_assertion(m_retracted, a[φ]) | "I take back my promise" (no longer a promise) |
+| **Content negation** | `negate(a[φ]) = a'[φ]` | the content flips; the force stays |
+| **Force taken back** | `modify_assertion(m_retracted, a[φ])` | the force is set aside; the content stays |
 
 #### Pragmatic Inference Pathways
 
-Conventional inference patterns connecting surface meaning to intended meaning:
+Conventional inference patterns joining surface meaning to intended meaning:
 
-| Surface form | Surface force | → Intended force | Pattern |
-|-------------|--------------|-----------------|---------|
-| "Can you X?" | query (ability) | direct (request) | CI-1: φ_query(◇_ability(a)) ⟹ φ_direct(a) |
-| "Would you like X?" | query (desire) | commit (offer) | CI-2: φ_query(desire(a)) ⟹ φ_commit(a) |
-| "Is anyone X?" | query (existence) | direct (request) | CI-3: rhetorical query ⟹ directive |
+| Surface force | → Intended force | Pattern |
+|--------------|-----------------|---------|
+| query (ability) | direct (request) | CI-1: φ_query(◇_ability(a)) ⟹ φ_direct(a) |
+| query (desire) | commit (offer) | CI-2: φ_query(desire(a)) ⟹ φ_commit(a) |
+| query (existence) | direct (request) | CI-3: rhetorical query ⟹ directive |
 
-**Scalar implicature pathways** (weaker term implies negation of stronger):
-- "some" → "not all" (SI-1: quantifier scale)
-- "A or B" → "not (A and B)" (SI-2: disjunction exclusivity)
-- "possible" → "not necessary" (SI-3: modal scale)
+**Scalar implicature pathways** (the weaker term implies the negation of the stronger):
+- ∃ ⟹ ¬∀ (SI-1: quantifier scale)
+- a ∨ b ⟹ ¬(a ∧ b) (SI-2: disjunction exclusivity)
+- ◇a ⟹ ¬□a (SI-3: modal scale)
 
-**Scope boundary (⚠️):** Sarcasm and irony have representable structure (epistemic state ≠ asserted content) but detection requires non-compositional reasoning. See `claims.yaml` (retired)
+**Ironic readings:** an ironic utterance has a construction of its own: the epistemic state differs
+from the asserted content. Telling which construction a speaker means takes reasoning that is not
+compositional; that is the next construction for these inference rules.
 
 ---
 
@@ -390,47 +406,53 @@ Conventional inference patterns connecting surface meaning to intended meaning:
 
 ### By Geometric Operation
 
-Want to find a synonym? Apply a structure-preserving transformation:
-- **Same meaning, different emphasis:** Scale (Similarity group)
-- **Same structure, different content:** Affine transformation
-- **Same deep meaning, any form:** Homeomorphism (topological equivalence)
+To find a neighbour, apply a structure-preserving transformation:
+- **Same construction, another scale:** Scale (Similarity group)
+- **Same structure, other proportions:** Affine transformation
+- **Same topological type, any form:** Homeomorphism (topological equivalence)
 
-### By Semantic Proximity
+### By Proximity
 
-Close meanings share more geometric structure:
-- **Nearest neighbors** share everything except position (Euclidean synonyms)
-- **Close neighbors** share angles and ratios (Similarity synonyms)
-- **Structural neighbors** share parallel structure (Affine synonyms)
-- **Deep neighbors** share incidence (Projective synonyms)
-- **Essential neighbors** share topology (Topological synonyms)
+Close constructions share more geometric structure:
+- **Nearest neighbours** share everything except position (Euclidean synonyms)
+- **Close neighbours** share angles and ratios (Similarity synonyms)
+- **Structural neighbours** share parallel structure (Affine synonyms)
+- **Deep neighbours** share incidence (Projective synonyms)
+- **Topological neighbours** share topology (Topological synonyms)
+
+With computed keys, proximity is read off the blocks: the longer the prefix two keys share, the
+finer the grain at which their constructions meet.
 
 ### By Antonym Search
 
-Every concept's antonym is found by the transformation that maximally inverts it:
-- **For angles:** Add 180° (opposition)
-- **For directions:** Reverse (invert)
-- **For scales:** Reciprocal (large → small)
-- **For enclosures:** Interior ↔ Exterior (complement)
-- **For processes:** Reverse curvature (growth → decay)
+Every construction's antonym is reached by the transformation that inverts it most:
+- **For angles:** add 180° (opposite direction)
+- **For directions:** reverse (invert)
+- **For scales:** reciprocal (large → small)
+- **For enclosures:** interior ↔ exterior (complement)
+- **For curves:** reverse the curvature (outward spiral → inward spiral)
 
 ---
 
-## X. INDEX: CONCEPTS BY TOPOLOGICAL EQUIVALENCE CLASS
+## X. INDEX: CONSTRUCTIONS BY FUNDAMENTAL GROUP
 
-The deepest classification. Concepts with the same fundamental group are the "same meaning" at the most abstract level.
+The coarsest classification here. Constructions with the same fundamental group are one category at
+the topological rung. A connected drawing made of runs has a free fundamental group whose rank is
+the number of bounded regions it encloses.
 
-### Simply Connected (π₁ = {e}) — Simple Concepts
-Existence, Truth, Identity, Unity, Point, Being, Presence, Here, Now, This
+### Simply Connected (π₁ = {e})
+•, ─, ∠, ◠, ~ and every open run; every filled region without holes.
 
-### One-Loop (π₁ = ℤ) — Self-Referential Concepts
-Cycle, Return, Self, Consciousness, Recursion, Feedback, Habit, Ritual, Orbit
+### One Loop (π₁ = ℤ)
+○ and every single closed run; a region with one hole.
 
-### Two-Loop (π₁ = ℤ × ℤ) — Dialectical Concepts
-Dialogue, Debate, Duality, Complementarity, Wave-Particle, Freedom-Constraint
+### Two Commuting Loops (π₁ = ℤ × ℤ)
+The torus: a surface, reached by the higher-dimensional constructions (SYNTHESIS Path 3).
 
-### Free Group (π₁ = F₂) — Paradoxical Concepts
-Paradox, Self-reference ("this statement is false"), Strange loop, Gödel sentence, Liar's paradox
+### Free Group (π₁ = F₂)
+The figure-eight; a region with two holes; any connected drawing of runs enclosing two bounded
+regions.
 
-### Higher Genus — Multiply-Complex Concepts
-Networks, Ecosystems, Languages themselves, Societies, Economies
-(These have fundamental groups of increasing complexity, reflecting their irreducible structural intricacy.)
+### Higher Free Groups (π₁ = F_k)
+Connected drawings of runs enclosing k bounded regions: networks of crossing and touching runs,
+whose groups grow with the number of regions they separate.

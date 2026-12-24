@@ -1,15 +1,30 @@
 {
   "id": "007-adjacency",
-  "tier": "VERIFIED",
-  "lexicon": "ADJACENCY — regions R1 and R2 share a boundary",
+  "construction": {
+    "string": "v1 n24 z1 t90 | lobe.angled(closed,opening=60) + seg()@0.4167,0^0*0.875",
+    "key": "1.24-TXJJKP-N6XKTN-2XKD5V7T-CPVD-58L6-X825K7",
+    "reached_by": "written for this entry from its parts: a triangle with a run from one corner to the middle of the opposite side, which makes two triangles sharing that run",
+    "grain": "Both ends of the run touch the loop. Shares the connectivity block 1.24-TXJJKP (a loop and a run in contact) with 014's theta, and smoothing 007's two degree-2 vertices would leave 014's values: two degree-3 vertices, three edges, three faces, genus 0."
+  },
+  "produces": "contact along a run (adjacency): two bounded regions share a boundary run",
   "description": "Two triangles sharing edge AB. The shared edge's two darts lie in two DIFFERENT bounded regions — that is what 'adjacent regions' is, structurally: co-boundary. Connected, so no nesting is needed and the genus formula applies.",
   "n_darts": 10,
-  "rotations": { "v0": [0, 9, 5], "v1": [1, 2, 6], "v2": [3, 4], "v3": [7, 8] },
-  "expected": {
-    "vertices": 4, "edges": 5, "faces": 3, "genus": 0, "components": 1,
-    "degree_sequence": [2, 2, 3, 3],
-    "same_face": [[0, 2]], "different_face": [[0, 1], [1, 3]]
+  "rotations": {
+    "v0": [0, 9, 5],
+    "v1": [1, 2, 6],
+    "v2": [3, 4],
+    "v3": [7, 8]
   },
-  "provenance": "derived in research/notes/056; verified by this harness",
+  "expected": {
+    "vertices": 4,
+    "edges": 5,
+    "faces": 3,
+    "genus": 0,
+    "components": 1,
+    "degree_sequence": [2, 2, 3, 3],
+    "same_face": [[0, 2]],
+    "different_face": [[0, 1], [1, 3]]
+  },
+  "provenance": "derived in note 056; checked by this harness",
   "teaches": "Module S: RCC-8's EC (externally connected) as a fact about face orbits."
 }

@@ -1,201 +1,224 @@
 # Universal Grammar Book
 
-> How meaning emerges from geometric relationships.  
-> Grammar is not a set of arbitrary rules — it is the catalogue of possible geometric relationships between objects.  
-> Parts of speech are symmetry classifications. Sentence structure is figure composition.
+> How meaning emerges from geometric relationships.
+> Grammar is the map of the possible geometric relationships between objects.
+> A symbol's symmetry group says which changes it can carry. Sentence structure is figure composition.
+>
+> Frame: [the ontology](../../ONTOLOGY.md). Universal means the universe itself: anywhere the
+> mathematics is the same, these relationships hold and produce the same meaning.
 
 ### How This Document Relates to Its Siblings
 
 | If you need... | Consult | Why |
 |----------------|---------|-----|
-| What the atomic symbols look like | **Symbology** (symbology/symbol-map.md) | Symbology defines the marks; Grammar explains why they mean what they mean |
-| Mechanical rules for valid combinations | **Syntax** (syntax-dictionary.md) | Syntax provides the construction rules; Grammar provides the semantic theory |
-| Whether a construction is canonical | **Lexicon** (lexicon/lexicon.md) | Lexicon assigns tiers (T1/T2/T3) — see §8.3 for what's canonical vs. conventional |
-| Related meanings and synonyms | **Thesaurus** (thesaurus/thesaurus.md) | Thesaurus navigates the Erlangen hierarchy for synonym-finding |
+| What the primitives look like | **Symbology** (symbology/symbol-map.md) | Symbology defines the marks; Grammar reads what their relationships produce |
+| Mechanical rules for valid combinations | **Syntax** (syntax-dictionary.md) | Syntax provides the construction rules; Grammar provides the reading of relationships |
+| Records of distinguished constructions | **Lexicon** (lexicon/lexicon.md) | The Lexicon writes out definitions used and what each construction produces (§8.3 points to compound constructions) |
+| Neighbouring constructions | **Thesaurus** (thesaurus/thesaurus.md) | The Thesaurus walks the Erlangen hierarchy to find neighbours |
 | Practical writing and reading | **Writer's Companion** (writing-system/writers-companion.md) | Step-by-step pen-and-paper guide |
-| How composition affects symmetry | **Glyph Composition** (composition/glyph-composition.md) | Symmetry-preserving, -increasing, and -breaking composition theory |
+| How composition affects symmetry | **Composition** (composition/glyph-composition.md) | Symmetry-preserving, -increasing and -breaking composition |
 
-> **Note on two classification systems:** This document classifies symbols linguistically by **symmetry group** (determining parts of speech via the Erlangen Program). Syntax classifies expressions algebraically by **sort** (Entity, Relation, Modifier, Assertion). These are complementary: a symbol like → has low rotational symmetry (Grammar → Verb) AND belongs to the Relation sort (Syntax → algebraic role in `predicate(e, r, e)`). Symmetry determines linguistic behavior; sort determines algebraic capability.
+> **Two classifications side by side.** This document classifies symbols by **symmetry group**
+> (via the Erlangen Program). Syntax classifies expressions algebraically by **sort** (Entity,
+> Relation, Modifier, Assertion). They work together: → has low rotational symmetry (so turns
+> change it and it carries direction) and belongs to the Relation sort (its algebraic role in
+> `predicate(e, r, e)`). Symmetry sets which changes a symbol carries; sort sets which operations
+> it can enter.
 
 ---
 
 ## I. THE GRAMMATICAL PRINCIPLE
 
-In natural languages, grammar is a cultural convention: English puts adjectives before nouns; Japanese puts them after. These are arbitrary choices.
+In Universal Language, **grammar IS geometry.** A rule of word order in a natural language could
+have been otherwise; a rule here follows from the definitions, and it is the same anywhere the
+mathematics is the same:
 
-In Universal Language, **grammar IS geometry.** The rules are forced by mathematical necessity:
+- **What a symbol can carry** is set by its **symmetry group**
+- **Sentence structure** is set by the **incidence relations** between symbols
+- **Grammatical transformations** are set by the **Erlangen hierarchy** of transformation groups
+- **Logical connectives** are set by **topological operations** on regions
 
-- **Parts of speech** are determined by the **symmetry group** of a symbol
-- **Sentence structure** is determined by the **incidence relations** between symbols
-- **Grammatical transformations** are determined by the **Erlangen hierarchy** of transformation groups
-- **Logical connectives** are determined by **topological operations** on regions
-
-None of this is chosen. All of it is derived.
+Each of these follows from the definitions.
 
 ---
 
-## II. PARTS OF SPEECH (From Symmetry)
+## II. SYMMETRY CLASSES
 
-The symmetry group of a symbol determines its grammatical role. This is Klein's Erlangen Program applied to language:
+The symmetry group of a symbol sets which changes it can carry. This is Klein's Erlangen Program
+applied to the symbols:
 
 > *"A geometric object is characterized by the group of transformations that leave it invariant."*
 
 ### The Symmetry Classification
 
-| Symmetry Property | Grammatical Role | Why |
+| Symmetry property | What its turns and mirrors leave unchanged | What changes it can carry |
 |-------------------|-----------------|-----|
-| Full SO(2) symmetry (circle) | **Determiner / Article** | Looks the same from all directions = applies universally |
-| High rotational symmetry (regular polygon) | **Noun (abstract/universal)** | Nearly context-independent = general concept |
-| Low rotational symmetry (irregular shape) | **Verb (action/process)** | Has preferred direction = temporal/directional |
-| Bilateral symmetry only (one mirror axis) | **Adjective / Adverb** | One axis of invariance = one dimension of comparison |
-| No symmetry (asymmetric) | **Proper noun / Index** | Unique = refers to exactly one thing |
-| Translation symmetry (repeating pattern) | **Plural / Iterative** | Repetition = multiple instances |
+| Full rotational symmetry (circle, O(2)) | every turn and every mirror | none: no turn or mirror makes a distinct copy |
+| High rotational symmetry (regular polygon, Dₙ) | n turns and n mirrors | a turned copy is distinct only within 360°/n |
+| Low rotational symmetry (irregular shape) | few or no turns | direction: turned copies are distinct |
+| Bilateral symmetry only (one mirror axis) | one mirror | orientation, with no handedness |
+| No symmetry (asymmetric) | the identity alone | direction, orientation and handedness |
+| Translation symmetry (repeating pattern) | a shift along the pattern | number: how many copies |
 
 ### Examples
 
 ```
-NOUN (high symmetry):
-  ○  — "totality" (SO(2), infinite rotational symmetry)
-  □  — "structure" (D₄, 4-fold rotational symmetry)
-  △  — "fundamental" (D₃, 3-fold rotational symmetry)
+HIGH SYMMETRY:
+  ○  (O(2): every turn and mirror)
+  □  (D₄: 4-fold rotational symmetry, 4 mirrors)
+  △  (D₃: 3-fold rotational symmetry, 3 mirrors)
 
-VERB (low symmetry, directional):
-  →  — "acts upon" (no rotational symmetry, directed)
-  ◠  — "becomes" (no rotational symmetry, curved)
-  ↑  — "rises" (no rotational symmetry, directed upward)
+LOW SYMMETRY, DIRECTED:
+  →  (no rotational symmetry, directed)
+  ◠  (no rotational symmetry, curved)
+  ↑  (no rotational symmetry, directed upward)
 
-ADJECTIVE (bilateral symmetry):
-  ∠  — "in the manner of [angle]" (symmetric about bisector only)
-  ─  — "connected" (symmetric about midpoint only)
+BILATERAL:
+  ∠  (symmetric about its bisector only)
+  ─  (symmetric about its midpoint)
 
-PROPER NOUN (no symmetry):
-  •₁ — "this specific thing" (no symmetry — unique position)
-  
-ARTICLE/DETERMINER:
-  ○ (unqualified) — "the" / "all" (maximum symmetry = maximum generality)
+NO SYMMETRY:
+  •₁ (its index and position set it apart)
+
+MAXIMUM SYMMETRY:
+  ○ (unqualified)
 ```
 
-### Why This Works
+### What Symmetry Measures
 
-Symmetry measures **context-independence**. A circle looks the same from any angle — it's the most abstract, context-independent symbol. A directed arrow looks different depending on where you stand — it's inherently contextual, temporal, directional. This maps naturally to the noun/verb distinction: nouns name things that persist across contexts; verbs name actions that depend on direction and time.
+Symmetry measures how many changes leave a symbol as it was. A circle looks the same from every
+angle: no turn tells one copy from another, so it carries no orientation. A directed arrow looks
+different from every side: each turn gives a distinct copy, so it carries direction. The ontology's
+table of meaning says the same thing from the other side: what a turn or mirror leaves unchanged
+decides which changes can carry information on that symbol.
 
 ---
 
-## III. RELATIONSHIP TAXONOMY (Parts-of-Speech Interactions)
+## III. RELATIONSHIP TAXONOMY
 
-Grammar is the catalogue of possible relationships between symbols. These derive from the four classes of geometric relationship.
+Grammar is the map of the possible relationships between symbols. They come in four classes of
+geometric relationship.
 
 ### Class 1: Incidence Relations (Fundamental Connections)
 
-These are the most basic: "does X touch Y?"
+The most basic question: does X touch Y?
 
-| Geometric Relationship | Linguistic Function | UL Expression |
-|----------------------|---------------------|---------------|
-| Point lies on line | Element belongs to class | **Predication**: "X is a Y" |
-| Line passes through point | Class contains element | **Classification**: "Ys include X" |
-| Two lines intersect | Two relations share a context | **Conjunction**: "X and Y meet at Z" |
-| Point between two points | Element mediates extremes | **Comparison**: "X is between Y and Z" |
-| Line tangent to curve | Relation touches process at one point | **Instantaneous contact**: "X relates to Y at this moment" |
-| Point inside enclosure | Entity within concept | **Membership**: "X belongs to C" |
-| Point outside enclosure | Entity excluded from concept | **Exclusion**: "X is not a C" |
+| Geometric relationship | What it produces |
+|----------------------|---------------------|
+| Point lies on line | the point is one of the line's points: membership |
+| Line passes through point | the line holds the point |
+| Two lines intersect | two runs share one point |
+| Point between two points | betweenness: order along the run |
+| Line tangent to curve | contact at exactly one point |
+| Point inside enclosure | containment |
+| Point outside enclosure | the point stands apart from the region |
 
 ### Class 2: Metric Relations (Quantitative Grammar)
 
-These involve distance and measurement: "how far? how much?"
+How far, how much?
 
-| Geometric Relationship | Linguistic Function | UL Expression |
-|----------------------|---------------------|---------------|
-| Distance between points | Degree of difference | **Degree**: "X is [this far] from Y" |
-| Length of segment | Magnitude of relation | **Quantity**: "X relates to Y [this much]" |
-| Ratio of lengths | Proportional comparison | **Comparative**: "X is [N times] more than Y" |
-| Angle measure | Quality of relation | **Manner/Quality**: "X relates to Y [in this way]" |
-| Curvature | Rate of change | **Rate**: "X becomes Y [this quickly]" |
-| Area of enclosure | Scope of concept | **Generality**: "C covers [this much]" |
+| Geometric relationship | What it produces |
+|----------------------|---------------------|
+| Distance between points | a distance |
+| Length of segment | a length |
+| Ratio of lengths | a ratio; similar copies |
+| Angle measure | the opening between two runs |
+| Curvature | the rate of turning |
+| Area of enclosure | the size of a region |
 
 ### Class 3: Symmetry Relations (Structural Grammar)
 
-These involve invariance under transformation: "what is preserved?"
+What is kept under transformation?
 
-| Geometric Relationship | Linguistic Function | UL Expression |
-|----------------------|---------------------|---------------|
-| Congruence (A ≅ B) | Exact equivalence | **Identity**: "A is identical to B" |
-| Similarity (A ~ B) | Same shape, different scale | **Analogy**: "A is like B" |
-| Reflection symmetry | Dual/complementary opposition | **Antonymy**: "A and B are opposites" |
-| Rotational symmetry | Perspective invariance | **Universality**: "A is true from all perspectives" |
-| Translation symmetry | Pattern/repetition | **Plurality**: "A, and then A again, and again..." |
-| Scale invariance | Self-similarity | **Fractal/recursive**: "A contains copies of itself" |
+| Geometric relationship | What it produces |
+|----------------------|---------------------|
+| Congruence (A ≅ B) | sameness up to a rigid motion |
+| Similarity (A ~ B) | the same shape at a different scale |
+| Reflection symmetry | mirror pairs |
+| Rotational symmetry | sameness under turns |
+| Translation symmetry | repetition |
+| Scale invariance | self-similarity: copies of itself inside itself |
 
 ### Class 4: Topological Relations (Essential Grammar)
 
-These involve what is preserved under continuous deformation: "what is the deep structure?"
+What is kept under continuous deformation?
 
-| Geometric Relationship | Linguistic Function | UL Expression |
-|----------------------|---------------------|---------------|
-| Homeomorphism | Same essential structure | **Deep synonymy**: "A is essentially B" |
-| Genus (number of holes) | Complexity class | **Type marker**: simple (genus 0), compound (genus 1), complex (genus 2+) |
-| Connectedness | Logical coherence | **Continuity**: "the parts form a whole" |
-| Boundary | Definition/limit | **Determiner**: "the edge of" |
-| Interior | Scope content | **Inside-reference**: "within C" |
-| Exterior | Context | **Outside-reference**: "beyond C" |
-| Simply connected | No self-reference | **Simple concept** (no loops in meaning) |
-| Multiply connected | Self-referential | **Paradoxical/recursive concept** (loops in meaning) |
+| Geometric relationship | What it produces |
+|----------------------|---------------------|
+| Homeomorphism | the same topological type |
+| Genus (number of holes) | how many holes |
+| Connectedness | one piece or several |
+| Boundary | the edge between inside and outside |
+| Interior | inside |
+| Exterior | outside |
+| Simply connected | every loop shrinks to a point |
+| Multiply connected | loops that do not shrink |
 
 ---
 
 ## IV. THE ERLANGEN HIERARCHY OF MEANING
 
-Klein's Erlangen Program gives UL a **hierarchical grammar** — different levels of description, each preserving different aspects of meaning. Two expressions related by a given transformation group are the "same" at that level.
+Klein's Erlangen Program gives UL a **hierarchical grammar**: levels of description, each keeping
+different aspects of a construction. Two expressions related by a given transformation group are
+"the same" at that level.
 
 ### Level 1: Euclidean (Surface Form)
-**Group:** Rigid motions E(n) — translations, rotations, reflections  
-**Preserves:** Exact distances, angles, orientations  
-**Linguistic level:** Exact phrasing. Every symbol in exactly this position.  
-**"Same" means:** Identical construction, possibly moved/rotated/reflected.
+**Group:** Rigid motions E(n): translations, rotations, reflections
+**Preserves:** Exact distances, angles, orientations
+**"Same" means:** Identical construction, possibly moved, rotated or reflected.
 
-### Level 2: Similarity (Semantic Content)
-**Group:** Similarity transformations — rigid motions + uniform scaling  
-**Preserves:** Angles, ratios (not absolute distances)  
-**Linguistic level:** Same meaning, different emphasis/scale.  
-**"Same" means:** Same relationships, possibly larger/smaller/emphasized differently.
+### Level 2: Similarity
+**Group:** Similarity transformations: rigid motions + uniform scaling
+**Preserves:** Angles, ratios (not absolute distances)
+**"Same" means:** The same relationships, possibly larger or smaller.
 
-> Two expressions are **synonyms** if they are related by a similarity transformation.
+> Two expressions are **synonyms** if a similarity transformation relates them.
 
-### Level 3: Affine (Structural Meaning)
-**Group:** Affine transformations — linear maps + translation  
-**Preserves:** Parallelism, ratios of distances along lines, betweenness  
-**Linguistic level:** Same logical structure, regardless of specific content.  
-**"Same" means:** Same argument structure, possibly with different filling.
+### Level 3: Affine
+**Group:** Affine transformations: linear maps + translation
+**Preserves:** Parallelism, ratios of distances along lines, betweenness
+**"Same" means:** The same argument structure, possibly with different filling.
 
-> Two expressions are **paraphrases** if they are related by an affine transformation.
+> Two expressions are **paraphrases** if an affine transformation relates them.
 
-### Level 4: Projective (Deep Structure)
-**Group:** Projective transformations PGL  
-**Preserves:** Incidence (what touches what), cross-ratio  
-**Linguistic level:** What can be related to what, regardless of how.  
-**"Same" means:** Same connection structure, possibly viewed from radically different perspectives.
+### Level 4: Projective
+**Group:** Projective transformations PGL
+**Preserves:** Incidence (what touches what), cross-ratio
+**"Same" means:** The same connection structure, possibly seen from very different perspectives.
 
-> Two expressions are **structural analogs** if they are related by a projective transformation.
+> Two expressions are **structural analogs** if a projective transformation relates them.
 
-### Level 5: Topological (Essential Meaning)
-**Group:** Homeomorphisms — continuous bijections  
-**Preserves:** Connectedness, genus, fundamental group  
-**Linguistic level:** The irreducible core of meaning.  
-**"Same" means:** Same essential meaning in any language, any notation, any context.
+### Level 5: Topological
+**Group:** Homeomorphisms: continuous bijections with continuous inverses
+**Preserves:** Connectedness, genus, fundamental group
+**"Same" means:** The same topological type, in any notation, at any size.
 
-> Two expressions are **translations** (of each other, across languages) if they are topologically equivalent.
+> Two expressions are **translations** of each other if they are topologically equivalent.
 
-### The Fundamental Group as Semantic Core
+### The rungs and the key's blocks
 
-> **The fundamental group π₁ of a symbol IS its meaning.**
+The ontology's grains of sameness are a ladder of the same kind, and a computed key carries them as
+blocks (the ontology, under Keys). The Euclidean rung corresponds to the key's mirror block (the
+same up to turning and mirroring, with position on the page a chosen setting); the similarity rung
+to the scale block. The structure and connectivity blocks record which features there are and what
+touches what, the kind of property the projective and topological rungs keep. Affine sameness sits
+between scale and structure, and may be the next block a key carries.
 
-| Fundamental Group | Topological Type | Meaning Class |
+### The Fundamental Group
+
+At the topological rung, the fundamental group π₁ is one of the invariants that remain. It is
+computed from the construction alone, so any two readers anywhere agree on it.
+
+| Fundamental group | Example | What it produces |
 |-------------------|-----------------|---------------|
-| π₁ = {e} (trivial) | Simply connected | Simple / Atomic concept |
-| π₁ = ℤ | One hole (torus) | Self-referential / Cyclic concept |
-| π₁ = ℤ × ℤ | Two holes (genus-2) | Doubly self-referential / Dialectical |
-| π₁ = F₂ (free group) | Figure-eight | Irreducibly complex / Paradoxical |
+| π₁ = {e} (trivial) | a point; an open run; a filled region | every loop shrinks to a point |
+| π₁ = ℤ | one closed run (a circle); a region with one hole | one independent loop; the winding number counts the turns around it |
+| π₁ = F₂ (free group on two generators) | a figure-eight; a region with two holes | two independent loops whose order of traversal matters |
+| π₁ = ℤ × ℤ | the torus, a surface (it is not a planar drawing) | two independent loops that commute |
 
-Two symbols with the same fundamental group mean the same thing, regardless of visual appearance. This is why UL is universal: **meaning is a topological invariant.**
+A connected drawing made of runs has a free fundamental group whose rank is the number of bounded
+regions it encloses (by Euler's formula, edges − vertices + 1). So the ontology's "a closed run →
+how many regions are separated" and the fundamental group are one count, read two ways.
 
 ---
 
@@ -203,51 +226,56 @@ Two symbols with the same fundamental group mean the same thing, regardless of v
 
 ### The Minimum Sentence: The Semantic Triangle
 
-Just as the triangle is the minimum polygon, the minimum sentence has 3 elements:
+As the triangle is the polygon with the fewest sides, the minimum sentence has 3 elements:
 
 ```
-  ┌───────────────────┐
+  ┌────────────────────────────────┐
   │  [Subject] ──r──→ [Predicate]  │
-  └───────────────────┘
+  └────────────────────────────────┘
 ```
 
-This corresponds to the `predicate` operation: predicate(e₁, r, e₂) → a.
+This is the `predicate` operation: predicate(e₁, r, e₂) → a.
 
 ### Extending Sentences
 
-Every sentence can be extended via the composition operations:
+Every sentence can be extended through the composition operations:
 
-| Extension | Operation | Example |
+| Extension | Operation | Geometric act |
 |-----------|-----------|---------|
-| Add a modifier | modify_entity(m, e) | "the BIG dog" (scale up subject) |
-| Qualify a relation | modify_relation(m, r) | "acts STRONGLY on" (scale up relation) |
-| Negate | negate(a) | "does NOT act on" (flip frame boundary: solid → dashed) |
-| Conjoin | conjoin(a₁, a₂) | "A AND B" (overlap frames) |
-| Disjoin | disjoin(a₁, a₂) | "A OR B" (adjoin frames) |
-| Nominalize | embed(a) | "the fact that A" (shrink-and-enclose) |
-| Adjectivalize | abstract(e) | "X-like" (extract quality from entity) |
-| Chain | compose(r₁, r₂) | "grandfather" = father∘father |
-| Reverse | invert(r) | "is acted upon by" (reverse arrow) |
-| Quantify | quantify(m, e) | "ALL X" (scale to fill) / "MOST X" (partial fill) / "SOME X" (scale down) |
-| Bind variable | bind(e_x, a) | "FOR ALL x, ..." (hollow ○_x → filled ●_x, establishing co-reference) |
-| Modify assertion | modify_assertion(m, a) | "APPARENTLY p" (decorate frame boundary: dotted/double/wavy) |
+| Add a modifier | modify_entity(m, e) | scale the subject up |
+| Qualify a relation | modify_relation(m, r) | scale the relation up |
+| Negate | negate(a) | flip the frame boundary: solid → dashed |
+| Conjoin | conjoin(a₁, a₂) | overlap the frames |
+| Disjoin | disjoin(a₁, a₂) | adjoin the frames |
+| Embed | embed(a) | shrink and enclose |
+| Abstract | abstract(e) | extract the outline as a quality |
+| Chain | compose(r₁, r₂) | join runs end to start |
+| Reverse | invert(r) | reverse the arrow |
+| Quantify | quantify(m, e) | scale to fill (all), partial fill (most), scale down (some) |
+| Bind variable | bind(e_x, a) | hollow ○_x → filled ●_x, establishing co-reference |
+| Modify assertion | modify_assertion(m, a) | decorate the frame boundary: dotted, double, wavy |
 
 ### Variable Binding and Scope
 
-The `bind` operation (C12) introduces **variable binding** — the ability to refer to the same entity across multiple positions in an assertion. Slot entities (○_x, hollow marks) are placed in entity positions; binding fills them (○_x → ●_x), establishing that all occurrences refer to the same thing.
+The `bind` operation (C12) introduces **variable binding**: one entity referred to at several
+positions in an assertion. Slot entities (○_x, hollow marks) are placed in entity positions;
+binding fills them (○_x → ●_x), so all occurrences refer to the same thing.
 
-**Scope ordering** is determined by nesting depth: the outermost frame's variable has the widest scope. This makes scope unambiguous in UL, unlike natural language where "Every student read some book" is ambiguous between ∀ > ∃ and ∃ > ∀.
+**Scope ordering** is set by nesting depth: the outermost frame's variable has the widest scope.
+So ∀ > ∃ and ∃ > ∀ are two different constructions, and each drawing shows which one it is.
 
 ### Assertion-Level Modification
 
-The `modify_assertion` operation (C13) applies an epistemic modifier to an entire assertion by decorating its frame boundary:
-- **Dotted boundary** → evidential ("apparently," "reportedly") 
-- **Double boundary** → emphatic ("definitely," "certainly")
-- **Wavy boundary** → hedged ("maybe," "sort of")
+The `modify_assertion` operation (C13) applies an epistemic modifier to a whole assertion by
+decorating its frame boundary:
+- **Dotted boundary**: evidential
+- **Double boundary**: emphatic
+- **Wavy boundary**: hedged
 
-This is **orthogonal to negation**: negation flips the truth status (σ), while assertion modification changes the epistemic stance (∂F). Both can co-occur.
+This is **orthogonal to negation**: negation flips the truth value (σ); assertion modification
+changes the epistemic stance (∂F). Both can apply to one frame.
 
-See `formal-grammar.md` C12 and C13 for formal definitions.
+See `formal-grammar.md` C12 and C13 for the formal definitions.
 
 ### Composition is Associative
 
@@ -257,39 +285,40 @@ The compose operation (r₁ ∘ r₂) is associative:
 (r₁ ∘ r₂) ∘ r₃ = r₁ ∘ (r₂ ∘ r₃)
 ```
 
-This means: "grandfather's father" = "great-grandfather" regardless of grouping. Relation-chains are unambiguous.
+So a chain of relations reads the same however it is grouped.
 
 ### Nesting is Recursive
 
-The embed operation converts assertions to entities, which can then be used in new predications:
+The embed operation turns assertions into entities, which can then enter new predications:
 
 ```
-Level 0: predicate(•₁, →, •₂) = a₁     "A acts on B"
+Level 0: predicate(•₁, →, •₂) = a₁
 
-Level 1: embed(a₁) = e₃                  "the fact that A acts on B"
-         predicate(e₃, →, •₃) = a₂       "the fact that A acts on B, acts on C"
+Level 1: embed(a₁) = e₃
+         predicate(e₃, →, •₃) = a₂
 
-Level 2: embed(a₂) = e₄                  "the fact that [the fact that A acts on B] acts on C"
+Level 2: embed(a₂) = e₄
          predicate(e₄, →, •₄) = a₃       ...
 ```
 
-Nesting depth is theoretically unlimited, bounded only by the resolution of the glyph space.
+Nesting depth has no bound in the algebra. On a page, the resolution of the symbol disc sets how
+deep a drawing can go: scale against pen width decides how many distinct symbols fit in a size.
 
 ---
 
 ## VI. LOGICAL GRAMMAR (Topological Connectives)
 
-Logic in UL is topology — specifically, the set operations on enclosed regions.
+Logic in UL is topology: the set operations on enclosed regions.
 
-| Operation | Set Form | Geometric Form | Logical Meaning |
+| Operation | Set form | Geometric form | Logical meaning |
 |-----------|----------|---------------|-----------------|
 | Intersection | A ∩ B | Overlapping enclosures | **AND** |
 | Union | A ∪ B | Joined enclosures | **OR** |
-| Complement | Aᶜ | Inverted fill (inside↔outside) | **NOT** |
+| Complement | Aᶜ | Inverted fill (inside ↔ outside) | **NOT** |
 | Containment | A ⊂ B | One enclosure inside another | **IF A THEN B** (implication) |
-| Disjointness | A ∩ B = ∅ | Separated enclosures | **XOR** / mutual exclusion |
-| Cover | A ∪ B = GS | Two enclosures filling the glyph space | **Exhaustive**: "either A or B, nothing else" |
-| Proper subset | A ⊊ B | Smaller inside larger with gap | **A is a special case of B** |
+| Disjointness | A ∩ B = ∅ | Separated enclosures | **XOR**: the regions share no point, never both |
+| Cover | A ∪ B = GS | Two enclosures filling the symbol disc | **Exhaustive**: either A or B, nothing else |
+| Proper subset | A ⊊ B | Smaller inside larger with a gap | **A is a special case of B** |
 
 ### Truth Tables as Geometric Figures
 
@@ -310,22 +339,26 @@ NOT (complement):            IF...THEN (containment):
 
 ### VI-B. Modal Grammar
 
-> **Reference:** Formal definitions in `claims.yaml` (retired) This section describes the grammatical conventions for reading and writing modal constructions.
+> Formal definitions: Syntax §3.14. This section gives the conventions for reading and writing
+> modal constructions.
 
-Modal logic extends the logical grammar above with **world-enclosures** and **accessibility relations**. The key insight: modality is quantification over possible worlds, and UL already has the operations for quantification.
+Modal logic extends the logical grammar above with **world-enclosures** and **accessibility
+relations**. Modality is quantification over possible worlds, and UL already has the operations for
+quantification.
 
 #### World-Enclosures
 
-Possible worlds are drawn as **double-border enclosures** (⊞) to distinguish them from concept-enclosures (single-border □):
+Possible worlds are drawn as **double-border enclosures** (⊞), which keeps them apart from
+single-border enclosures (□):
 
 ```
-CONCEPT enclosure (single border):    WORLD enclosure (double border):
+SINGLE BORDER:                       WORLD enclosure (double border):
   ┌───────────┐                         ╔═══════════╗
   │  content  │                         ║  content  ║
   └───────────┘                         ╚═══════════╝
 ```
 
-The **actual world** ($w_{\text{current}}$) is marked with a filled corner or bold double border:
+The **actual world** ($w_{\text{current}}$) is marked with a filled corner or a bold double border:
 
 ```
 ACTUAL WORLD:                        OTHER WORLD:
@@ -336,34 +369,34 @@ ACTUAL WORLD:                        OTHER WORLD:
 
 #### Accessibility Relations
 
-Connections between world-enclosures represent accessibility:
+Connections between world-enclosures give accessibility:
 
 ```
-  ╔══════╗  ──r_alethic──▶  ╔══════╗     (alethic: "it could be that...")
+  ╔══════╗  ──r_alethic──▶  ╔══════╗     (alethic)
   ║  w₁  ║                  ║  w₂  ║
   ╚══════╝                  ╚══════╝
 
-  ╔══════╗  ──r_K_α──▶     ╔══════╗     (epistemic: "agent α knows...")
+  ╔══════╗  ──r_K_α──▶      ╔══════╗     (epistemic, agent α)
   ║  w₁  ║                  ║  w₂  ║
   ╚══════╝                  ╚══════╝
 
-  ╔══════╗  ──r_O──▶        ╔══════╗     (deontic: "it ought to be...")
+  ╔══════╗  ──r_O──▶        ╔══════╗     (deontic)
   ║  w₁  ║                  ║  w₂  ║
   ╚══════╝                  ╚══════╝
 ```
 
 #### Necessity and Possibility as Border Styles
 
-Building on the existing bold/dashed convention (§3.4 of the Writer's Companion):
+Building on the bold and dashed conventions (Writer's Companion §3.4):
 
 | Modal type | Border style | Reading |
 |------------|-------------|---------|
-| **Necessity** ($\square$) | Bold/thick border (━━━) | "In ALL accessible worlds…" |
-| **Possibility** ($\lozenge$) | Dashed border (╌╌╌) | "In SOME accessible world…" |
-| **Counterfactual** ($\square\!\!\to$) | Dashed-dot border (╌·╌) | "In the CLOSEST world where…" |
+| **Necessity** ($\square$) | Bold, thick border (━━━) | in ALL accessible worlds |
+| **Possibility** ($\lozenge$) | Dashed border (╌╌╌) | in SOME accessible world |
+| **Counterfactual** ($\square\!\!\to$) | Dash-dot border (╌·╌) | in the CLOSEST worlds where the antecedent holds |
 
 ```
-NECESSITY ("must be"):             POSSIBILITY ("might be"):
+NECESSITY:                         POSSIBILITY:
   ┏━━━━━━━━━━━┓                     ┌╌╌╌╌╌╌╌╌╌╌╌┐
   ┃  •₁ → •₂  ┃                     ╎  •₁ → •₂  ╎
   ┗━━━━━━━━━━━┛                     └╌╌╌╌╌╌╌╌╌╌╌┘
@@ -372,38 +405,39 @@ NECESSITY ("must be"):             POSSIBILITY ("might be"):
 
 #### Stacked Modals
 
-When multiple modal layers are needed, they nest:
+When several modal layers are needed, they nest (example 4.5):
 
 ```
-"She should have been able to finish earlier" (4.5):
-
   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┓     ← deontic necessity (r_O)
-  ┃  ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐  ┃     ← ability possibility (r_ability)
-  ┃  ╎  ╌·╌·╌·╌·╌·╌·╌·╌╌  ╎  ┃     ← counterfactual (r_closest)
-  ┃  ╎  ╎ •_she →finish    ╎  ╎  ┃
-  ┃  ╎  ╌·╌·╌·╌·╌·╌·╌·╌╌  ╎  ┃
-  ┃  └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘  ┃
+  ┃  ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐   ┃     ← ability possibility (r_ability)
+  ┃  ╎  ╌·╌·╌·╌·╌·╌·╌·╌╌  ╎   ┃     ← counterfactual (r_closest)
+  ┃  ╎  ╎ •₁ ──→ •₂     ╎ ╎   ┃
+  ┃  ╎  ╌·╌·╌·╌·╌·╌·╌·╌╌  ╎   ┃
+  ┃  └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘   ┃
   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ```
 
-Each nesting level adds one modal operator. Border style identifies the modal type. Sort flow: assertion → assertion at each level.
+Each nesting level adds one modal operator, and the border style identifies its type. Sort flow:
+assertion → assertion at each level.
 
 ---
 
 ### VI-C. Performative Grammar (Illocutionary Force)
 
-Assertions carry not only content and sign (σ ∈ {⊕, ⊖}) but also **illocutionary force** — what speech act the assertion performs. Force is a frame-boundary decoration, orthogonal to both content and epistemic modification.
+Assertions carry content and a sign (σ ∈ {⊕, ⊖}), and also **illocutionary force**: which speech
+act the assertion performs. Force is a frame-boundary decoration, orthogonal both to content and to
+epistemic modification.
 
 **Force parameter φ ∈ {assert, query, direct, commit, express, declare}:**
 
-| Force | Border style | Example |
-|-------|-------------|---------|
-| Assertive (default) | Solid `┌──┐` | "It is raining" |
-| Interrogative | Gapped `┌──` (open side) | "Is it raining?" |
-| Directive | Arrow-out `┌──→` | "Close the door" |
-| Commissive | Arrow-in `←──┐` | "I promise to return" |
-| Expressive | Wavy `┌~~┐` | "I apologize for the delay" |
-| Declarative | Bold double `╔══╗` | "I pronounce you married" |
+| Force | Border style |
+|-------|-------------|
+| Assertive (default) | Solid `┌──┐` |
+| Interrogative | Gapped `┌──` (open side) |
+| Directive | Arrow-out `┌──→` |
+| Commissive | Arrow-in `←──┐` |
+| Expressive | Wavy `┌~~┐` |
+| Declarative | Bold double `╔══╗` |
 
 **Frame-boundary ASCII conventions:**
 
@@ -424,38 +458,45 @@ EXPRESSIVE:                 DECLARATIVE:
 └~~~~~~~~~~~~~~┘            ╚══════════════╝
 ```
 
-**Sort flow:** The force parameter decorates the assertion frame. It does not change the sort of the assertion — `(F, C, σ, φ)` is still sort `a`.
+**Sort flow:** the force parameter decorates the assertion frame. It does not change the sort of
+the assertion: `(F, C, σ, φ)` is still sort `a`.
 
-**Composition with epistemic modification:** Force and epistemic markers are orthogonal decorations:
-- Dotted + gapped = evidential query: "Is it apparently raining?"
-- Bold double + dashed = declarative possibility: "I hereby declare this might be true"
+**Composition with epistemic modification:** force and epistemic markers are orthogonal
+decorations:
+- Dotted + gapped: an evidential query
+- Bold double + dashed: a declared possibility
 
-**Composition with modals:** Modal operators (§VI-B) are force-transparent — they operate on content, not force. A modal nested inside a performative frame preserves the outer force.
+**Composition with modals:** modal operators (§VI-B) pass force through: they act on content, not
+on force. A modal nested inside a performative frame keeps the outer force.
 
-**See:** `claims.yaml` (retired) for the formal specification, including FC1–FC4 composition rules.
+The force composition rules FC1–FC4 are given with the force annotations (Syntax §3.15, which
+states FC2 and FC4).
 
 ### VI-D. Pragmatic Inference Notation
 
-Some expressions have a **conventional inference** from surface meaning to intended meaning. These are notated with a double-arrow (⟹) between two frames:
+Some expressions carry a **conventional inference** from surface meaning to intended meaning. It is
+written with a double arrow (⟹) between two frames:
 
 ```
-"Can you pass the salt?" — surface to intended:
+Surface to intended:
 
 ┌──────────────────────        ⟹      ┌──────────────────────→
-│ ◇_ability(pass salt)                 │  pass salt
+│ ◇_ability(a)                         │  a
 └──────────────────────                └──────────────────────→
   φ = query (gapped)                     φ = direct (arrow-out)
 ```
 
-**Three inference types are recognized:**
+**Three inference types:**
 
-| Type | Notation | Example |
+| Type | Notation | Pattern |
 |------|---------|---------|
-| **Scalar implicature** (SI) | weaker ⟹ ¬stronger | "some" ⟹ "not all" |
+| **Scalar implicature** (SI) | weaker ⟹ ¬stronger | ∃ (some) ⟹ ¬∀ (not all) |
 | **Conventional inference** (CI) | surface ⟹ intended | ability-query ⟹ directive |
-| **Disambiguation boundary** | all readings decomposable, context selects | sarcasm (sincere vs. ironic reading), scope ambiguity |
+| **Disambiguation boundary** | every reading decomposes; context selects | several readings of one surface; scope ambiguity |
 
-The disambiguation boundary indicates that the compositional structure of all candidate readings IS expressible in UL. Selecting the intended reading from context is a parsing problem outside the algebra — structurally identical to scope ambiguity (Category 3, D2 ✅). See `claims.yaml` (retired)
+Every candidate reading at the disambiguation boundary has its own construction in UL. Choosing
+among them from context is a parsing step that comes after the algebra, of the same structure as
+choosing a scope (Category 3, D2).
 
 ---
 
@@ -463,74 +504,68 @@ The disambiguation boundary indicates that the compositional structure of all ca
 
 ### Atomic → Compound Construction
 
-Words in UL are built by combining atomic symbols through the composition operations:
+Compound symbols are built by combining primitives through the composition operations:
 
-**Method 1: Nesting** (concept-membership)
+**Method 1: Nesting** (containment)
 ```
-• inside △ = "a fundamental existence"
-◠ inside ⬠ = "a living process"
-• inside ○ inside □ = "a structurally organized universal existence"
-```
-
-**Method 2: Connection** (relational compound)
-```
-△─□ = "fundamental-structure" (compound noun)
-•→○ = "existence-toward-totality" (compound verb/process)
+• inside △
+◠ inside ⬠
+• inside ○ inside □
 ```
 
-**Method 3: Overlap** (blended meaning)
+**Method 2: Connection** (a run between two symbols)
 ```
-△∩□ = "that which is both fundamental and structural"
-○∩⬠ = "that which is both universal and living"
-```
-
-**Method 4: Transformation** (derived form)
-```
-Scale(△) = "fundamental-ness" (noun → quality)
-Reflect(→) = "acted-upon" (active → passive)
-Rotate(□, 45°) = "structure from a diagonal perspective"
+△─□
+•→○
 ```
 
-### Worked Example: Constructing "Democracy"
-
+**Method 3: Overlap** (a shared region)
 ```
-Step 1: Start with CONCEPT of COMMUNITY      ⬡
-Step 2: Place PLURALITY inside (many agents)  ⬡{•,•,•,...}
-Step 3: Connect agents by MUTUAL relations    ⬡{•↔•↔•↔...}
-Step 4: Enclose mutual relations in STRUCTURE □{↔,↔,↔}
-Step 5: Place structure inside community      ⬡{□{↔,↔,↔},{•,•,•}}
-Step 6: Add EQUALITY marker (all ∠60°)        ⬡{□{↔∠60°↔∠60°↔},{•,•,•}}
-
-Result: "A community containing equally-connected agents
-within a structural system"
-
-→ The natural-language label for this construction is a grounding
-  decision, not a geometric fact. See Lexicon §8.3.
+△∩□
+○∩⬠
 ```
 
-### Worked Example: Constructing "Evolution"
-
+**Method 4: Transformation** (a derived form)
 ```
-Step 1: Start with GROWTH (spiral)            𝒮
-Step 2: Place inside LIVING (pentagon)         ⬠{𝒮}
-Step 3: Add TIME (helix/process direction)     ⬠{𝒮⧖}
-Step 4: Add CHANGE (curve within structure)    ⬠{𝒮⧖◠}
-Step 5: Scale up (this is a big process)       ⬠{𝒮⧖◠}⁺
-
-Result: "A living growth-spiral with directed time
-and continuous change, at great scale"
-
-→ The natural-language label for this construction is a grounding
-  decision, not a geometric fact. See Lexicon §8.3.
+Scale(△)
+Reflect(→)
+Rotate(□, 45°)
 ```
 
-### Worked Example: Constructing "Negation"
+### Worked Construction A: a hexagon holding a square of two-way runs and three points
+
+```
+Step 1: A regular hexagon                         ⬡
+Step 2: Place points inside it                    ⬡{•,•,•,...}
+Step 3: Join the points by two-way runs           ⬡{•↔•↔•↔...}
+Step 4: Enclose the two-way runs in a square      □{↔,↔,↔}
+Step 5: Place the square inside the hexagon       ⬡{□{↔,↔,↔},{•,•,•}}
+Step 6: Set every angle between the runs at 60°   ⬡{□{↔∠60°↔∠60°↔},{•,•,•}}
+
+Result: a hexagon holding three points and a square
+of two-way runs that meet at equal 60° angles.
+```
+
+### Worked Construction B: a pentagon holding a spiral, a helix and a curve
+
+```
+Step 1: A spiral                                  𝒮
+Step 2: Place it inside a regular pentagon        ⬠{𝒮}
+Step 3: Add a helix                               ⬠{𝒮⧖}
+Step 4: Add a curve                               ⬠{𝒮⧖◠}
+Step 5: Scale the whole up                        ⬠{𝒮⧖◠}⁺
+
+Result: inside a pentagon, a spiral, a helix and a curve,
+the whole at a large scale.
+```
+
+### Worked Construction C: Negation
 
 ```
 Step 1: Start with any ASSERTION              [•──→──•] (solid frame)
-Step 2: FLIP frame boundary to dashed          [•──→──•] (dashed frame)
+Step 2: FLIP the frame boundary to dashed     [•──→──•] (dashed frame)
 
-Result: The content is identical — only the frame style changes.
+Result: The content is identical; only the frame style changes.
         Solid frame = asserted. Dashed frame = denied.
 
 → This is negate(a) → a from Σ_UL.
@@ -540,60 +575,60 @@ Result: The content is identical — only the frame style changes.
   disjoin(a, negate(a)) = ⊤ (tautology, in classical logic).
 ```
 
-### Worked Example: Constructing "Causation"
+### Worked Construction D: two embedded assertions joined by a directed run
 
 ```
-Step 1: Write CAUSE assertion                  [•──→──•]  (A relates to B)
-Step 2: Write EFFECT assertion                 [•──→──•]  (C relates to D)
-Step 3: EMBED cause as entity                  embed([A→B]) = ê₁
-Step 4: EMBED effect as entity                 embed([C→D]) = ê₂
-Step 5: CONNECT with directed relation         ê₁ ══→══ ê₂
-Step 6: FRAME the whole thing                  [ ê₁ ══→══ ê₂ ]
+Step 1: Write the first assertion             [•──→──•]  (A relates to B)
+Step 2: Write the second assertion            [•──→──•]  (C relates to D)
+Step 3: EMBED the first as an entity          embed([A→B]) = ê₁
+Step 4: EMBED the second as an entity         embed([C→D]) = ê₂
+Step 5: CONNECT them with a directed run      ê₁ ══→══ ê₂
+Step 6: FRAME the whole                       [ ê₁ ══→══ ê₂ ]
 
-Result: "The fact that [A→B] leads to the fact that [C→D]"
+Result: The fact [A→B] is related, by a directed run, to the fact [C→D].
 
-→ Causation is embed + predicate + embed: turning two assertions
-  into entities, then relating them. The directed relation between
-  embedded facts IS the "because" / "therefore" / "causes."
-  See Writer's Companion §9.5 (BECAUSE pattern).
+→ embed + predicate + embed: two assertions made into entities,
+  then related. See Writer's Companion §9.5.
 ```
 
-### Worked Example: Constructing "Self-Reference"
+### Worked Construction E: Self-Nesting
 
 ```
-Step 1: Start with CONCEPT enclosure           ○
-Step 2: The concept CONTAINS itself             ○{○{○{...}}}
-Step 3: This infinite nesting is a FIXED POINT  ○∞
+Step 1: Start with an enclosure                 ○
+Step 2: The enclosure holds a copy of itself    ○{○{○{...}}}
+Step 3: The endless nesting is a FIXED POINT    ○∞
 
-Result: A concept whose content IS itself — self-reference.
+Result: an enclosure whose content is itself.
 
-→ Topologically, this is a space with fundamental group π₁ = ℤ
-  (one loop — the concept refers back to itself once).
-  Grammar §IX.1 discusses recursive embedding in discourse.
-  The Lexicon lists this as Entry 5.5 (Self-Referencing Concept,
-  T2 — Structurally Distinguished by the fixed-point property).
+→ Each closed run in the nest has π₁ = ℤ (one loop); a nest of
+  n Circles separates n + 1 regions.
+  Grammar §IX discusses recursive embedding in discourse.
+  The Lexicon's record 5.5 is self-nesting.
 ```
 
-> **Note on Constructive Level:** Democracy and Evolution are at Constructive Level 4+ (see Lexicon §0.7) and represent *one possible* construction for each concept — multiple valid constructions may express similar meanings. The label (natural-language word) is a grounding decision, not a geometric fact. Negation, Causation, and Self-reference are at Level 2–4 and are structurally motivated (T1 or T2). For tier classifications, see Lexicon §8.
+> **Constructive levels.** Worked constructions A and B sit at constructive level 4 and above
+> (Lexicon §0.7); each is one construction among the many near it, and the Thesaurus maps those
+> neighbours. C, D and E sit at levels 2 to 4 and have records in the Lexicon (§5.5, §5.6, §6.3).
 
 ---
 
 ## VIII. AGREEMENT AND GOVERNMENT
 
-In natural languages, agreement (subject-verb matching) and government (case assignment) are arbitrary conventions. In UL, they are geometric necessities:
+In UL, agreement and government follow from the algebra and the geometry:
 
 ### Agreement = Sort Matching
-- `predicate` requires (e, r, e) → you cannot put a Relation where an Entity goes
-- `negate` requires (a) → you cannot negate an Entity directly (you must first make it an assertion)
-- This is not a rule someone wrote. It's the type system of the algebra.
+- `predicate` takes (e, r, e): a Relation does not fill an Entity slot
+- `negate` takes (a): an Entity becomes negatable once it is made an assertion
+- This is the type system of the algebra.
 
 ### Government = Incidence Constraint
-- A Line (Relation) must connect to two Points (Entities) — Euclid's Postulate 1
-- An Angle (Quality) requires two Lines meeting at a Point — Euclid's Definition 8
+- A Line (Relation) connects two Points (Entities): Euclid's Postulate 1
+- An Angle (Modifier) is two Lines meeting at a Point: Euclid's Definition 8
 - These geometric requirements ARE the government rules
 
-### There Is No Grammatical Gender
-Natural-language gender (le/la, der/die/das) is arbitrary classification. UL classifies by **symmetry group** (the Erlangen classification), which is mathematically forced. There is no residual arbitrariness.
+### Classification by Symmetry
+UL classifies symbols by **symmetry group** (the Erlangen classification), which the definitions
+fix.
 
 ---
 
@@ -601,32 +636,33 @@ Natural-language gender (le/la, der/die/das) is arbitrary classification. UL cla
 
 ### Frame Relations
 
-Multiple sentence frames compose through the same operations as symbols within frames:
+Several sentence frames compose through the same operations as symbols within frames:
 
-| Discourse Relation | Frame Arrangement | Meaning |
-|-------------------|-------------------|---------|
-| Sequence | Left → Right | "And then... And then..." |
-| Cause-Effect | Frame A ⊂ Frame B | "Because A, therefore B" |
-| Contrast | Frames connected by ∠180° | "A, however B" |
-| Elaboration | Frame A with Frame B nested inside | "A, specifically B" |
-| Parallel | Frames at ∠0° (parallel) | "Similarly, A and B" |
-| Comparison | Frames connected by ~(similarity) | "A is like B" |
+| Frame arrangement | What it produces |
+|-------------------|---------|
+| Left → Right | order along the reading direction |
+| Frame A ⊂ Frame B | containment |
+| Frames connected by ∠180° | opposite directions |
+| Frame A with Frame B nested inside | containment at a smaller scale |
+| Frames at ∠0° (parallel) | one shared direction |
+| Frames connected by ~ (similarity) | similar copies |
 
 ### Paragraphs = Enclosures of Enclosures
 
-A paragraph is a larger enclosure containing multiple sentence frames, with the enclosure shape indicating the paragraph's rhetorical function:
+A paragraph is a larger enclosure holding several sentence frames; the enclosure's shape and the
+runs inside it set how the frames stand to each other:
 
 ```
-□{  ┌─────┐  ┌─────┐  ┌─────┐  }   = "An ordered sequence of statements"
-    │ S₁  │→ │ S₂  │→ │ S₃  │       = "Argument/proof"
+□{  ┌─────┐  ┌─────┐  ┌─────┐  }   frames joined by directed runs:
+    │ S₁  │→ │ S₂  │→ │ S₃  │       order along a run
     └─────┘  └─────┘  └─────┘
 
-○{  ┌─────┐  ┌─────┐  ┌─────┐  }   = "A complete exploration of statements"
-    │ S₁  │  │ S₂  │  │ S₃  │       = "Essay/meditation"
+○{  ┌─────┐  ┌─────┐  ┌─────┐  }   frames with no runs between them,
+    │ S₁  │  │ S₂  │  │ S₃  │       inside a boundary every turn leaves unchanged
     └─────┘  └─────┘  └─────┘
 
-△{  ┌─────┐ }                        = "A fundamental single statement"
-    │ S₁  │                           = "Axiom/definition"
+△{  ┌─────┐ }                        one frame inside the closed run
+    │ S₁  │                           with the fewest sides
     └─────┘
 ```
 
@@ -634,38 +670,40 @@ A paragraph is a larger enclosure containing multiple sentence frames, with the 
 
 ## X. AMBIGUITY RESOLUTION
 
-### UL Has No Syntactic Ambiguity
+### Placement Sets the Reading
 
-In English, "I saw the man with the telescope" is ambiguous (who has the telescope?). In UL, the geometric arrangement resolves this:
+Two constructions that differ in where one region sits read differently, because their
+containments differ:
 
 ```
-READING 1: "I used a telescope to see the man"
+CONSTRUCTION 1: the region sits on the run, between the two points
   ┌────────────────────────────┐
-  │  •₁ ──→ □{🔭} ──→ •₂     │  (tool is on the relation)
+  │  •₁ ──→ □{•_t} ──→ •₂      │
   └────────────────────────────┘
 
-READING 2: "I saw the man who had a telescope"
+CONSTRUCTION 2: the region sits inside the second point's enclosure
   ┌────────────────────────────┐
-  │  •₁ ──→ •₂{□{🔭}}        │  (tool is inside the object)
+  │  •₁ ──→ •₂{□{•_t}}         │
   └────────────────────────────┘
 ```
 
-The two-dimensional layout forces disambiguation. **Where** the telescope-symbol sits in the figure determines its grammatical role unambiguously.
+The two-dimensional layout settles it: **where** the region □{•_t} sits in the figure sets its
+role.
 
-### UL Has No Scope Ambiguity
+### Scope Is Containment
 
-In logic, "¬∀x P(x)" vs "∀x ¬P(x)" depends on precedence conventions. In UL, scope is spatial containment:
+In logic, ¬∀x P(x) and ∀x ¬P(x) are told apart by precedence conventions. In UL, scope is spatial
+containment, and negation is the dashed frame:
 
 ```
-"Not all X are P":          "All X are not-P":
-┌──────────────────┐        ┌──────────────────┐
-│  REFLECT(         │        │  ∀x:              │
-│    ┌─────────┐   │        │  ┌──────────┐    │
-│    │ ∀x: P(x)│   │        │  │REFLECT(P) │    │
-│    └─────────┘   │        │  └──────────┘    │
-│  )               │        │                  │
-└──────────────────┘        └──────────────────┘
-(negation OUTSIDE quant)    (negation INSIDE quant)
+¬∀x P(x):                       ∀x ¬P(x):
+┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐            ┌──────────────────┐
+╎  ┌─────────────┐ ╎            │  ∀x:             │
+╎  │ ∀x: P(x)    │ ╎            │  ┌╌╌╌╌╌╌╌╌╌╌┐    │
+╎  └─────────────┘ ╎            │  ╎  P(x)    ╎    │
+╎                  ╎            │  └╌╌╌╌╌╌╌╌╌╌┘    │
+└╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘            └──────────────────┘
+(negation OUTSIDE quantifier)   (negation INSIDE quantifier)
 ```
 
-The enclosure structure makes scope visually unambiguous.
+The enclosure structure shows the scope in the drawing itself.

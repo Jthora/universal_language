@@ -2,13 +2,19 @@ cff-version: 1.2.0
 message: "If you use Universal Language in your research, please cite it using these metadata."
 title: "Universal Language: Formal Foundations and Writing System"
 abstract: >-
-  Universal Language (UL) is the minimal algebraic skeleton that all
-  compositional meaning systems share, derived from 5 geometric
-  primitives (Point, Line, Angle, Curve, Enclosure) and unique up to
-  isomorphism. This repository contains 23 theorems (across proven,
-  conditional, and open tiers), a complete writing system specification,
-  42 canonical lexicon entries, and a pre-registered experimental
-  protocol for independent verification.
+  Universal Language (UL) is the language that emerges anywhere the
+  mathematics is the same: universal means the universe itself. Six
+  primitives (Point, Line, Angle, Curve, Wave and Enclosure, whose ideal
+  is the Circle) are the generating set of symbol features, and every
+  feature is itself a symbol. Every symbol is a construction of features,
+  settings and relationships; every possible symbol is in the space by
+  construction; symbols are grouped by how they are constructed, at a
+  stated grain, and identified by computed keys; and meaning is what the
+  relationships between the definitions produce. This repository holds
+  the ontology, the Universal Writing System (the structure rendered on a
+  surface and read back off it) with its Rust implementation, the
+  research notes and register, and the checks a reader runs to recompute
+  the results.
 type: dataset
 authors:
   - family-names: "Traña"
@@ -22,12 +28,16 @@ license: "CC0-1.0"
 date-released: "2025-03-15"
 keywords:
   - universal language
-  - formal semantics
+  - universal writing system
+  - symbol features
   - geometric primitives
+  - construction
+  - computed keys
+  - content addressing
+  - combinatorial map
+  - formal semantics
   - meaning structure
-  - algebraic specification
   - writing system
-  - embedding theorem
   - AI alignment
   - cross-domain reasoning
   - semantic geometry

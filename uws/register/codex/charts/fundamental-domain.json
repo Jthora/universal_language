@@ -39,6 +39,6 @@
       "domain_fraction": 0.0125
     }
   ],
-  "note": "order and domain disagree when a group element acts trivially on the figure — the Line's own axis-mirror does",
+  "note": "order and domain disagree when a group cell acts trivially on the figure — the Line's own axis-mirror does",
   "teaches": "how much of a figure is independent of its own symmetry"
 }

@@ -34,7 +34,7 @@
       "mark": "Wave",
       "group": "C2",
       "rotation_conveys": "a turn of distinct states, but a 180-degree turn returns the figure — so opposite directions cannot be told apart",
-      "mirror_conveys": "a second state, unreachable by any rotation",
+      "mirror_conveys": "a second state that no rotation reaches",
       "can_carry_direction": false
     },
     {

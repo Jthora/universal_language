@@ -4,61 +4,84 @@
 
 > **Note:** Some entries show geometric placeholder SVGs. Run `node docs/learning/generate-gallery.mjs` after building the WASM module to regenerate with real renders.
 
-| # | Name | Glyph | Tier |
-|---|------|-------|------|
+The 42 counts the drawings in this folder: one SVG for each record of the [lexicon](../lexicon.md) in
+its v2 numbering. The generic Wave (lexicon §2.7) is drawn here by its distinguished form, the sine
+wave (022). Keys are scheme 1 at stepping 24, as in the lexicon; a record without a key here is a
+next construction for the generator, or a drawing of an operation rather than of one construction.
 
-### Tier 0 — The Void
-| 1 | The Void | ![The Void](001-void.svg) | T0 |
+### The empty surface (level 0)
 
-### Tier 1 — Geometric Primitives (5 entries)
-| 2 | Single Point | ![Single Point](002-point.svg) | T1 |
-| 3 | Single Line Segment | ![Single Line Segment](003-line-segment.svg) | T1 |
-| 4 | Single Directed Line (Ray) | ![Single Directed Line (Ray)](004-directed-line.svg) | T1 |
-| 5 | Single Angle | ![Single Angle](005-angle.svg) | T1 |
-| 6 | Single Curve | ![Single Curve](006-curve.svg) | T1 |
-| 7 | Empty Enclosure | ![Empty Enclosure](007-empty-enclosure.svg) | T1 |
+| # | Record | Drawing | Lexicon | Key |
+|---|------|-------|------|------|
+| 1 | Empty surface | ![Empty surface](001-void.svg) | §1.1 | |
 
-### Tier 2 — Distinguished Values (16 entries)
-| 8 | θ = 0° (Coincidence) | ![θ = 0° (Coincidence)](008-angle-0.svg) | T2 |
-| 9 | θ = 90° (Perpendicularity) | ![θ = 90° (Perpendicularity)](009-angle-90.svg) | T2 |
-| 10 | θ = 180° (Opposition) | ![θ = 180° (Opposition)](010-angle-180.svg) | T2 |
-| 11 | θ = 360° (Full Rotation) | ![θ = 360° (Full Rotation)](011-angle-360.svg) | T2 |
-| 12 | θ = 60° (Equilateral) | ![θ = 60° (Equilateral)](012-angle-60.svg) | T2 |
-| 13 | θ = 120° (Hexagonal) | ![θ = 120° (Hexagonal)](013-angle-120.svg) | T2 |
-| 14 | Triangle | ![Triangle](014-triangle.svg) | T2 |
-| 15 | Square | ![Square](015-square.svg) | T2 |
-| 16 | Pentagon | ![Pentagon](016-pentagon.svg) | T2 |
-| 17 | Hexagon | ![Hexagon](017-hexagon.svg) | T2 |
-| 18 | Circle | ![Circle](018-circle.svg) | T2 |
-| 19 | Circle Enclosing Void | ![Circle Enclosing Void](019-circle-void.svg) | T2 |
-| 20 | Circle as Process | ![Circle as Process](020-circle-process.svg) | T2 |
-| 21 | Spiral | ![Spiral](021-spiral.svg) | T2 |
-| 22 | Sine Wave (Periodic) | ![Sine Wave (Periodic)](022-sine-wave.svg) | T2 |
-| 23 | Coincident Points | ![Coincident Points](023-coincident-points.svg) | T2 |
+### Single features (level 1)
 
-### Tier 3 — Modification Operations (2 entries)
-| 24 | modify_entity | ![modify_entity](024-modify-entity.svg) | T3 |
-| 25 | modify_relation | ![modify_relation](025-modify-relation.svg) | T3 |
+| # | Record | Drawing | Lexicon | Key |
+|---|------|-------|------|------|
+| 2 | Single Point | ![Single Point](002-point.svg) | §2.1 | `1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C2` |
+| 3 | Single Line Segment | ![Single Line Segment](003-line-segment.svg) | §2.2 | `1.24-K6LVDV-V2C795-J56LT859-7TNP-92V6-K8KT8V` |
+| 4 | Single Directed Line (Ray) | ![Single Directed Line (Ray)](004-directed-line.svg) | §2.3 | |
+| 5 | Single Angle | ![Single Angle](005-angle.svg) | §2.4 | `1.24-67T578-LVJX5J-X7JCTNVT-TXD9-7CTT-T7KN6X` (opening 90°) |
+| 6 | Single Curve | ![Single Curve](006-curve.svg) | §2.5 | `1.24-67T578-L68NPX-CKPDDTCC-C7KD-VKPL-6L92P6` (rise 1) |
+| 7 | Empty Enclosure | ![Empty Enclosure](007-empty-enclosure.svg) | §2.6 | `1.24-CP9C7K-2PTP82-P686NJP8-5D2L-C9DK-TX6XXJ` (the Circle) |
 
-### Tier 4 — Entity-in-Enclosure Constructions (4 entries)
-| 26 | Point in Circle | ![Point in Circle](026-point-in-circle.svg) | T4 |
-| 27 | Point in Triangle | ![Point in Triangle](027-point-in-triangle.svg) | T4 |
-| 28 | Point in Square | ![Point in Square](028-point-in-square.svg) | T4 |
-| 29 | Ray from Point | ![Ray from Point](029-ray-from-point.svg) | T4 |
+### Distinguished values (level 2)
 
-### Tier 5 — Relational Constructions (5 entries)
-| 30 | Two Points in Opposition | ![Two Points in Opposition](030-opposition.svg) | T5 |
-| 31 | Equilateral Relation | ![Equilateral Relation](031-equilateral.svg) | T5 |
-| 32 | Point Connected to Enclosure | ![Point Connected to Enclosure](032-point-to-enclosure.svg) | T5 |
-| 33 | Enclosure-to-Enclosure | ![Enclosure-to-Enclosure](033-enclosure-pair.svg) | T5 |
-| 34 | Self-Nesting | ![Self-Nesting](034-self-nesting.svg) | T5 |
+| # | Record | Drawing | Lexicon | Key |
+|---|------|-------|------|------|
+| 8 | θ = 0° (coinciding runs) | ![θ = 0° (coinciding runs)](008-angle-0.svg) | §3.1.1 | |
+| 9 | θ = 90° (Perpendicularity) | ![θ = 90° (Perpendicularity)](009-angle-90.svg) | §3.1.2 | `1.24-67T578-LVJX5J-X7JCTNVT-TXD9-7CTT-T7KN6X` |
+| 10 | θ = 180° (opposite directions) | ![θ = 180° (opposite directions)](010-angle-180.svg) | §3.1.3 | `1.24-67T578-V7P5JP-TX9TKDJN-C2XL-69JP-LTNDJL` |
+| 11 | θ = 360° (Full Rotation) | ![θ = 360° (Full Rotation)](011-angle-360.svg) | §3.1.4 | |
+| 12 | θ = 60° (Equilateral) | ![θ = 60° (Equilateral)](012-angle-60.svg) | §3.1.5 | `1.24-67T578-LVJX5J-859P7NNK-872C-D78T-CNJJ86` |
+| 13 | θ = 120° (Hexagonal) | ![θ = 120° (Hexagonal)](013-angle-120.svg) | §3.1.6 | `1.24-67T578-LVJX5J-TT7TL782-JKL9-KXND-N9DK88` |
+| 14 | Triangle | ![Triangle](014-triangle.svg) | §3.2.1 | `1.24-CP9C7K-KPLC7L-2CV8P65V-CL5J-CLXN-7L966D` |
+| 15 | Square | ![Square](015-square.svg) | §3.2.2 | `1.24-CP9C7K-5PX87V-7N7D687K-5VT9-DP7K-NC5K88` |
+| 16 | Pentagon | ![Pentagon](016-pentagon.svg) | §3.2.3 | |
+| 17 | Hexagon | ![Hexagon](017-hexagon.svg) | §3.2.4 | |
+| 18 | Circle | ![Circle](018-circle.svg) | §3.2.5 | `1.24-CP9C7K-2PTP82-P686NJP8-5D2L-C9DK-TX6XXJ` |
+| 19 | Circle Enclosing the Empty Surface | ![Circle Enclosing the Empty Surface](019-circle-void.svg) | §3.2.6 | the Circle's key |
+| 20 | Circle as a Run | ![Circle as a Run](020-circle-process.svg) | §3.3.1 | the Circle's key |
+| 21 | Spiral | ![Spiral](021-spiral.svg) | §3.3.2 | `1.24-67T578-PXK55L-T295PXL5-XX5N-KVL7-8T9KCV` (two turns) |
+| 22 | Sine Wave (Periodic) | ![Sine Wave (Periodic)](022-sine-wave.svg) | §3.3.3, §2.7 | |
+| 23 | Coinciding Points | ![Coinciding Points](023-coincident-points.svg) | §3.4.1 | the Point's key |
 
-### Tier 6 — Algebraic Operations (8 entries)
-| 35 | Negation | ![Negation](035-negation.svg) | T6 |
-| 36 | Conjunction | ![Conjunction](036-conjunction.svg) | T6 |
-| 37 | Disjunction | ![Disjunction](037-disjunction.svg) | T6 |
-| 38 | Embedding | ![Embedding](038-embedding.svg) | T6 |
-| 39 | Abstraction | ![Abstraction](039-abstraction.svg) | T6 |
-| 40 | Composed Relations | ![Composed Relations](040-composed-relations.svg) | T6 |
-| 41 | Reversed Relation | ![Reversed Relation](041-reversed-relation.svg) | T6 |
-| 42 | Quantification | ![Quantification](042-quantification.svg) | T6 |
+### Modification operations (level 2)
+
+| # | Record | Drawing | Lexicon | Key |
+|---|------|-------|------|------|
+| 24 | modify_entity | ![modify_entity](024-modify-entity.svg) | §3.5.1 | |
+| 25 | modify_relation | ![modify_relation](025-modify-relation.svg) | §3.5.2 | |
+
+### Entity in enclosure (level 3)
+
+| # | Record | Drawing | Lexicon | Key |
+|---|------|-------|------|------|
+| 26 | Point in Circle | ![Point in Circle](026-point-in-circle.svg) | §4.1.1 | `1.24-T2NX65-5VT8CP-2298V8DX-X7L8-V5TD-VD98VJ` |
+| 27 | Point in Triangle | ![Point in Triangle](027-point-in-triangle.svg) | §4.1.2 | `1.24-T2NX65-XP886K-LV2LK9DN-PD77-79PV-LK7KPJ` |
+| 28 | Point in Square | ![Point in Square](028-point-in-square.svg) | §4.1.3 | `1.24-T2NX65-2CP2D8-P8P9X969-LP8C-6J2X-VNX67D` |
+| 29 | Ray from Point | ![Ray from Point](029-ray-from-point.svg) | §4.2.1 | |
+
+### Relational constructions (level 4)
+
+| # | Record | Drawing | Lexicon | Key |
+|---|------|-------|------|------|
+| 30 | Two Points at 180° | ![Two Points at 180°](030-opposition.svg) | §5.1 | |
+| 31 | Equilateral Relation | ![Equilateral Relation](031-equilateral.svg) | §5.2 | |
+| 32 | Point Connected to Enclosure | ![Point Connected to Enclosure](032-point-to-enclosure.svg) | §5.3 | |
+| 33 | Enclosure-to-Enclosure | ![Enclosure-to-Enclosure](033-enclosure-pair.svg) | §5.4 | |
+| 34 | Self-Nesting | ![Self-Nesting](034-self-nesting.svg) | §5.5 | `1.24-7PCX7L-VJV5JK-8NX682J8-99NT-X5PC-D767KL` (three levels) |
+
+### Algebraic operations (levels 4 and 5+)
+
+| # | Record | Drawing | Lexicon | Key |
+|---|------|-------|------|------|
+| 35 | Negation | ![Negation](035-negation.svg) | §5.6 | |
+| 36 | Conjunction | ![Conjunction](036-conjunction.svg) | §6.1 | |
+| 37 | Disjunction | ![Disjunction](037-disjunction.svg) | §6.2 | |
+| 38 | Embedding | ![Embedding](038-embedding.svg) | §6.3 | |
+| 39 | Abstraction | ![Abstraction](039-abstraction.svg) | §6.4 | |
+| 40 | Composed Relations | ![Composed Relations](040-composed-relations.svg) | §6.5 | |
+| 41 | Reversed Relation | ![Reversed Relation](041-reversed-relation.svg) | §6.6 | |
+| 42 | Quantification | ![Quantification](042-quantification.svg) | §6.7 | |

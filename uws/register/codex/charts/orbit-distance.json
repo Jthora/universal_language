@@ -97,112 +97,108 @@
     92
   ],
   "steps": 36,
-  "nearest_to_named": [
+  "nearest_to_orbits_with_sheet_words": [
     {
       "orbit": 13,
-      "meaning": "infinity (SymbolFolds)",
       "nearest": [
         {
           "orbit": 17,
           "distance": 0.0794,
-          "named": false
+          "carries_sheet_word": false
         },
         {
           "orbit": 4,
           "distance": 0.3074,
-          "named": false
+          "carries_sheet_word": false
         },
         {
           "orbit": 3,
           "distance": 0.312,
-          "named": false
+          "carries_sheet_word": false
         },
         {
           "orbit": 31,
           "distance": 0.3436,
-          "named": false
+          "carries_sheet_word": false
         }
       ]
     },
     {
       "orbit": 22,
-      "meaning": "Sun-in-Circle (F43)",
       "nearest": [
         {
           "orbit": 65,
           "distance": 0.3962,
-          "named": false
+          "carries_sheet_word": false
         },
         {
           "orbit": 11,
           "distance": 0.3981,
-          "named": false
+          "carries_sheet_word": false
         },
         {
           "orbit": 20,
           "distance": 0.3982,
-          "named": false
+          "carries_sheet_word": false
         },
         {
           "orbit": 90,
           "distance": 0.4007,
-          "named": false
+          "carries_sheet_word": false
         }
       ]
     },
     {
       "orbit": 39,
-      "meaning": "Chaos pair (F44)",
       "nearest": [
         {
           "orbit": 40,
           "distance": 0.0771,
-          "named": false
+          "carries_sheet_word": false
         },
         {
           "orbit": 74,
           "distance": 0.0831,
-          "named": false
+          "carries_sheet_word": false
         },
         {
           "orbit": 52,
           "distance": 0.1022,
-          "named": false
+          "carries_sheet_word": false
         },
         {
           "orbit": 53,
           "distance": 0.1399,
-          "named": false
+          "carries_sheet_word": false
         }
       ]
     },
     {
       "orbit": 91,
-      "meaning": "+ (SymbolFolds)",
       "nearest": [
         {
           "orbit": 7,
           "distance": 0.3591,
-          "named": false
+          "carries_sheet_word": false
         },
         {
           "orbit": 92,
           "distance": 0.3594,
-          "named": false
+          "carries_sheet_word": false
         },
         {
           "orbit": 2,
           "distance": 0.4069,
-          "named": false
+          "carries_sheet_word": false
         },
         {
           "orbit": 46,
           "distance": 0.4441,
-          "named": false
+          "carries_sheet_word": false
         }
       ]
     }
   ],
   "max_distance": 1.4029,
-  "teaches": "which unnamed figures sit near the ones the corpus draws"
+  "teaches": "which figures without a sheet word (lore) sit near the ones the sheet set draws"
 }

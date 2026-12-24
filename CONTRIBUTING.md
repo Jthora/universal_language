@@ -2,16 +2,21 @@
 
 ## Where the work is
 
-This project is mid-rebuild. The foundational framing changed in August 2026 — UL is now approached
-as an **emergent universality class** rather than a derivable signature — and a large amount of
-superseded material has been deleted rather than archived in-repo. Git history is the archive.
+**Read `ONTOLOGY.md` first.** It is the frame for everything here. Universal means the universe
+itself: anywhere the mathematics is the same. Six primitives (Point, Line, Angle, Curve, Wave and
+Enclosure, whose ideal is the Circle) are the generating set of symbol features; every possible
+symbol is in the space by construction; symbols are grouped by how they are constructed and
+identified by computed keys; meaning is what the relationships between the definitions produce.
+Where existing content differs from the ontology, the content is rebuilt to match. Superseded
+material is deleted rather than archived in-repo; git history is the archive.
 
-**Before contributing research, read `RESEARCH-PROTOCOL.md`.** It is short and it documents the
-specific way research goes wrong here: impossibility results carry scope conditions that get dropped
-in transmission, and the check that catches this is mechanical rather than a matter of judgment.
+**Before contributing research, read `RESEARCH-PROTOCOL.md`.** It is short, and it documents the
+specific way research goes astray here: impossibility results carry scope conditions that get
+dropped in transmission, and the check that catches this is mechanical rather than a matter of
+judgment.
 
-**Before contributing anything, read `PRIMER.md` and `GLOSSARY.md`.** `claims.yaml` is the registry —
-if a claim is not there, it is not a claim of this project.
+**Before contributing anything, read `PRIMER.md` and `GLOSSARY.md`.** The register, `catalog.yaml`,
+holds each substantive entry under its computed key, with how it was worked and where it holds.
 
 ### Highest-value contributions right now
 
@@ -20,23 +25,23 @@ if a claim is not there, it is not a claim of this project.
 | **Proofs** | Several open questions have mathematical objects and are provable rather than empirical. See `research/framework/provable-geometry.md` and `research/engineering/obstructions.md`. |
 | **Obstruction theorems** | "What theorem says this is impossible?" is a required question here and has been under-asked. Scope conditions matter as much as the result. |
 | **Implementation** | `ul-forge/` is a working Rust workspace. Code is checkable in a way prose is not. |
-| **Falsifications** | A result that fails a prediction is a valid contribution. Report it; do not revise it until it passes. |
+| **Results whichever way they come out** | A result where a prediction did not hold is a full contribution, reported with its numbers as it came out and left as it is rather than revised until it passes. |
 
 ### On experiments
 
-The earlier D2 experiment series and its infrastructure have been **removed**. That scoring was
-withdrawn as evidence — it reached 100% across nine rounds in which each failure triggered a theory
-change and a re-score, which is not validation. Any new evaluation must pre-register its criteria
-and analysis before running. `FAILURES.md` is append-only for the same reason: a recorded failure is
-data, a repaired one is nothing.
+The D2 experiment series and its infrastructure are no longer in the tree. Its score reached 100%
+across nine rounds, each following a change to the theory and a re-score, so the score measured the
+patching rather than the theory (`FAILURES.md`). A new evaluation preregisters its criteria and
+analysis before it runs. `FAILURES.md` keeps every result as it came out for the same reason: a
+recorded result is data, and a repaired one carries nothing.
 
 ---
 
 ## Two rules that are enforced, not requested
 
 **Run the checkers before you commit.** There is no CI in this repository, by decision
-(`FAILURES.md` F-036: four workflows existed and not one ever executed, so they published a signal
-that meant nothing). Enforcement is reader-run:
+(`FAILURES.md` F-036: four workflows existed and none ever executed, so they published a signal
+that carried nothing). Enforcement is reader-run:
 
 ```bash
 ruby tools/check.rb --strict                            # every checker
@@ -44,12 +49,13 @@ cargo test --manifest-path ul-forge/Cargo.toml          # the Rust suite
 ln -sf ../../tools/pre-commit .git/hooks/pre-commit     # optional: run both automatically
 ```
 
-**Never write a count.** Claim totals, tier counts, failure-log length, checker count, corpus and
-register sizes, orbits derived — every one is in flux, so documents state none
-(`claims.yaml#COUNTS-ARE-GENERATED`, owner ruling 2026-10-28):
+**Every count comes from what produces it.** Entry totals, failure-log length, checker count,
+corpus and register sizes, orbits derived: each one is in flux, so documents do not hand-type them
+(`catalog.yaml#1.0-LX8C6X5C-5T897X98`, owner ruling 2026-10-28), and a count of symbols always carries
+the grain and the stepping that produce it (`ONTOLOGY.md` § Categories):
 
 - `ruby tools/stats.rb` prints every count, live. Point readers to it instead of quoting a figure.
-- `ruby tools/check-counts.rb` fails on a count written in a live document — hand-typed or
+- `ruby tools/check-counts.rb` stops on a count written into a live document, hand-typed or
   generated alike.
 - The test count comes from `cargo test`; a static scan undercounts, because doc-tests and
   generated cases are invisible to it.
@@ -59,12 +65,13 @@ it into a document.
 
 ## Code of Conduct
 
-Be rigorous, in both directions. Overclaiming and premature dismissal are both motivated reasoning,
-and this repo has documented instances of each.
+Rigour here means exact definitions (`ONTOLOGY.md`), applied in both directions. Stating more than
+the construction produces and closing a line of work early are both motivated reasoning, and this
+repository records instances of each.
 
-Every substantive claim carries a tier in `claims.yaml` — `VERIFIED`, `ARGUED`, `CONJECTURED`,
-`DESIGN-CHOICE`, `RETIRED` — with the evidence each tier requires. Use them when you extend
-anything.
+Write what the definitions produce, and name the file that produces it: a substantive result goes
+into `catalog.yaml` with how it was worked and where it holds. Contemplative exploration is the voice; *may*,
+*might* and *perhaps* are welcome where the work is still exploring.
 
 ---
 
@@ -85,7 +92,7 @@ The Forge is an 8-crate Rust workspace in `ul-forge/`.
 | `ul-cli` | Command-line interface (8 subcommands) |
 | `ul-wasm` | WASM bindings (wasm-bindgen exports) |
 | `ul-api` | HTTP API server (Actix-web, 9 routes + websocket) |
-| `ul-game` | Game engine — scoring, templates, puzzles |
+| `ul-game` | Game engine: scoring, templates, puzzles |
 | `ul-mcp` | Model Context Protocol server (10 tools) |
 | `ul-transceiver` | Agent-to-agent message protocol |
 | `bindings/python` | PyO3 bindings (8 functions) |
@@ -109,7 +116,7 @@ cargo clippy --workspace      # No warnings allowed
 
 ## Contributing to Web Editor (TypeScript)
 
-The web editor is in `ul-forge/web/` — a React + Vite + Zustand app.
+The web editor is in `ul-forge/web/`: a React + Vite + Zustand app.
 
 ### Prerequisites
 
@@ -131,10 +138,10 @@ npm test            # Run test suite
 |-----------|---------|
 | `App.tsx` | Three-pane layout (palette + editor/canvas + preview) |
 | `ScriptEditor.tsx` | UL-Script text editor |
-| `VisualCanvas.tsx` | Visual glyph composition canvas |
+| `VisualCanvas.tsx` | Visual symbol-composition canvas |
 | `SvgPreview.tsx` | Live SVG preview panel |
 | `TemplatePalette.tsx` | 42 canonical templates + modal/force/pragmatic extensions |
-| `StatusBar.tsx` | Parse status, force picker (φ), pragmatic inference |
+| `StatusBar.tsx` | Parse state, force picker (φ), pragmatic inference |
 | `ExportButtons.tsx` | SVG/TikZ/GIR export |
 
 ---
@@ -163,19 +170,20 @@ maturin develop    # Build + install in current venv
 
 ## Contributing to UL Core (Documentation)
 
-UL Core documentation is in `uws/` — the 5 siblings + writing system.
+UL Core documentation is in `uws/`: the 5 siblings + writing system.
 
 ### Style Guide
 
 - Cross-references use relative paths: `see [Symbology](uws/symbology/symbol-map.md)`
 - Composition expressions use backtick code: `` `predicate(e₁, r, e₂) → a` ``
 - ASCII art diagrams for visual representations
-- **Do not state inventory counts.** Primitive, sort, and operation counts are properties of a
-  presentation, not of the notation, and prior fixed counts are retired. Point at source
-  (`ul-forge/crates/ul-core/src/`) instead of restating a number.
+- **Point at the source for counts.** Counts of sorts and operations are facts about the code:
+  point at `ul-forge/crates/ul-core/src/` rather than restating a number. A count of symbols carries
+  its grain and its stepping.
 
 ### Documents to Know
 
-- `formal-foundations.md` — Source of truth for all algebraic definitions
-- `NAVIGATION.md` — Cross-document navigation guide
-- `SYNTHESIS.md` — System overview and expansion paths
+- `ONTOLOGY.md`: the frame (repository root)
+- `formal-foundations.md`: source of truth for all algebraic definitions
+- `NAVIGATION.md`: cross-document navigation guide
+- `SYNTHESIS.md`: system overview and expansion paths

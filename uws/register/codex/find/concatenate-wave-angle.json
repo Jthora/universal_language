@@ -1,12 +1,17 @@
 {
   "orbit": 56,
+  "key": "1.0-6XX5C769-CCXDXJJK",
   "members": [
     "concatenate(Wave,Angle)"
   ],
+  "member_keys": {
+    "concatenate(Wave,Angle)": "1.24-NNNK8T-DNVDJP-PC276KC7-65XD-XPPD-T75VCT"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-NNNK8T-DNVDJP-PC276KC7-65XD"
+  ],
   "symmetry": "1",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "0",

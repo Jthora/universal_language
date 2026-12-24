@@ -1,13 +1,19 @@
 {
   "orbit": 31,
+  "key": "1.0-9TJ9LT89-VLPJ9PC6",
   "members": [
     "superpose_concentric(Angle,Wave)",
     "superpose_concentric(Wave,Angle)"
   ],
+  "member_keys": {
+    "superpose_concentric(Angle,Wave)": "1.24-2JN9PX-JC925J-C5NJXXDC-DV8X-KN6P-KKVD5N",
+    "superpose_concentric(Wave,Angle)": "1.24-2JN9PX-JC925J-C5NJXXDC-DV8X-KN6P-KKVD5N"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-2JN9PX-JC925J-C5NJXXDC-DV8X"
+  ],
   "symmetry": "1",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "0",

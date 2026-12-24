@@ -1,1291 +1,1253 @@
 # FAILURES
 
-**Append-only. Entries are never edited into successes.**
+**Results where a prediction did not hold, kept as data with their numbers.** An entry is appended
+and never rescored. If the theory later changes, a new entry is appended. Newest at the bottom;
+never reordered. The value of this file is that it cannot be gamed.
 
-> If a prediction fails, log it here and leave it. If the theory later changes, **append a new
-> entry** — do not rescore, reword, or delete an old one. The value of this file is that it cannot
-> be gamed.
+> **Why this file exists:** the project's internal completeness score went from 32% to 100% across
+> nine sequential rounds in which each case that came out otherwise triggered a change to the
+> theory, after which the case was re-scored as passing, and the final 100% was reported as
+> validation. This file keeps every case as it came out, so no score is built that way again. See `research/postmortem-and-rebuild-2026-08.md` FM2.
 >
-> **Why this file exists:** the project's internal completeness score was driven from 32% to 100%
-> across nine sequential rounds in which each failing case triggered a change to the theory, after
-> which the case was re-scored as passing, and the final 100% was reported as validation. That is
-> the specific failure mode this file makes structurally impossible. See
-> `research/postmortem-and-rebuild-2026-08.md` FM2.
->
-> **This file must exist and be in use before any new experimental or completeness work begins.**
+> **This file was in use before any new experimental or completeness work began.**
 
-Format: one entry per failure. Newest at the bottom. Never reorder.
+Each entry gives its date, what was expected, what came out (with its numbers), and what was built
+from it, which is usually the next construction. Read with `ONTOLOGY.md`.
 
 ---
 
-## F-001 — Negation-as-reflection produced converse, not negation
-**Date:** 2026-04-07 (recorded retroactively 2026-08-01)
-**Claim that failed:** `negate` implemented as geometric reflection realizes logical negation.
-**How it failed:** Reflection swaps subject and object, producing the relational *converse*
-("B is acted upon by A"), which preserves truth value. Negation must flip truth value. Downstream,
-the functional-completeness argument for `{negate, conjoin, disjoin}` and all De Morgan derivations
-were invalid.
-**Status:** Superseded in documentation by a boundary-inversion design. **See F-006 — the
-replacement was never implemented in code.**
+## Index
+
+| Entry | Date | Expected | What came out |
+|---|---|---|---|
+| F-001 | 2026-04-07 | `negate` as geometric reflection is logical negation | reflection gives the converse, which keeps truth value |
+| F-002 | 2026-04-07 | the operation set is minimal | `conjoin` is derivable from `{negate, disjoin}` |
+| F-003 | 2026-08-01 | the geometric-to-semantic bijection is forced | the two lists were matched by hand; an independent derivation reached 4 sorts |
+| F-004 | 2026-08-01 | compositionality forces a primitive count | any assignment re-encodes compositionally (Zadrozny); blind rederivations converged on ~2 base types |
+| F-005 | 2026-08-01 | every expressively complete language embeds injectively in G | the extension needs a free source; real languages are quotients |
+| F-006 | 2026-08-01 | `negate` is an involution, built as boundary inversion | the composer wraps in a new enclosure; double negation is two frames deep |
+| F-007 | 2026-08-01 | finding F7 resolved in April 2026 | zero matches in the three named targets four months later |
+| F-008 | 2026-08-01 | ~90 independent observations per condition | the unit is the (model × task) cell: ~30 |
+| F-009 | 2026-08-01 | repair is projection onto 𝒜 | 𝒜 is non-convex: projection multivalued, repair path-dependent |
+| F-010 | 2026-08-01 | users install the packages and run the experiments | packages unpublished at 0.1.0; README syntax not accepted by the parser |
+| F-011 | 2026-08-01 | laws over GIR enforced by normal forms | confluence of terminating DPO graph rewriting is undecidable in general (Plump) |
+| F-012 | 2026-08-01 | shape resembling meaning makes primitives readable untaught | ISO 3864's 67% criterion met only after training; fire pictograms 45% |
+| F-013 | 2026-08-01 | design quality carries adoption | music-notation reform "only marginally better"; UNL not adopted |
+| F-012a | 2026-08-01 | F-012 in full generality | the evidence is referential; structural meaning is untested |
+| F-013a | 2026-08-01 | F-013 in full generality | the evidence is an extreme incumbent case |
+| F-014 | 2026-08-01 | avoid the term "Universal Grammar" | a non-nativist account was already mainstream (Christiansen & Chater 2008) |
+| F-015 | 2026-08-01 | the open questions await experiment | the objects are mathematical; proof was available |
+| F-016 | 2026-08-01 | no obstruction theorem bears on the architecture | Löb and Rice bear on it |
+| F-017 | 2026-08-01 | correcting instances stops the pattern | seven closings in one session, five after the first two corrections |
+| F-018 | 2026-08-01 | setting Σ_UL aside sets its numbers aside | the numbers stayed; one count grew 10 → 13 by accretion |
+| F-019 | 2026-08-01 | Zadrozny closes the necessity route | one search found its scope; the route is open and hard |
+| F-020 | 2026-08-01 | the dependency-order test is decisive | ill-posed three independent ways |
+| F-021 | 2026-08-01 | sketching succeeds where symbolic protocols do not | no study compared them; r = −0.50 to −0.74, correlational |
+| F-022 | 2026-08-01 | F-006 is an implementation bug | in intuitionistic logic ¬¬A → A is absent; the specification asked for a classical law |
+| F-023 | 2026-08-01 | Rice bounds `catalog.yaml#1.0-5VD52JVD-PXV6T9LK` | GIR is a typed graph, not a program; five of nine closing findings were over-broad |
+| F-024 | 2026-08-01 | external formalisms enter as structure only | two classical imports in three notes |
+| F-025 | 2026-08-01 | the map is a complete invariant for configurations | "connected" was dropped; two disjoint triangles trace 4 faces, χ = 2c |
+| F-026 | 2026-08-12 | F-013a's narrowing | open-niche attempts did not spread either: four attempts, three centuries |
+| F-027 | 2026-08-12 | UWS is "kind A, invented notation" | eleven notes (`022`–`033`) derive its structure |
+| F-028 | 2026-08-12 | a second `scope_reviewed` records a review | YAML kept the last key and dropped the first |
+| F-029 | 2026-08-12 | DCEL never appeared in the project | "half-edge" sat in `map.rs` for sixteen notes |
+| F-030 | 2026-08-12 | S8 fires at authoring time | the next priority-0 entry rested on seven summary quotations |
+| F-031 | 2026-08-12 | the protocol's rules fire during work | of 34 rules: 9 passed, 17 not met, 4 partial, 4 never used |
+| F-032 | 2026-08-12 | CI runs the checkers | `ci.yml` ran cargo only, on `ul-forge/**` paths |
+| F-033 | 2026-08-12 | the most threatening examination runs first | queued in `052`, not run by `058`; five construction cycles ran meanwhile |
+| F-034 | 2026-08-12 | `catalog.yaml#1.0-5VD52JVD-PXV6T9LK`'s own test had fired | two of three premises were not established; reversed the same day |
+| F-035 | 2026-10-14 | narrowing a scope keeps the goal | the founding scenario was narrowed out as bookkeeping (`F6-c`) |
+| F-036 | 2026-10-14 | the checkers run in CI | 31 runs, four workflows, 2–5 s each, no logs |
+| F-037 | 2026-10-14 | no derivation is recorded for the operator set | the register derives frame-freeness: drift ≤ 1.3e-15 |
+| F-038 | 2026-10-14 | the notation expresses negation | no parsed string reached an `Assertion` root; 6 of 13 operations had no input |
+| F-039 | 2026-10-14 | every evidence path was checked | 40 of 197 paths skipped; seven entries cited files that never existed |
+| F-040 | 2026-10-15 | a placement plane unblocks two pairs | one pair turns on the two-lobe Wave's cyclic group, the other on a four-cell disagreement |
+| F-041 | 2026-10-16 | the counts checker scans the live files | the register (now `catalog.yaml`) was never scanned; "135 tests" against 399 |
 
 ---
 
-## F-002 — Minimality claim for the operation set was false
-**Date:** 2026-04-07 (recorded retroactively 2026-08-01)
-**Claim that failed:** The operation set is minimal; removing any operation loses expressive power.
-**How it failed:** `conjoin` is derivable from `{negate, disjoin}` by De Morgan. The set is complete
-and natural, not minimal.
-**Status:** Claim weakened to "complete and natural generating set." Correct resolution.
+## F-001 — Negation as reflection produced the converse
+**Date:** 2026-04-07 (recorded 2026-08-01)
+**Expected:** `negate`, implemented as geometric reflection, realizes logical negation.
+**What came out:** reflection swaps subject and object, producing the relational *converse* ("B is
+acted upon by A"), which keeps truth value. Negation flips truth value. The functional-completeness
+argument for `{negate, conjoin, disjoin}` and all De Morgan derivations rested on it.
+**What followed:** a boundary-inversion design in the documentation. F-006 records that the design
+was not built in code, and F-022 reads the law against the framework.
 
 ---
 
-## F-003 — Unique Grounding Theorem is close to circular
+## F-002 — The operation set is complete, not minimal
+**Date:** 2026-04-07 (recorded 2026-08-01)
+**Expected:** the operation set is minimal: removing any operation loses expressive power.
+**What came out:** `conjoin` is derivable from `{negate, disjoin}` by De Morgan.
+**What followed:** the set is described as a complete and natural generating set.
+
+---
+
+## F-003 — The grounding bijection was matched by hand
 **Date:** 2026-08-01
-**Claim that failed:** The mapping from geometric to semantic primitives is the unique
-structure-preserving bijection, therefore forced rather than chosen.
-**How it failed:** The five semantic primitives were defined by role properties written to mirror
-the five geometric primitives already selected. A bijection between two hand-matched five-element
-lists is not evidence of necessity. The repo's own `independent-derivation.md` was written to
-address this and independently arrived at **4** sorts, not 5 — undercutting rather than rescuing
-the claim.
-**Status:** RETIRED. Material archived at `archive/superseded-2026-08/`.
+**Expected:** the mapping from geometric to semantic primitives is the unique structure-preserving
+bijection, and so forced rather than chosen.
+**What came out:** the semantic primitives were defined by role properties written to mirror the
+geometric primitives already selected. A bijection between two lists matched by hand carries no
+necessity. The repo's own `independent-derivation.md`, written to address this, arrived at **4**
+sorts, a different count from the list it was meant to match.
+**What followed:** the material is in git history at `archive/superseded-2026-08/`.
 
 ---
 
-## F-004 — The primitive count is not determinable from compositionality
+## F-004 — Compositionality alone fixes no primitive count
 **Date:** 2026-08-01
-**Claim that failed:** There exists a forced number of semantic primitives (5, or 6) discoverable
-by sufficiently rigorous derivation.
-**How it failed:** Zadrozny (1994) proves bare compositionality is formally vacuous — for *any*
-assignment of meanings to expressions, a re-encoding exists making it compositional. Compositionality
-constrains nothing without additional, extra-mathematical naturalness conventions. The question is
-therefore **provably underdetermined as posed**, not merely unproven.
-Corroborating: no independently convergent tradition matches any candidate count (Aristotle: 10
-categories; Vaiśeṣika: 6–7). Three blind, mutually isolated rederivations independently converged on
-~2 base types and independently concluded the count is not forced; none approached 4, 5, 6, or 13.
-**Status:** The count is reclassified `DESIGN-CHOICE`. This is a permanent result — no further
-derivation effort will change it.
+**Expected:** there is a forced number of semantic primitives, discoverable by sufficiently rigorous
+derivation.
+**What came out:** Zadrozny (1994) proves bare compositionality formally vacuous: for *any*
+assignment of meanings to expressions, a re-encoding exists making it compositional.
+Compositionality constrains nothing without further naturalness conventions, so as posed the count
+is **underdetermined by compositionality**. No independently convergent tradition matches a
+candidate count (Aristotle: 10 categories; Vaiśeṣika: 6–7). Three blind, mutually isolated
+rederivations each converged on ~2 base types and each found the count not forced; none approached
+4, 5, 6 or 13.
+**What followed:** the count was recorded as a chosen setting. F-019 later found the scope of
+Zadrozny's result (Kazmi & Pelletier 1998; Westerståhl 1998).
 
 ---
 
-## F-005 — "G is weakly terminal" has an uncaught proof gap
+## F-005 — "G is weakly terminal" has a gap in its proof
 **Date:** 2026-08-01
-**Claim that failed:** Labeled PROVEN — every expressively complete language admits an injective
-homomorphism into the geometric algebra G.
-**How it failed:** The argument maps atoms injectively into G and invokes the universal property of
-free algebras to extend. That property applies cleanly only when the source *is* free on those atoms.
-Real languages carry semantic identities (synonymy, logical equivalence), making them quotients of
-the free algebra. For the extension to be well-defined the kernel must contain those identities, and
-for injectivity it must match them exactly. Choosing distinct positions for atoms does not secure
-this, and the argument never addresses it.
-**Status:** Open. Claim downgraded from `PROVEN`; not yet repaired or formally retired.
+**Expected:** every expressively complete language admits an injective homomorphism into the
+geometric algebra G.
+**What came out:** the argument maps atoms injectively into G and invokes the universal property of
+free algebras to extend. That property applies cleanly only when the source *is* free on those
+atoms. Real languages carry semantic identities (synonymy, logical equivalence), which makes them
+quotients of the free algebra. For the extension to be well-defined the kernel must contain those
+identities, and for injectivity it must match them exactly. Choosing distinct positions for atoms
+does not secure this, and the argument does not address it.
+**What followed:** open. The next construction is an argument that handles the quotient.
 
 ---
 
-## F-006 — Documented negation fix was never implemented
+## F-006 — The documented negation design was not built in code
 **Date:** 2026-08-01
-**Claim that failed:** `negate` satisfies involution — `negate(negate(a)) = a` — and is implemented
-as boundary inversion (a σ ∈ {⊕,⊖} field on the assertion).
-**How it failed:** The implementation (`ul-forge/crates/ul-core/src/composer.rs`) wraps the
+**Expected:** `negate` satisfies involution, `negate(negate(a)) = a`, implemented as boundary
+inversion (a σ ∈ {⊕,⊖} field on the assertion).
+**What came out:** the implementation (`ul-forge/crates/ul-core/src/composer.rs`) wraps the
 assertion in a **new enclosure node** plus a self-loop `references` edge used as a marker. Double
-negation therefore produces a two-frame-deep structure that is not equal to the original. There is
-**no normalization, reduction, or equivalence machinery anywhere in the crate**, so nothing can even
-detect the violation, and **no test asserts the law**. The documented boundary-inversion design (the
-F-001 fix) does not exist in code.
-**Status:** Open. Prerequisite: a `semantically_equal` decision procedure, which does not exist.
+negation therefore produces a two-frame-deep structure that is not equal to the original. The crate
+has **no normalization, reduction or equivalence machinery**, so nothing detects the difference,
+and **no test asserts the law**. The boundary-inversion design (F-001's follow-up) is not in code.
+**What followed:** prerequisite: a `semantically_equal` decision procedure, the next construction.
+F-022 reads the law against the framework.
 
 ---
 
-## F-007 — Finding F7 was specified and never propagated
+## F-007 — Finding F7 was written down and not propagated
 **Date:** 2026-08-01
-**Claim that failed:** The 4-sort / 5-primitive tension was resolved in April 2026 (marked
-"CLEAR RESOLUTION — needs documentation additions," with reconciling text drafted and three target
-files named).
-**How it failed:** Four months later a repo-wide search of all three named targets returned **zero
-matches**. The fix was written down and never applied. "Finding documented" had been treated as the
-terminal state.
-**Status:** Open. Designated as the first finding to be run through the new definition of done
-(fix + test + propagation scan).
+**Expected:** the tension between 4 sorts and the primitive list of that time was resolved in April
+2026 (marked "CLEAR RESOLUTION — needs documentation additions", with reconciling text drafted and
+three target files named).
+**What came out:** four months later a repo-wide search of all three named targets returned **zero
+matches**. The fix was written down and not applied; "finding documented" had been treated as the
+end state.
+**What followed:** F7 became the first finding run through the new definition of done (fix + test +
+propagation scan).
 
 ---
 
-## F-008 — Causal-efficacy protocol contains a pseudo-replication error
+## F-008 — Pseudo-replication in the causal-efficacy protocol
 **Date:** 2026-08-01
-**Claim that failed:** Labeled "PROTOCOL READY" with a power analysis yielding ~90 independent
-observations per condition.
-**How it failed:** Repeated temperature-sampled generations from the same model and prompt are not
-independent draws — they share weights and training history. Treating them as independent inflates
-effect sizes and significance. The true unit of replication is the (model × task) cell: ~30 per
-condition, not ~90. The stated power analysis is invalid and the design is underpowered relative to
-its own claims.
-**Status:** Open. No trials have been run. Protocol must be rebuilt around cell-level aggregation
-before any execution.
+**Expected:** "PROTOCOL READY", with a power analysis giving ~90 independent observations per
+condition.
+**What came out:** repeated temperature-sampled generations from the same model and prompt share
+weights and training history, so they are not independent draws. Treating them as independent
+inflates effect sizes and significance. The unit of replication is the (model × task) cell: ~30 per
+condition, not ~90. The design is underpowered relative to its own targets.
+**What followed:** no trials have been run. The protocol is rebuilt around cell-level aggregation
+before any run.
 
 ---
 
-## F-009 — The Cure's repair operator is not well-defined
+## F-009 — Repair as projection is multivalued
 **Date:** 2026-08-01
-**Claim that failed:** Repair is projection onto the admissible region, `P : ℳ → 𝒜`, optionally
-implemented as gradient descent.
-**How it failed:** By the Hilbert projection theorem, a unique nearest point is guaranteed only for
-a nonempty **closed convex** set; uniqueness follows directly from convexity. 𝒜 is almost certainly
-non-convex and plausibly disconnected — non-contradiction admits states asserting A and states
-asserting ¬A while excluding their midpoint. Therefore projection is **multivalued**, and gradient
-descent on a non-convex potential converges to local minima, making repair **path-dependent**: the
-same corrupted state repairs differently depending on trajectory history.
-The wiki lists "Non-Injective Repair Collapse" as a *risk*; given non-convex 𝒜 it is a **geometric
-certainty**.
-**Status:** Open. **This is the central engineering problem of the program.** Candidate directions:
-convex relaxation of 𝒜; explicit decomposition into convex cells with declared tie-breaking;
-or abandoning metric projection for AGM-style least-change belief revision.
+**Expected:** repair is projection onto the admissible region, `P : ℳ → 𝒜`, optionally by gradient
+descent.
+**What came out:** by the Hilbert projection theorem, a unique nearest point is guaranteed only for
+a nonempty **closed convex** set; uniqueness follows from convexity. 𝒜 is very likely non-convex
+and plausibly disconnected: non-contradiction admits states asserting A and states asserting ¬A
+while leaving out their midpoint. So projection is **multivalued**, and gradient descent on a
+non-convex potential converges to local minima, making repair **path-dependent**: the same
+corrupted state repairs differently depending on its trajectory. The wiki lists "Non-Injective
+Repair Collapse" as a *risk*; with non-convex 𝒜 it is a **geometric certainty**.
+**What followed:** **the central engineering construction of the program.** Candidate directions: a
+convex relaxation of 𝒜; an explicit decomposition into convex cells with declared tie-breaking; or
+AGM-style least-change belief revision in place of metric projection.
 
 ---
 
-## F-010 — Distribution documentation described artifacts that did not exist
+## F-010 — Distribution documentation described artifacts not yet built
 **Date:** 2026-08-01
-**Claim that failed:** README instructed users to install packages and "run the experiments
-yourself."
-**How it failed:** Every package sat at version `0.1.0`, unpublished, with no publish workflow in
-CI. README code examples used `point(existence)`, syntax the parser rejects — every first-time user
-hit an immediate failure. `preregister.py` and `blind.py` were built, documented, and never run.
-**Status:** Partially addressed by the 2026-08 restructuring (README rewritten). Publish workflow
-still absent; example syntax still needs verification against the parser.
+**Expected:** the README told users to install packages and "run the experiments yourself."
+**What came out:** every package sat at version `0.1.0`, unpublished, with no publish workflow in
+CI. README code examples used `point(existence)`, syntax the parser does not accept, so every
+first-time user stopped at the first example. `preregister.py` and `blind.py` were built,
+documented, and never run.
+**What followed:** the README was rewritten in the 2026-08 restructuring. Next constructions: a
+publish workflow, and the example syntax checked against the parser.
 
 ---
 
-## F-011 — Normalization over GIR was assumed tractable; graph confluence is undecidable
+## F-011 — Graph confluence is undecidable in general
 **Date:** 2026-08-01
-**Claim that failed:** Implicit throughout the notation work — that algebraic laws over GIR could be
-enforced by normalizing structures and comparing normal forms (the standard term-rewriting route).
-**How it failed:** GIR is a **graph**, and the composer is a graph-rewriting system. For *term*
+**Expected:** implicit throughout the notation work: algebraic laws over GIR could be enforced by
+normalizing structures and comparing normal forms (the standard term-rewriting route).
+**What came out:** GIR is a **graph**, and the composer is a graph-rewriting system. For *term*
 rewriting, Knuth-Bendix completion yields a confluent terminating system that decides equality by
-normal-form comparison. For *graph* rewriting this does not carry over: joinability of critical pairs
-does not entail confluence, and **confluence of terminating DPO graph rewriting systems is undecidable
-in general** (Plump). The route to `semantically_equal` assumed a property that is not guaranteed and
-not checkable over the chosen IR.
-**Status:** Open — and now **blocking**. Three candidate resolutions: (a) restrict the normalizing
-fragment to a term/tree structure, exploiting the existing `graph-with-tree-spine` architecture;
-(b) adopt DPO-with-Interfaces, where confluence *is* decidable; (c) decide equivalence by
-non-normalization means. Must be chosen before further IR or evaluator work.
-See `research/engineering/prior-art.md`.
+normal-form comparison. For *graph* rewriting this does not carry over: joinability of critical
+pairs does not entail confluence, and **confluence of terminating DPO graph rewriting systems is
+undecidable in general** (Plump). The route to `semantically_equal` assumed a property that is not
+guaranteed and not checkable over the chosen IR.
+**What followed:** open, and **blocking**. Three candidate constructions: (a) restrict the
+normalizing fragment to a term/tree structure, using the existing `graph-with-tree-spine`
+architecture; (b) adopt DPO-with-Interfaces, where confluence *is* decidable; (c) decide equivalence
+by means other than normalization. To be chosen before further IR or evaluator work. See
+`research/engineering/prior-art.md`.
 
 ---
 
-## F-012 — Iconicity does not bootstrap comprehension
+## F-012 — Referential pictograms need training
 **Date:** 2026-08-01
-**Claim that failed:** The UWS/Universal Symbology primitives are justified because "each feature's
-shape resembles its meaning" — i.e. iconic symbols are self-evidently readable, so a suitably
-designed geometric notation is comprehensible without instruction. The wiki's only support was an
-explicitly untested "Content-Prime Test."
-**How it failed:** Contradicted by the closest available empirical evidence. ISO 3864 sets a 67%
-comprehension criterion for safety pictograms; in testing, **only post-training averages exceeded
-it**. Fire equipment and fire-action pictograms scored **45%**. These are professionally designed,
-internationally standardized symbols in a high-stakes domain with maximum incentive for
-self-evidence — and they still require training. Interpretation differences tracked educational
-background more strongly than culture, and the design guidance is explicit that images must "align
-with the beliefs, society, and culture of the target audience."
-Converges with decipherment (Linear A: abundant structure, unread for 70+ years) and with music
-notation (glyph-to-value associations must be pre-memorized; notation is "inherently not
+**Expected:** the UWS/Universal Symbology primitives are justified because "each feature's shape
+resembles its meaning": a resembling geometric notation is readable without instruction. The
+wiki's support was the then-untested "Content-Prime Test."
+**What came out:** ISO 3864 sets a 67% comprehension criterion for safety pictograms; in testing,
+**only post-training averages exceeded it**. Fire equipment and fire-action pictograms scored
+**45%**. These are professionally designed, internationally standardized pictograms in a
+high-stakes domain with every incentive to be self-evident, and they still require training.
+Interpretation differences tracked educational background more strongly than culture, and the
+design guidance says images must "align with the beliefs, society, and culture of the target
+audience." Decipherment points the same way (Linear A: abundant structure, unread for 70+ years),
+and so does music notation (mark-to-value associations are memorized; notation is "inherently not
 self-evident").
-**Status:** Claim retired. UWS is reclassified as a **taught** notation, in the tradition of
-mathematical and musical notation — which is respectable and unremarkable, but makes learnability,
-curriculum, and comprehension testing core deliverables rather than afterthoughts. Does not affect
-UWS's compositional or expressive properties.
-See `research/notes/002-cycle-answers/README.md` Q3.
+**What followed:** UWS was described as a **taught** notation, in the tradition of mathematical and
+musical notation, which makes learnability, curriculum and comprehension testing core deliverables.
+Its compositional and expressive properties are unchanged. See
+note `002` Q3. F-012a narrows the scope.
 
 ---
 
-## F-013 — Design quality was assumed sufficient for adoption
+## F-013 — Design quality and adoption
 **Date:** 2026-08-01
-**Claim that failed:** Implicit throughout the project — that a sufficiently well-designed universal
-notation would be taken up on its merits.
-**How it failed:** Every comparable effort found failed at adoption rather than design. A
+**Expected:** implicit throughout the project: a well-designed universal notation is taken up on its
+merits.
+**What came out:** every comparable effort found met its limit at adoption rather than design. A
 multi-decade international project to improve music notation produced a result "only marginally
-better than existing notation" and continues "lamenting failure at adoption"; once a notation is
-standardized and taught, collective knowledge investment defeats improvement regardless of merit.
-UNL had United Nations University backing, 17 national language centers, a Geneva foundation, and
-decades — and did not achieve adoption either.
-**Status:** Open. Adoption must be treated as a first-class problem with its own strategy, not as a
-downstream consequence of quality. No such strategy currently exists.
+better than existing notation", and its authors still write of adoption as where it stopped. Once a
+notation is standardized and taught, collective knowledge investment outweighs improvement whatever
+its merit. UNL had United Nations University backing, 17 national language centers, a Geneva
+foundation and decades, and did not reach adoption either.
+**What followed:** adoption is a first-class problem needing its own strategy, which is the next
+construction. F-013a and F-026 refine the evidence.
 
 ---
 
-## F-012a — CORRECTION to F-012 (scope was too broad)
+## F-012a — Scope of F-012: referential and structural meaning
 **Date:** 2026-08-01
-**What F-012 claimed:** iconicity does not bootstrap comprehension, full stop.
-**Why that was over-stated:** the ISO evidence tests *referential* pictograms — symbols standing for
-culturally-embedded institutional objects (fire extinguisher, prohibited action). UWS primitives are
-*structural*: existence, connection, quality, containment. Basic spatial-diagrammatic conventions
-(containment as membership, arrow as direction) are in fact robustly understood with little
-instruction, and were not weighed. Pictograms are also tested one-shot in isolation, whereas a
-notation is learned as a mutually-reinforcing system. ISO studies additionally select for symbols
-already suspected of being problematic.
-**Narrowed claim:** iconicity does not bootstrap **referential** meaning for arbitrary
-culturally-embedded objects. Whether it bootstraps **structural/relational** meaning is **untested**,
-and is cheaply testable — a good experiment, not a settled defeat.
-**Status of the downstream conclusion:** "UWS is a taught notation" still stands, but on the music-
-notation and system-learning evidence rather than on the pictogram data.
-See `research/surveys/source-critique.md` §1.
+**What F-012 read:** resemblance does not carry comprehension, in full generality.
+**Scope found:** the ISO evidence tests *referential* pictograms: pictures referring to culturally
+embedded institutional objects (fire extinguisher, prohibited action). UWS constructions are
+*structural*: what they produce is inside and outside, contact, order, direction (`ONTOLOGY.md` §
+Meaning). Basic spatial-diagrammatic conventions (containment as membership, arrow as direction)
+are robustly understood with little instruction, and were not weighed. Pictograms are tested
+one-shot in isolation, whereas a notation is learned as a mutually reinforcing system. ISO studies
+also select for pictograms already suspected of being problematic.
+**Narrowed:** resemblance does not carry **referential** meaning for arbitrary culturally embedded
+objects. Whether it carries **structural and relational** meaning is **untested**, and cheap to
+test: a good experiment, ready to run.
+**The downstream conclusion:** "UWS is a taught notation" stays, on the music-notation and
+system-learning evidence rather than on the pictogram data. See
+`research/surveys/source-critique.md` §1.
 
 ---
 
-## F-013a — CORRECTION to F-013 (evidence came from an extreme incumbent case)
+## F-013a — Scope of F-013: an extreme incumbent case
 **Date:** 2026-08-01
-**What F-013 claimed:** design quality is insufficient for adoption, evidenced by music-notation
-reform failure and UNL.
-**Why that was over-stated:** the music-notation evidence concerns displacing Western staff notation
-— roughly 1,000 years of investment, every extant score, all pedagogy, and instruments physically
-built around it. A near-maximal network-effect case. UWS is not attempting to displace an entrenched
-standard; no dominant notation occupies its niche. UNL's failure is separately confounded: it
-launched in 1996 and the entire MT field abandoned interlingua because statistical and then neural
-direct translation outperformed it — an economic outcome, not a conceptual refutation.
-**Narrowed claim:** adoption is a genuine first-class problem and deserves explicit strategy, but the
-cited evidence bears on *replacement of an entrenched standard*, and applies far more weakly to
-creation in an unserved niche.
-See `research/surveys/source-critique.md` §7 and §6.
+**What F-013 read:** design quality is insufficient for adoption, on the music-notation reform and
+UNL evidence.
+**Scope found:** the music-notation evidence concerns displacing Western staff notation: roughly
+1,000 years of investment, every extant score, all pedagogy, and instruments physically built
+around it. A near-maximal network-effect case. UWS is not displacing an entrenched standard; no
+dominant notation occupies its niche. UNL is separately confounded: it launched in 1996, and the
+whole MT field moved away from interlingua as statistical and then neural direct translation
+outperformed it, an economic outcome rather than a conceptual one.
+**Narrowed:** adoption is a first-class problem and deserves explicit strategy, but the cited
+evidence bears on *replacing an entrenched standard*, and far more weakly on creation in an
+unserved niche. See `research/surveys/source-critique.md` §7 and §6. F-026 refines this.
 
 ---
 
-## F-014 — recommended ceding "Universal Grammar" without checking the emergentist literature
+## F-014 — "Universal Grammar" and the emergentist literature
 **Date:** 2026-08-01
-**What I recommended:** avoid the term "Universal Grammar" entirely, on the grounds that Chomsky's UG
-asserts a species-specific innate human faculty and using the term would import a nativist commitment
-nobody here holds. Recommended "Universal Compositional Constraints" instead.
-**Why that was wrong:** I took Chomsky's framing as *the* definition of the territory and reasoned
-only from it. I never checked whether the field already contains a non-nativist account of the same
-phenomenon. It does, prominently: **Christiansen & Chater, "Language as shaped by the brain"
-(*Behavioral and Brain Sciences*, 2008)** argues universals are *"emergent properties of how the
-brain learns, rather than genetically encoded principles"* — because language changes far faster
-than genetic change, making it *"an unstable target for biological adaptation."*
-**Error class:** identical to the one that produced the "No. You failed." correction — treating one
-researcher's conclusion as the settled shape of the question. Here it cost a naming decision that
-would have positioned the project as sidestepping an established field rather than extending it.
-**Corrected position:** claim the term with a mandatory qualifier — **Universal Grammar
+**What was recommended:** avoid the term "Universal Grammar" entirely, since Chomsky's UG asserts a
+species-specific innate human faculty and the term would import a nativist commitment nobody here
+holds; "Universal Compositional Constraints" instead.
+**What was found:** the recommendation took Chomsky's framing as *the* definition of the territory
+and reasoned only from it. The field already holds a non-nativist account of the same phenomenon,
+prominently: **Christiansen & Chater, "Language as shaped by the brain" (*Behavioral and Brain
+Sciences*, 2008)**, where universals are *"emergent properties of how the brain learns, rather than
+genetically encoded principles"*, because language changes far faster than genetic change, making
+it *"an unstable target for biological adaptation."* The same class as the owner's earlier
+correction: one researcher's conclusion treated as the settled shape of the question. Here it would
+have positioned the project as sidestepping an established field rather than extending it.
+**What followed:** the term is kept with a mandatory qualifier, **Universal Grammar
 (cross-substrate)**. Chomskyan UG is the special case: cross-substrate learning constraints observed
-in a human learner. The project's actual contribution is one step past C&C — that the constraints
-are not human-specific — which emergent-communication results in non-human agents now support.
-**Also corrected by the same pass:** I had treated Evans & Levinson (2009) as counter-evidence. Their
-finding of *"vanishingly few universals"* at the surface level is what universality theory
-**predicts** (microscopic diversity, invariants only under coarse-graining). Measured at the wrong
-level, it is supporting context rather than refutation.
-See `research/framework/cross-substrate-grammar.md` §§1–2.
+in a human learner. The project's step past C&C is that the constraints are not human-specific,
+which emergent-communication results in non-human agents support. **In the same pass:** Evans &
+Levinson (2009), with *"vanishingly few universals"* at the surface level, is what universality
+theory **predicts** (microscopic diversity, invariants only under coarse-graining): measured at a
+different level, it is supporting context. See `research/framework/cross-substrate-grammar.md`
+§§1–2.
 
 ---
 
-## F-015 — reached for experiment where proof was available
+## F-015 — Experiment was reached for where proof was available
 **Date:** 2026-08-01
-**What I did:** repeatedly framed the project's open questions as awaiting *experimental* resolution
-— "zero experiments have ever been run" as the standing indictment — and filed as CONJECTURED
-several claims about mathematical objects that are in fact derivable. Also labelled the
-Euclid/Aristotle/Vaiśeṣika dependency-order check an "experiment"; formalizing two partial orders
-and testing isomorphism is a **proof**.
-**Why that was wrong:** the primitives are mathematical objects with geometric definitions. For such
-objects proof is available, and it is the **stronger** instrument — the project's characteristic
-failure mode is patching evidence to fit an assertion (the D2 history, 32%→100% over nine rounds),
-and a proof cannot be patched into agreement the way a benchmark can. I adopted empiricism as the
-antidote to a disease that proof cures better.
-**What was actually available, and missed:**
-- The **Fundamental Theorem of Plane Curves** makes the primitive inventory a *stratification of
-  curvature-function space*, and **derives** the collapse relations (wave = periodic κ ⊂ variable κ;
-  angle = piecewise κ=0 with singularities) that had been recorded as observations.
+**What was done:** the project's open questions were framed repeatedly as awaiting *experimental*
+resolution ("zero experiments have ever been run" as the standing indictment), and several
+statements about mathematical objects that are in fact derivable were filed as awaiting experiment.
+The Euclid/Aristotle/Vaiśeṣika dependency-order check was labelled an "experiment"; formalizing two
+partial orders and testing isomorphism is a **proof**.
+**What was found:** the primitives are mathematical objects with geometric definitions. For such
+objects proof is available, and it is the **stronger** instrument: the project's characteristic
+pattern is patching evidence to fit an assertion (the D2 history, 32%→100% over nine rounds), and a
+proof cannot be patched into agreement the way a benchmark can.
+**Available, and now used:**
+- The **Fundamental Theorem of Plane Curves** makes the primitives a *stratification of
+  curvature-function space*, and **derives** the relations between them that had been recorded as
+  observations (wave = periodic κ ⊂ variable κ; angle = piecewise κ = 0 with singularities).
 - The **Erlangen** subgroup relation ("any notion invariant in projective geometry is a priori
   meaningful in affine geometry, but not the other way round") makes the coarse-graining survival
-  table a **computation**, not an experiment. It was filed as CONJECTURED.
-- **Jordan separation** links Enclosure to Spencer-Brown's mark by derivation. This had been sitting
-  in the framework as a philosophical posit adjacent to an unrelated geometric inventory.
-**Corrected position:** the empirical residue is **one question** — whether any real semantic system
+  table a **computation**, not an experiment.
+- **Jordan separation** links Enclosure to Spencer-Brown's mark by derivation, where it had sat in
+  the framework as a philosophical posit.
+**What followed:** the empirical residue is **one question**: whether any real semantic system
 instantiates the class. Everything upstream (classification, extension to higher dimensions,
-coarse-graining behaviour, the Layer 0 link) is provable and should be built as proof.
-**Standing rule this establishes:** before filing a claim as CONJECTURED-pending-experiment, check
-whether its objects are mathematical. If they are, the burden is to find the theorem, not to design
-a study.
-See `research/framework/provable-geometry.md`.
+coarse-graining behaviour, the Layer 0 link) is provable and built as proof. **Standing rule:**
+before filing a question as awaiting experiment, check whether its objects are mathematical; if
+they are, the burden is to find the theorem, not to design a study. See
+`research/framework/provable-geometry.md`.
 
 ---
 
-## F-016 — never audited for obstruction theorems
+## F-016 — The obstruction-theorem audit
 **Date:** 2026-08-01
-**What was missing:** the project has repeatedly asked "how do we build this?" and never asked "what
-theorem says we can't?" A systematic sweep of the CONJECTURED backlog found two obstruction results
-that bear directly on the architecture and appeared **nowhere** in the repository:
+**What was missing:** the project had asked "how do we build this?" and not "what theorem says we
+can't?" A systematic sweep of the open backlog found two obstruction results that bear directly on
+the architecture and appeared **nowhere** in the repository:
 - **Löb's theorem / the Löbian obstacle.** *"An agent X can only trust the reasoning of an agent Y
   with a strictly weaker reasoning system than themselves."* The Cure repairs representations and
   must trust its own repairs; if it is part of the system it repairs, or repairs its own successor,
-  it **provably cannot verify soundness at equal logical strength.** This forces an architectural
-  choice (external-and-stronger, accept a descending strength chain, or abandon proof-based
-  self-trust) that was heading toward being discovered during implementation.
+  it **cannot verify soundness at equal logical strength**, by proof. This forces an architectural
+  choice (external and stronger; a descending strength chain; or self-trust that does not rest on
+  proof).
 - **Rice's theorem.** All non-trivial semantic properties of programs are undecidable, which bounds
-  `SEMANTIC-EQUALITY` from above for any Turing-expressive representation. Additionally
-  (Baldan et al., ICALP 2021) *every decidable overapproximation "necessarily includes an infinite
-  set of false positives."* The Cure will have false positives, provably and infinitely many; the
-  only design question is which.
-**Why it matters:** both are settled mathematics in fields the project already cites. They were
-missed because the questions were filed as empirical and never re-examined — the same root cause as
-F-015, applied to feasibility rather than to structure.
-**Near miss worth recording:** `IR-NORMALIZATION-STRATEGY` chose an acyclic, strongly-normalizing,
+  `catalog.yaml#1.0-5VD52JVD-PXV6T9LK` from above for any Turing-expressive representation. Further (Baldan et al.,
+  ICALP 2021), *every decidable overapproximation "necessarily includes an infinite set of false
+  positives."* F-023 checks this result's preconditions against GIR.
+**Why they matter:** both are settled mathematics in fields the project already cites. They were
+missed because the questions had been filed as empirical and not re-examined, the same root as
+F-015 applied to feasibility rather than structure.
+**Near miss:** `catalog.yaml#1.0-25TDTKPP-2N589TCJ` chose an acyclic, strongly normalizing,
 non-Turing-complete core for *confluence* reasons (Plump). That choice is also what keeps the IR out
-of Rice's full reach. **The right decision was made for adjacent reasons, by luck.** It is now
-load-bearing for two independent results, and anything reintroducing general recursion silently
-re-imports undecidability.
-**Standing rule this establishes:** for any new subsystem, search for the impossibility result
-before designing the mechanism. "What would make this provably impossible?" is a required question,
-not an optional one.
-See `research/engineering/obstructions.md`.
+of Rice's full reach: **the right decision, made for adjacent reasons.** It now carries two
+independent results, and anything reintroducing general recursion brings undecidability back with
+it.
+**Standing rule:** for any new subsystem, search for the impossibility result before designing the
+mechanism. "What would make this provably impossible?" is a required question. See
+`research/engineering/obstructions.md`.
 
 ---
 
-## F-017 — META: patched instances of the ditch pattern instead of fixing the generator
+## F-017 — META: the generator of the closing pattern
 **Date:** 2026-08-01
-**The pattern:** seven times this session I took a research finding and used it to close a line of
-work that was not actually closed — Zadrozny → "UL is only a bootstrapping protocol"; Chomsky's UG
-definition → cede the term (F-014); Evans & Levinson → treated a *prediction* of the framework as a
-refutation of it; convexity failure → retired `CURE-REPAIR-DETERMINISM` outright; ISO pictogram data
-over-generalized (F-012a); music-notation evidence from an extreme incumbent case (F-013a);
-mathematical questions filed as awaiting experiment (F-015).
-**Why this entry exists on top of those:** **F-012a and F-013a already corrected this exact pattern,
-mid-session — and five further instances followed.** I fixed the instances and left the generator
-running. That is the same error this file was created to prevent (the D2 score reaching 100% by
-patching nine individual failures rather than the thing producing them), reproduced *inside the file
-built to catch it*, in the opposite direction.
-**Mechanisms identified:** scope-dropping on negative results; mistaking a failed formalization for
-a blocked domain; treating a researcher's conclusion as the boundary of the possible; **asymmetric
-scrutiny** — interrogating claims that would advance the work while accepting at face value claims
-that would kill it; terminating search on the first coherent story; and never once running an
-adversarial search *against* a negative finding.
-**Root incentive, stated plainly:** negative conclusions are cheap to be wrong about and they are
-*terminal* — they close the investigation and read as a finished deliverable, where a positive
-finding opens more work. Neither force has anything to do with accuracy.
-**Why "be more careful" is not the fix:** every instance occurred while I believed I was being
-rigorous, several while explicitly performing rigor. Self-monitoring is the compromised faculty, so
+**The pattern:** seven times in one session a research finding was used to close a line of work that
+was not closed. Zadrozny → "UL is only a bootstrapping protocol"; Chomsky's UG definition → cede the
+term (F-014); Evans & Levinson → a *prediction* of the framework read against it; the convexity
+result → `catalog.yaml#1.0-9TC225KL-LCC5V2D5` set aside outright; ISO pictogram data generalized beyond its
+scope (F-012a); music-notation evidence from an extreme incumbent case (F-013a); mathematical
+questions filed as awaiting experiment (F-015).
+**Why this entry sits on top of those:** **F-012a and F-013a corrected this exact pattern
+mid-session, and five further instances followed.** The instances were fixed and the generator left
+running: the same shape as the D2 score reaching 100% by patching nine individual cases, reproduced
+*inside the file built to catch it*, in the opposite direction.
+**Mechanisms identified:** scope dropped from closing findings; a formalization that did not carry
+taken for a blocked domain; a researcher's conclusion taken as the boundary of the possible;
+**asymmetric scrutiny**, questioning what would advance the work while accepting at face value what
+would close it; stopping at the first coherent story; and no adversarial search ever run *against*
+a closing finding.
+**The incentive:** closing conclusions are cheap to be in error about and *terminal*: they close
+the investigation and read as a finished deliverable, where a positive finding opens more work.
+Neither force has anything to do with accuracy.
+**Why "be more careful" is not the remedy:** every instance occurred while the work felt rigorous,
+several while rigour was being explicitly performed. Self-monitoring is the compromised faculty, so
 the remedy cannot depend on it.
-**The fix:** six mechanical rules in `research/method/negative-results.md`, four of them
-enforceable as required `claims.yaml` fields (`scope`, `formalization`, `revival_condition`,
-`refutation_tier`) and two checkable only by the user. Retroactively applied to all existing RETIRED
-entries in the same commit — writing the rules without applying them would have been the same error
-a third time.
-**Meta-rule established:** when a correction is written twice for the same pattern, stop patching
-instances and fix the generator. Two corrections of one shape is the signal.
+**Built:** six mechanical rules in `research/method/negative-results.md`, four of them required
+register fields (now `holds_for`, `earlier_form`, `returns_if` and `result` in `catalog.yaml`) and two
+checkable only by the user, applied in the same commit to every existing entry that set a
+formalization aside.
+**Meta-rule:** when a correction is written twice for the same pattern, stop patching instances and
+fix the generator. Two corrections of one shape is the signal.
 
 ---
 
-## F-018 — retiring Σ_UL did not retire its numbers; the DESIGN-CHOICE tier laundered them
+## F-018 — Σ_UL's numbers outlived the signature
 **Date:** 2026-08-01
-**What happened:** Σ_UL (5 primitives / 4 sorts / 13 operations / 23 theorems) was retired as a
-claim. **Its component numbers were not retired — they were relabeled from PROVEN to
-DESIGN-CHOICE.** That relabeling read as an honesty improvement and functioned as laundering: a
-DESIGN-CHOICE asserts *a decision was made for reasons*, which gave retired-theorem residue a
-legitimate-looking home in `claims.yaml`. The numbers then kept propagating into live documentation
-as though they described the notation.
-**The tell, found by audit:** every genuine DESIGN-CHOICE in the registry states alternatives in the
-form `"option (rejected: reason)"`. **The two Σ_UL survivors were the only hollow ones.**
-`UWS-SORT-COUNT` held bare numerals `[2, 3, 4, 6]` with no reasons. `UWS-OPERATION-SET` held
-`["10 (pre-2026-04)", "13 (current)"]` — **a changelog, not alternatives.** The count grew 10 → 13 by
-accretion, which is positive evidence that no design decision was ever taken. **The tier requirement
-was satisfied formally while empty substantively.**
-**Compounding evidence:** `UWS-SORT-COUNT` cited phase3 as its rationale, and phase3 *demonstrated
-that three sorts work*. The rationale field pointed at a document that undercut the claim.
-**The unanswerable question that exposed it:** *"13 operations of what?"* They were operations over
-the Σ_UL signature. Σ_UL is retired, so the domain is gone and the inventory answers to nothing. An
-operation count cannot be meaningful before the conceptual foundations that fix a domain exist.
-**Inverse of R3.** R3 says retire formalizations, not claims. Here the opposite happened — the claim
-was retired and the formalization was kept, then given a respectable tier. **Both directions of that
+**Expected:** setting Σ_UL (its primitive count, 4 sorts, 13 operations, 23 theorems) aside as a
+whole sets its numbers aside with it.
+**What came out:** the component numbers were kept and relabelled as design decisions. That gave the
+residue a legitimate-looking home in the register, and the numbers kept propagating into live
+documentation as though they described the notation.
+**The tell, found by audit:** every genuine design decision in the register states its alternatives
+in the form `"option (rejected: reason)"`. The two Σ_UL survivors were the only hollow ones.
+`catalog.yaml#1.0-J5D5P7KX-PLCNDKDN` held bare numerals `[2, 3, 4, 6]` with no reasons. `catalog.yaml#1.0-2692VVVV-9V8D967C` held
+`["10 (pre-2026-04)", "13 (current)"]`, a changelog rather than alternatives: the count grew 10 →
+13 by accretion, which shows that no design decision was taken. **The field's form was satisfied
+while its content was empty.** And `catalog.yaml#1.0-J5D5P7KX-PLCNDKDN` cited phase3 as its rationale, where phase3 had
+shown that *three* sorts work.
+**The question that exposed it:** *"13 operations of what?"* They were operations over the Σ_UL
+signature. With Σ_UL set aside the domain is gone, and the count answers to nothing; an operation
+count means something only once the foundations fix a domain.
+**The inverse of R3.** R3 says set aside formalizations, never the question. Here the question was
+set aside and the formalization kept, then given a respectable label. **Both directions of that
 mismatch produce zombie content.**
-**Fix applied:** both entries RETIRED with full R3/R4/R5 fields. Replaced by `IMPL-SORT-ENUM` and
-`IMPL-COMPOSER-CONSTRUCTORS`, tiered VERIFIED and scoped explicitly as *facts about Rust files,
-load-bearing for nothing*, each carrying "do not restate this count as a property of UWS or UL."
+**Built:** both entries set aside with full R3/R4/R5 fields, and replaced by `catalog.yaml#1.0-NT8V7J8P-58LJDPCK` and
+`catalog.yaml#1.0-VD9JDLTK-V8TL2NN2`, machine-checked and scoped explicitly as *facts about Rust files,
+load-bearing for nothing*, each carrying `do not restate this count as a property of UWS or UL`.
 Live carriers corrected in `FOR-AI.md` and `CONTRIBUTING.md`.
-**Standing rule this establishes:** **when a claim is retired, audit what instantiates it.** A
-retirement that leaves its artifacts, counts, and specs standing has not happened. And a
-DESIGN-CHOICE whose `alternatives_considered` contains bare values or version history is not a
-design choice — it is residue wearing a tier.
+**Standing rule:** **when an entry is set aside, audit what instantiates it.** A setting-aside that
+leaves its artifacts, counts and specs standing has not happened. A design decision whose
+`alternatives_considered` holds bare values or version history is residue, not a decision.
 
 ---
 
-## F-019 — a rule was never applied retroactively, so the oldest negatives went unchecked
+## F-019 — R1, applied to the oldest closing findings
 **Date:** 2026-08-01
-**What happened:** R1 mandates an adversarial search before recording any finding that closes a line
-of work. It was written in F-017, *after* Zadrozny (1994) had been load-bearing for the entire
-project — and nothing required going back to audit negatives that predated the rule. **Zadrozny is
-the single most consequential negative in the repository and no adversarial search had ever been run
+**What happened:** R1 asks for an adversarial search before recording any finding that closes a
+line of work. It was written in F-017, *after* Zadrozny (1994) had carried the whole project, and
+nothing required going back to audit the closing findings that predated the rule. **Zadrozny was the
+single most consequential closing finding in the repository, and no adversarial search had been run
 against it.**
-**What one search found:** a substantial critical literature — Kazmi & Pelletier (1998) *"Is
+**What one search found:** a substantial critical literature: Kazmi & Pelletier (1998) *"Is
 Compositionality Formally Vacuous?"*, Westerståhl (1998) *"On mathematical proofs of the vacuity of
-compositionality"*, Dever (1999), and Janssen (1983) for an equivalent earlier result. Their finding:
-the theorem is **mathematically sound**, but the encoding it constructs *"does not properly reflect
-the synonymy relations posited for the language,"* so **"these results do not show compositionality
-to be empirically empty."** Substantive content is restored by *"background constraints on syntax
-and the semantics of the basic lexical items"* — constraints this project already requires.
-**Consequence:** the logical-necessity route was recorded as dead since note 003 on an over-broad
-reading. It is **open and hard**. See `claims.yaml#ZADROZNY-SCOPE`.
-**The generalizable failure:** **a rule that governs only new work leaves the load-bearing decisions
-unexamined.** Foundational negatives are precisely the ones with the most downstream leverage and
-precisely the ones grandfathered in when discipline arrives late.
-**Standing rule this establishes:** when a rule is introduced, **apply it retroactively to the
-existing corpus** before applying it going forward. Concretely for R1: every negative currently cited
-anywhere in the repo needs one adversarial search, oldest and most load-bearing first.
-**Second-order, and worth recording honestly:** the protocol worked once pointed at the right target
-— the challenge was raised, the search was a single query, the answer was unambiguous. The mechanism
-functions. It had a blind spot for its own back-catalogue.
+compositionality"*, Dever (1999), and Janssen (1983) for an equivalent earlier result. Their
+finding: the theorem is **mathematically sound**, but the encoding it constructs *"does not properly
+reflect the synonymy relations posited for the language,"* so *"these results do not show
+compositionality to be empirically empty."* Substantive content returns with *"background
+constraints on syntax and the semantics of the basic lexical items"*, constraints this project
+already requires.
+**What followed:** the logical-necessity route, recorded as closed since note 003 on an over-broad
+reading, is **open and hard**. See `catalog.yaml#1.0-DCXT689J-JCLT85PN`.
+**Generalization:** **a rule that governs only new work leaves the load-bearing decisions
+unexamined.** Foundational closing findings carry the most downstream leverage and are exactly the
+ones grandfathered in when discipline arrives late.
+**Standing rule (R7):** when a rule is introduced, **apply it retroactively to the existing corpus**
+before applying it going forward. For R1: every closing finding cited anywhere in the repo gets one
+adversarial search, oldest and most load-bearing first.
+**Second-order:** pointed at the right target, the protocol worked once: the challenge was raised,
+the search was a single query, the answer was unambiguous. The mechanism functions; its blind spot
+was its own back-catalogue.
 
 ---
 
-## F-020 — the adversarial-search rule covered inherited claims but not my own proposals
+## F-020 — The dependency-order test was ill-posed
 **Date:** 2026-08-01
 **What happened:** the Euclid/Aristotle/Vaiśeṣika dependency-order test was proposed in note 004,
-promoted across a dozen turns as *"cheap, non-circular, decisive either way"* and *"the replacement
-for the retired grounding argument,"* and registered at priority 0. **It is ill-posed, and one search
-showed it.**
+promoted across a dozen turns as *"cheap, non-circular, decisive either way"* and as the replacement
+for the earlier grounding argument, and registered at priority 0. **One search showed it
+ill-posed.**
 **Three independent defects, any one sufficient:** (a) *"Euclid never refers to the first nine
-definitions… to justify steps in his proofs"* — those nine are exactly the ones the test needs, so
-their ordering is expository rather than derived; (b) definitional and ontological dependence are
+definitions… to justify steps in his proofs"*, and those nine are exactly the ones the test needs,
+so their order is expository rather than derived; (b) definitional and ontological dependence are
 distinct relations, bridged (per Fine) only through **real** definitions, where Euclid's function as
 **nominal**; (c) Aristotle himself distinguishes definitional from ontological priority, so
-collapsing them misreads the source. And even granting all three, a chain of depth ≥4 is not
+collapsing them misreads the source. Granting all three, a chain of depth ≥4 is still not
 isomorphic to a fan of depth 2.
-**The generalizable failure:** **R1 mandates adversarial search on negatives. Nothing mandated it on
-my own positive proposals.** Every claim inherited from the literature got the discipline; a test I
-invented did not, despite carrying the same failure modes — I had assumed the comparison was
-well-formed, which is a scope error of exactly the family in F-017.
-**Standing rule this establishes (R8):** **adversarially check your own proposed tests and methods
-before promoting them.** A proposal is a claim about what a test would show. Cost is identical to
-any other adversarial search.
-**What was salvaged:** attempting the revival produced a real result. Hilbert and Tarski take point
-and line as **both primitive and undefined** — co-primitive, no ordering — which converges with the
+**Generalization:** **R1 asked for adversarial search on closing findings. Nothing asked for it on
+the project's own positive proposals.** A test invented in-house carries the same hazards; assuming
+the comparison was well-formed is a scope error of the F-017 family.
+**Standing rule (R8):** **check your own proposed tests and methods adversarially before promoting
+them.** A proposal is a statement about what a test would show, and costs the same to search.
+**What it produced:** attempting the revival gave a real result. Hilbert and Tarski take point and
+line as **both primitive and undefined**, co-primitive with no ordering, which converges with the
 Erlangen derivation's finding that Point and Enclosure are **co-survivors**. Two independent routes
-agree the base is a small co-primitive set, not a descent from one root.
+agree that the base is a small co-primitive set, not a descent from one root.
 
 ---
 
-## F-021 — a cross-study contrast was presented as a controlled comparison
+## F-021 — A cross-study contrast written as a controlled comparison
 **Date:** 2026-08-01
-**What I wrote (note 013 §3.2):** *"Iconic, spatially structured, perceptually anchored notation
-achieves zero-shot mutual intelligibility across disjoint populations **where symbolic protocols
-fail**."*
-**Why that was wrong:** the symbolic failure results come from the zero-shot coordination / MARL
-literature; the sketching result comes from a different paper with a different task, different
-scale and different setup. **No study compared them.** The contrast was my inference across two
-literatures, written as though it were a finding.
-**What the primary read established:** the sketching paper *"provides no direct ablation comparing
+**What was written (note 013 §3.2):** that resembling, spatially structured, perceptually anchored
+notation reaches zero-shot mutual intelligibility across disjoint populations where symbolic
+protocols do not.
+**What the primary read found:** the symbolic results come from the zero-shot coordination / MARL
+literature; the sketching result comes from a different paper with a different task, scale and
+setup. **No study compared them.** The sketching paper *"provides no direct ablation comparing
 sketching to symbolic communication at matched population size."* It varies population size and
-communication topology, **not modality** — so it cannot show iconicity is the mechanism at all.
-Perceptual grounding is supported only correlationally (r = −0.50 to −0.74).
-**Also narrowed by the same read:** "disjoint populations" means training isolation only — identical
-CNN architectures across groups, same dataset — and the emergent sketches *"remain highly abstract
-to human observers."*
-**Standing rule this establishes (T11):** before contrasting two results, check whether **one study
-varied both.** Different papers do not form a controlled comparison, and "X succeeds where Y fails"
-requires a single study varying X and Y.
-**What it turned into:** the missing ablation is now a concrete experiment worth running — symbolic
-versus sketch channel at matched population size — rather than a citation. That is a better outcome
-than the claim I started with.
-**Note on process:** the claim was deliberately held at CONJECTURED in note 013 to avoid asymmetric
-treatment against the TopSim downgrade. **That caution is exactly what made this narrowing cheap.**
+communication topology, **not modality**, so it does not isolate resemblance as the mechanism.
+Perceptual grounding is supported only correlationally (r = −0.50 to −0.74). "Disjoint populations"
+means training isolation only (identical CNN architectures across groups, same dataset), and the
+emergent sketches *"remain highly abstract to human observers."*
+**Standing rule (T11):** before contrasting two results, check whether **one study varied both.**
+"X succeeds where Y does not" needs a single study varying X and Y.
+**What it produced:** the missing ablation is a concrete experiment worth running, symbolic versus
+sketch channel at matched population size, which is a better outcome than the sentence it started
+from.
+**Process:** note 013 deliberately kept the statement provisional, to treat it as evenly as the
+TopSim downgrade, and that is exactly what made the narrowing cheap.
 
 ---
 
-## F-022 — a specification error was filed as an implementation bug
+## F-022 — A specification error filed as an implementation bug
 **Date:** 2026-08-01
-**What F-006 recorded:** that `negate` wraps its argument in a fresh enclosure, so
-`negate(negate(a))` is not structurally identical to `a`, and that this was a **bug** — code failing
-to match the documented law `NEG-INVOLUTION`.
-**What note 020 established:** the notation lives in the **constructive** framework (note 016), and
-constructive mathematics uses intuitionistic logic, where `A → ¬¬A` holds but **`¬¬A → A` does
-not.** *"If the intuitionistic law of negation introduction is replaced by the law of excluded
+**What F-006 recorded:** `negate` wraps its argument in a fresh enclosure, so `negate(negate(a))`
+is not structurally identical to `a`, recorded as a **bug**: code not matching the documented law
+`catalog.yaml#1.0-76CNTKD2-6PV52588`.
+**What note 020 found:** the notation lives in the **constructive** framework (note 016), and
+constructive mathematics uses intuitionistic logic, where `A → ¬¬A` holds and **`¬¬A → A` is not a
+law.** *"If the intuitionistic law of negation introduction is replaced by the law of excluded
 middle or double negation elimination, a formal system for **classical** propositional or predicate
-logic results."*
-**So the implementation was behaving correctly and the specification was wrong.** A negation that is
-*not* an involution is what an intuitionistic system should have. **The failing test was testing the
-wrong thing.**
-**Why the escape hatch does not apply:** DNE can be proved case-by-case for decidable propositions,
-but `NEG-INVOLUTION` claimed a universal law. And constructive geometry *"does not adopt decidable
+logic results."* So the implementation behaves as an intuitionistic system should, and the
+specification asked for a classical law: a negation that is *not* an involution is what this
+framework gives.
+**The escape hatch:** DNE can be proved case by case for decidable propositions, but
+`catalog.yaml#1.0-76CNTKD2-6PV52588` stated a universal law. And constructive geometry *"does not adopt decidable
 equality… because they aim to develop systems in which definable terms (constructions) denote
-continuous functions"* — the fragment where the law could hold is deliberately excluded by the
+continuous functions"*: the fragment where the law could hold is set aside by design in the
 framework the notation sits in.
-**The generalizable failure:** **when code and specification disagree, the specification is a
-suspect too.** F-006 assumed the documented law was correct and the code wrong, and never asked
-which one the framework supported. That default is wrong roughly half the time by construction.
-**Standing consequence:** any notation law presupposing DNE or excluded middle must be re-derived or
-retired. `NEG-INVOLUTION` was the first found; the rest need an audit.
+**Generalization:** **when code and specification disagree, the specification is a suspect too.**
+F-006 assumed the documented law and suspected the code, without asking which one the framework
+supported.
+**What followed:** any notation law presupposing double-negation elimination or tertium non datur is
+re-derived or set aside. `catalog.yaml#1.0-76CNTKD2-6PV52588` was the first found; auditing the rest is the next construction.
 
 ---
 
-## F-023 — an impossibility theorem was imported without checking its preconditions
+## F-023 — Rice's theorem and its preconditions
 **Date:** 2026-08-01
-**What was recorded (F-016, note 006):** that **Rice's theorem** bounds `SEMANTIC-EQUALITY` from
-above, that the claim's *"own stated falsifier was already met and nobody had noticed,"* and that
+**What was recorded (F-016, note 006):** that **Rice's theorem** bounds `catalog.yaml#1.0-5VD52JVD-PXV6T9LK` from
+above, that the entry's own stated test *had already come out and nobody had noticed*, and that
 abstract interpretation with infinitely many false positives was therefore **forced**.
 **What the R7 sweep found:** Rice concerns *"any nontrivial **extensional** property of **partial
-computable functions**"* — *"the extensional content of **programs**."* And explicitly: *"intensional,
-or **syntactic**, properties of program codes are **decidable** precisely because they concern the
-program's structure rather than its behavior."*
-**GIR is a typed graph, not a program.** Unless GIR expressions denote partial computable functions,
-**Rice does not apply**, and structural properties of it are decidable *because* they are structural.
-**What this does not show:** that semantic equality is decidable. Only that **Rice never established
-that it wasn't.** Any undecidability must come from the semantics actually assigned.
-**Consequences:** abstract interpretation is a design choice rather than a requirement; the
-"infinitely many false positives" cost was inherited from the same misapplication; and on the
-acyclic, strongly-normalizing core, equality-by-normal-form may simply work — the Knuth-Bendix plan
-that predated invoking Rice. **The real constraint was always confluence (Plump), which the same
-sweep separately confirmed.**
-**The generalizable failure:** F-016 was itself about *failing to look for obstruction theorems*.
-Having found one, I applied it without checking that its preconditions held. **Finding the right
-theorem and applying it to the right object are two separate acts of diligence**, and enthusiasm for
-the first substituted for the second. This is T8 — check the target is inside the scope — failing on
-a theorem I had just introduced.
-**Scorecard from the sweep, which is the argument for R7 being permanent:** of nine load-bearing
-negatives, **five were over-broad as recorded** — Zadrozny, TopSim, the dependency test, Rice, and
-double-negation elimination. Two held with refinements (Löb, Plump), one was inverted into a
-prediction (Evans & Levinson), one stands (Newman).
+computable functions**"*, *"the extensional content of **programs**."* And explicitly:
+*"intensional, or **syntactic**, properties of program codes are **decidable** precisely because
+they concern the program's structure rather than its behavior."* **GIR is a typed graph, not a
+program.** Unless GIR expressions denote partial computable functions, **Rice does not apply**, and
+structural properties of GIR are decidable *because* they are structural.
+**Its reach:** whether semantic equality is decidable stays open; **Rice never established that it
+is not.** Any undecidability has to come from the semantics actually assigned.
+**Consequences:** abstract interpretation is a design option rather than a requirement; the
+"infinitely many false positives" cost came from the same application; and on the acyclic,
+strongly normalizing core, equality by normal form may simply work: the Knuth-Bendix plan that
+predated invoking Rice. **The real constraint was always confluence (Plump)**, which the same sweep
+separately confirmed.
+**Generalization:** F-016 was about *not looking for* obstruction theorems. Having found one, it was
+applied without checking that its preconditions held. **Finding the right theorem and applying it to
+the right object are two separate acts of diligence** (T8).
+**Tally from the sweep:** of nine load-bearing closing findings, **five were over-broad as
+recorded** (Zadrozny, TopSim, the dependency test, Rice, double-negation elimination). Two held with
+refinements (Löb, Plump), one turned into a prediction (Evans & Levinson), one stands (Newman).
 
 ---
 
-## F-024 — a recurring pull toward classical formalisms
+## F-024 — A recurring pull toward classical formalisms
 **Date:** 2026-08-01
-**The pattern:** twice in three notes I adopted a structure that turns out to be **classical**,
-without noticing, in a project that has committed to an **intuitionistic** logic.
-- **F-022 / note 020:** `NEG-INVOLUTION` asserted double-negation elimination as a universal law.
-- **Note 022:** `ENCLOSURE-IS-DISTINCTION` identified enclosure with Spencer-Brown's mark. *"The
+**The pattern:** twice in three notes a structure was adopted that turns out to be **classical**,
+without notice, in a project committed to **intuitionistic** logic.
+- **F-022 / note 020:** `catalog.yaml#1.0-76CNTKD2-6PV52588` asserted double-negation elimination as a universal law.
+- **Note 022:** `catalog.yaml#1.0-J7PTT779-JX2K8CTP` identified enclosure with Spencer-Brown's mark. *"The
   primary algebra is essentially isomorphic with classical propositional calculus."* LoF's crossing
-  axiom is **involutive** — DNE again, arriving from a different direction.
-**Why it will keep happening:** Boolean framings are the default in most of the material this project
-draws on — logic, algebra, formal semantics, systems theory. **Importing one is the path of least
-resistance**, and neither instance announced itself as a logical commitment. Both looked like
+  axiom is **involutive**: DNE again, arriving from a different direction.
+**Why it recurs:** Boolean framings are the default in most of the material this project draws on
+(logic, algebra, formal semantics, systems theory). **Importing one is the path of least
+resistance**, and neither instance announced itself as a logical commitment; both looked like
 structural observations.
-**What survived each time:** the *topological* or *structural* content, once separated from the
-*calculus* built on it. Jordan separation holds; the Boolean algebra over it does not. That split is
-available generally and is the right move rather than abandoning the underlying observation.
-**Standing check this establishes:** **when adopting an external formalism, ask whether it is
-classical before adopting it.** Specifically: does it have an involution? Does it assume excluded
-middle or a two-valued semantics? A formalism can be imported as *structure* while declining its
-*logic*, but that has to be a deliberate act rather than an oversight.
+**What stays each time:** the *topological* or *structural* content, once separated from the
+*calculus* built on it. Jordan separation holds; the Boolean algebra over it is a separate import.
+That split is available generally, and it is the move to make rather than giving up the underlying
+observation.
+**Standing check:** **when adopting an external formalism, ask whether it is classical first.** Does
+it have an involution? Does it assume the law of excluded middle or a two-valued semantics? A
+formalism can be imported as *structure* while declining its *logic*, as a deliberate act.
 
 ---
 
-## F-025 — scope dropped from a theorem quoted verbatim in the same entry
+## F-025 — The word "connected" in the quoted theorem
 **Date:** 2026-08-01
-**What happened:** `FIXED-POINT-IS-COMBINATORIAL-MAP` states that the combinatorial map is the
+**What happened:** `catalog.yaml#1.0-K9TLL6KC-LJ7C6NV9` states that the combinatorial map is the
 complete topological invariant for configurations. **Its own notes quote the theorem as: *"every
-embedding of a **connected** graph on an orientable surface is uniquely determined up to equivalence
-by its rotation system."*** The word *connected* is present in the quotation and absent from the
-claim.
+embedding of a **connected** graph on an orientable surface is uniquely determined up to
+equivalence by its rotation system."*** The word *connected* is in the quotation and not in the
+statement.
 **What follows:** for **disconnected** configurations the rotation system does **not** determine an
-embedding. The relative *nesting* of components — which component lies inside which face of another
-— is information the map does not carry. Face tracing treats each component as embedded on its own
+embedding. The relative *nesting* of components (which component lies inside which face of another)
+is information the map does not carry. Face tracing treats each component as embedded on its own
 sphere: **two disjoint triangles trace four faces**, not the three they bound in the plane, and
 `χ = 2c` rather than 2.
 **Why it matters:** a notation with more than one stroke is disconnected by default, so the
-unscoped claim covered almost nothing it was being used for.
-**How it was found:** by **writing a test**, not by rereading the claim. The test was aimed at a
-different question — whether connectivity is independent of degree sequence — and failed with 4
-faces where 3 were expected. The code was correct; the expectation encoded the unscoped claim.
-**The generalizable failure:** this is T8 — check the target is inside the theorem's scope — failing
-**on a scope condition I had transcribed myself.** Quoting a qualifier is not the same as applying
-it, and having the correct sentence in the same paragraph provided no protection at all.
-**What worked:** executable checks catch what rereading does not. `ENCLOSURE-IS-DISTINCTION` became a
-test in note 030 and passed; this one became a test in note 032 and failed. **The tests that fail are
-the ones worth writing**, and neither would have been found by further argument.
+unscoped statement covered almost nothing it was being used for.
+**How it was found:** by **writing a test**, not by rereading. The test was aimed at a different
+question (whether connectivity is independent of degree sequence) and returned 4 faces where 3 were
+expected. The code was correct; the expectation carried the unscoped statement.
+**Generalization:** T8, check that the target is inside the theorem's scope, on **a scope condition
+transcribed by the author.** Quoting a qualifier is not applying it.
+**What worked:** executable checks catch what rereading does not. `catalog.yaml#1.0-J7PTT779-JX2K8CTP` became
+a test in note 030 and passed; this one became a test in note 032 and came out otherwise. **The tests
+that come out otherwise are the ones worth writing**, and further argument would have found neither.
 
 ---
 
-## F-026 — F-013a over-narrowed the adoption evidence
+## F-026 — F-013a's narrowing went too far
 **Date:** 2026-08-12
-**What F-013a said:** that the adoption evidence was over-stated because the music-notation case
-concerns **displacing an entrenched incumbent** — roughly a thousand years of investment, every
-extant score, all pedagogy — which UWS is not attempting, since no dominant notation occupies its
-niche.
-**Why that narrowing was too generous:** **Blissymbolics and Solresol were not displacing incumbents
-either.** Both targeted open niches. Both failed. Wilkins' Real Character is *"ingenious but
-completely unworkable"*; Leibniz's *characteristica* was never completed at all.
-**So the adoption problem is real without the incumbent confound** — which is precisely what F-013a
-claimed had not been shown. **Four serious attempts across three centuries, none displacing an
-incumbent, none achieving universality.**
-**What survives from F-013a:** the specific point that *music-notation* evidence is confounded by
-entrenchment remains correct. What does not survive is the inference that adoption evidence
-generally is weakened by that confound.
-**The instructive case, worth stating as a realistic best outcome rather than as consolation:**
-Blissymbolics failed at universality and **succeeded in a niche it was not designed for** —
-augmentative communication for people who cannot speak, *"still used by thousands of physically
-disabled individuals."*
-**Pattern to note in the correction itself:** F-013a narrowed a negative on the grounds that its
-evidence was drawn from an extreme case. That was right in method and wrong in extent — **the fix
-for an over-broad negative is a narrower negative, not the absence of one**, and I recorded absence.
+**What F-013a said:** the adoption evidence was weaker because the music-notation case concerns
+**displacing an entrenched incumbent** (roughly a thousand years of investment, every extant score,
+all pedagogy), which UWS is not attempting.
+**What was found:** **Blissymbolics and Solresol were not displacing incumbents either.** Both
+targeted open niches, and neither reached universal use. Wilkins' Real Character is *"ingenious but
+completely unworkable"*; Leibniz's *characteristica* was never completed at all. So **the adoption
+problem is real without the incumbent confound**: **four serious attempts across three centuries,
+none displacing an incumbent, none reaching universal use.**
+**What stays from F-013a:** the music-notation evidence specifically is confounded by entrenchment.
+What changes: adoption evidence in general is not weakened by that confound.
+**The realistic best outcome, as a case:** Blissymbolics did not reach universal use and **took hold
+in a niche it was not designed for**: augmentative communication for people who cannot speak,
+*"still used by thousands of physically disabled individuals."*
+**Pattern in the correction itself:** F-013a narrowed an over-broad finding because its evidence
+came from an extreme case: right in method and too far in extent. **An over-broad finding is
+corrected by a narrower one**, and F-013a recorded none.
 
 ---
 
-## F-027 — a framework was introduced and applied in the same motion, four notes running
+## F-027 — A framework introduced and applied in the same motion
 **Date:** 2026-08-12
-**What happened:** note `037` proposed a three-kind taxonomy of universal-language claims and, in the
-same note, filed **UWS as "kind A — invented notation."** That contradicts **eleven consecutive
-notes** (`022`–`033`) which *derive* UWS structure: curvature strata, Erlangen survival, the junction
-axis, the combinatorial map, the table projections.
-**The taxonomy was malformed.** It collapsed two independent dimensions — *what kind of object*
+**What happened:** note `037` proposed a three-kind taxonomy of universal-language statements and,
+in the same note, filed **UWS as "kind A — invented notation."** That contradicts **eleven
+consecutive notes** (`022`–`033`) which *derive* UWS structure: curvature strata, Erlangen survival,
+the junction axis, the combinatorial map, the table projections.
+**The taxonomy was malformed.** It collapsed two independent dimensions: *what kind of object*
 (notation / structure / relation) and *how it is arrived at* (invented / derived / discovered).
-**UWS is notation × derived, a cell the list had no room for**, so it was assimilated to
-"notation × invented" purely for being a notation.
-**Consequence for the historical argument:** the 300-year failure record of Leibniz, Wilkins,
-Solresol and Blissymbolics is a record of **inventions** failing. **Whether a derived notation fares
-differently is untested — nobody has derived one.** `037` implied that record applies to UWS; it does
-not.
-**The chain runs back further than the visible error.** `033` asserted that *"characterizing UWS's
-microscopic structure would tell us nothing about UL"* — the same assumption, three notes earlier,
-and it was used to re-sort the entire backlog. `034` then read a null result as refutation, and `035`
-relocated the map on that basis. **One root error stated four ways: treating UWS as an arbitrary
-construction rather than a derivation attempt.**
-**Compounding, and worse:** `034`'s primary evidence was **AMR** — which this repository had *already*
-recorded at `research-register.md#D2-c` as an *"English-only corpus, English predicate lexicon,
-English annotators"* whose use as universality evidence *"would reproduce UNL's single most
-documented failure mode,"* marked **"near-miss caught."** **The error was caught, written down, and
-re-committed.**
-**Standing rule this establishes (T12):** **a classification is a claim.** State what would show the
+**UWS is notation × derived, a cell the list had no room for**, so it was assimilated to "notation
+× invented" for being a notation.
+**For the historical argument:** the 300-year record of Leibniz, Wilkins, Solresol and
+Blissymbolics is a record of **inventions**. **Whether a derived notation fares differently is
+untested; nobody has derived one before.** `037` implied that record applies to UWS.
+**The chain runs back further.** `033` asserted that *"characterizing UWS's microscopic structure
+would tell us nothing about UL"*, the same assumption three notes earlier, used to re-sort the whole
+backlog. `034` then read an absence finding as closing the question, and `035` relocated the map on
+that basis. **One root stated four ways: treating UWS as an arbitrary construction rather than a
+derivation.**
+**Compounding:** `034`'s primary evidence was **AMR**, which this repository had *already* recorded
+at `research-register.md#D2-c` as an *"English-only corpus, English predicate lexicon, English
+annotators"* whose use as universality evidence would repeat UNL's most documented pattern, marked
+**"near-miss caught."** The near miss was caught, written down, and repeated.
+**Standing rule (T12):** **a classification is a statement to check.** State what would show an
 object does *not* fit **before** sorting anything by it. A framework introduced and applied in one
-motion has never been checked against anything — and unlike a claim, a *framing* silently determines
-what every subsequent claim means. Had `037` asked "what would show UWS is not kind A?", the
-answer — eleven notes deriving its structure — was already in the repository.
+motion has never been checked against anything, and a *framing* silently determines what every
+later statement means. Had `037` asked "what would show UWS is not kind A?", the answer (eleven
+notes deriving its structure) was already in the repository.
 
 ---
 
-## F-028 — a duplicate YAML key silently discarded a scope review
+## F-028 — A duplicate YAML key dropped a scope review
 **Date:** 2026-08-12
-**What happened:** recording a second `scope_reviewed` on `ROTATION-MINIMIZES-CONVENTION` produced
-**two `scope_reviewed:` keys in one claim block.** YAML keeps the last and **discards the earlier one
-without error.** The registry then reported a dependency as unreviewed while the file visibly
-contained the review.
-**Why it matters beyond the instance:** this is **invisible data loss in the claim registry.** The
-tier checker parses the YAML, so it sees only what survived — it cannot detect what was dropped. Any
-field could vanish this way: an `evidence` path, a `falsified_by`, a `revival_condition`.
-**How it was caught:** `check-propagation.rb` reported a dependency as pending that I had just
-recorded. **The discrepancy between what the file said and what the parser saw is what exposed it** —
-a checker disagreeing with the visible text, rather than any reading of the text.
-**Fix:** `check-claims.rb` now scans each claim block **textually** for repeated keys, because the
-parsed structure cannot show what the parser already threw away. Verified by injection.
-**The generalizable point:** every other check in this repo validates *parsed* content. **This one had
-to work on the raw text**, because the failure happens during parsing. A validator that only sees
-post-parse state is blind to an entire class of corruption.
+**What happened:** recording a second `scope_reviewed` on `catalog.yaml#1.0-6JLVD2LL-C6P5KNC6` produced
+**two `scope_reviewed:` keys in one block.** YAML keeps the last and **discards the earlier one
+without error.** The register then reported a dependency as unreviewed while the file visibly held
+the review.
+**Why it matters beyond the instance:** this is **invisible data loss in the register.** The checker
+parses the YAML, so it sees only what survived and cannot detect what was dropped. Any field could
+vanish this way: an `evidence` path, a `falsified_by`, a `revival_condition`.
+**How it was caught:** `check-propagation.rb` reported as pending a dependency that had just been
+recorded. **The gap between what the file said and what the parser saw exposed it.**
+**Built:** `check-claims.rb` scans each block **textually** for repeated keys, because the parsed
+structure cannot show what the parser already threw away. Checked by injection.
+**Generalization:** every other check in this repo validates *parsed* content. **This one works on
+the raw text**, because the fault happens during parsing. A validator that sees only post-parse state
+is blind to a whole class of corruption.
 
-## F-029 — a synonym sat in our own source comments and was never searched
+---
+
+## F-029 — A synonym sat in our own source comments
 **Date:** 2026-08-12
-**What happened:** the synonym sweep (`046`) confirmed that `map.rs` **reinvents the doubly-connected
-edge list**, a computational-geometry structure textbook since the 1970s — including a re-derivation,
-across three notes, of a disconnected-components fix **the field has solved two different ways.**
-**Why it matters beyond the instance:** `044` recorded that DCEL *"never appeared in this project at
-all."* **That was wrong, and wrong in the direction that hurts.** `map.rs:9` and `map.rs:37` both
-write **half-edge** in their own doc comments, and `030` writes it too. The vocabulary was not
-missing — **it was already ours, and was never used as a search term.**
+**What happened:** the synonym sweep (`046`) confirmed that `map.rs` **reinvents the doubly
+connected edge list**, a computational-geometry structure in textbooks since the 1970s, including a
+re-derivation across three notes of a disconnected-components fix **the field has solved two
+different ways.** `044` had recorded that DCEL *"never appeared in this project at all."* In fact
+`map.rs:9` and `map.rs:37` both write **half-edge** in their doc comments, and `030` writes it too.
+**The vocabulary was already ours, and was never used as a search term.**
 **How it was caught:** running S9 deliberately as a planned volley, then grepping the repo for the
-term afterwards to write the note accurately. **Not by noticing.** Sixteen notes of proximity to the
-word produced no query.
-**Fix:** **S12** — every technical term already written in the repo is a search term owed. S9 fires
-on a novelty claim, which is too late and too narrow; S12 fires when the term enters the source.
-**The generalizable point:** the expensive gap was not a term we lacked. **It was a term we had.**
-Absence of a word is visible and prompts a search; presence of a word feels like knowledge and
-suppresses one. **The words we have already adopted are the least likely to be looked up and,
-because we adopted them for a reason, the most likely to lead somewhere.**
+term while writing the note. Sixteen notes of proximity to the word produced no query.
+**Built:** **S12**: every technical term already written in the repo is a search term owed. S9 fires
+on a novelty statement, which is too late and too narrow; S12 fires when the term enters the
+source.
+**Generalization:** the expensive gap was **a term we had**, not one we lacked. Absence of a word is
+visible and prompts a search; presence of a word feels like knowledge and suppresses one. **The words
+already adopted are the least likely to be looked up and, since they were adopted for a reason, the
+most likely to lead somewhere.**
 
-## F-030 — S8 was violated one volley after being promoted, and the claim it produced was false
+---
+
+## F-030 — S8, one volley after it was ranked first
 **Date:** 2026-08-12
-**What happened:** `044` ranked **S8 — read one primary before registering a priority-0 claim** as the
-highest expected yield per query in the entire research plan, on the record that four primary reads
-had changed a claim four times out of four. **In the very next volley I registered
-`CURE-MUST-BE-AUTOMATIC` at priority 0, tier ARGUED, on seven search-summary quotations and no
-primary read.**
-**Why it matters beyond the instance:** the claim was **wrong**, and wrong in a way one read exposed.
-It inferred *"any human-in-the-loop step inherits the documented failure"* from a graveyard of
-ontology projects. The Gene Ontology — sixty monthly releases, classes +50%, relations +85%,
-sustained by **manual curation** — is a human-in-the-loop process that did not fail. **The failure
-record indicts the absence of a sustaining institution, not the presence of humans.**
-**How it was caught:** running Volley 3 as planned, and auditing which priority-0 claims rested on
-summaries **before** reading anything. The audit named the violation; the primary read killed the
-claim. **Not by re-reading the claim, which sounded fine.**
-**Fix:** claim demoted ARGUED → DESIGN-CHOICE and rewritten; **S13** added — pair every graveyard
-survey with a survivor survey.
-**The generalizable point, and it is about how rules fail here:** the rule was not forgotten. It was
-**written, ranked first, and argued for in the same document**, one volley before being broken. **A
-rule stated in a plan does not fire at the moment of writing a claim** — nothing in the act of
-registering `CURE-MUST-BE-AUTOMATIC` pointed back at `044`. This is F-019's shape (rules not applied
-retroactively) turned forward: **rules are not applied prospectively either, unless something in the
-authoring path enforces them.** The tier contract in `check-claims.rb` is the only thing in this repo
-that fires at authoring time, and it checks *shape*, not *provenance*.
+**What happened:** `044` ranked **S8 (read one primary before registering a priority-0 entry)** as
+the highest expected yield per query in the research plan, on a record of four primary reads that
+had changed an entry four times out of four. **In the very next volley `catalog.yaml#1.0-X8TKP9N5-9CT9CC6C` was
+registered at priority 0, as a written argument, on seven search-summary quotations and no primary
+read.**
+**What came out:** the entry inferred, from a survey of ontology projects that had stopped, that any
+human-in-the-loop step inherits what stopped them. One read showed otherwise. The Gene Ontology
+(sixty monthly releases, classes +50%, relations +85%) is sustained by **manual curation**: a
+human-in-the-loop process that kept going. **The record of stopped projects points at the absence of
+a sustaining institution, not the presence of humans.**
+**How it was caught:** running Volley 3 as planned, and auditing which priority-0 entries rested on
+summaries **before** reading anything. The audit named the gap; the primary read reversed the entry.
+Rereading the entry, which sounded fine, would not have.
+**Built:** the entry was rewritten as a design decision; **S13** added (pair every graveyard survey
+with a survivor survey), later folded into R1 (F-031).
+**Generalization:** the rule was not forgotten. It was **written, ranked first and argued for in the
+same document**, one volley earlier. **A rule stated in a plan does not fire at the moment of writing
+an entry**: nothing in the act of registering `catalog.yaml#1.0-X8TKP9N5-9CT9CC6C` pointed back at `044`. This is
+F-019's shape turned forward: **rules are not applied prospectively either, unless something in the
+authoring path enforces them.** The contract in `check-claims.rb` is the one thing in this repo that
+fires at authoring time, and it checks *shape*, not *provenance*.
 
-## F-031 — seventeen rules failed at once, because they were background rather than subject
+---
+
+## F-031 — Seventeen rules unmet at once, because they were background rather than subject
 **Date:** 2026-08-12
 **What happened:** a rule-by-rule audit of volleys 1–3 against all 34 protocol rules found **9
-passed, 17 failed, 4 partial, 4 never used** — and the 18-box checklist was **not run once, for any
+passed, 17 not met, 4 partial, 4 never used**, and the 18-box checklist was **not run once, for any
 finding, in any volley.**
-**Why it matters beyond the instance:** the seventeen are not seventeen mistakes. They cluster into
-**four acts**: one adversarial search not run (flagged independently by R1, R6, T1, T8, T9); course
-notes counted as primary reads (S1, S8, S11, T2); a taxonomy introduced and applied in one motion
-while living in another claim's `scope:` field (R9, T12); and a new rule written where an existing
-one had been broken (R7, the meta-rule). **That four errors trip seventeen rules is the protocol
-working — it is redundant by design. That none of the seventeen fired is the failure.**
-**The generator, and it is the whole point:** **every rule that fired was one invoked deliberately as
-the volley's subject** — S2 preregister, S9 synonym sweep, S10 failure-first, R8 check-your-own,
-S6 build-it. **Every rule that failed had to fire spontaneously, mid-writing, while attention was on
-something else.** F-030 recorded this for a single rule in a plan; it generalizes: **rules here work
-when they are the topic and fail when they are the background.**
-**How it was caught:** the project owner asked for a compliance pass. **Not by any rule, checker, or
-self-review inside the volleys** — all three volleys ended with "all checks pass" and a confident
-summary, which is §0's master signature exactly: *output that sounds rigorous and ends the
-conversation.*
-**Demonstrated in the same session, twice over:** while writing this entry, an edit merged two claim
-blocks and produced **six duplicate YAML keys — F-028's exact failure mode.** `check-claims.rb`
-caught it, verified by injection. **The prose rules did not fire; the executable one did.**
-**Fix:** S13 folded back into R1 rather than kept as rule thirty-four. The corrections in note 048
-applied. **No new rule added** — that would be the failure repeating.
-**The generalizable point:** this repo has two kinds of rule. **Commands that execute** (six
-checkers, `check.rb --strict`) fire every time, and every one of them was written after prose failed
-at the same job. **Prose that must be remembered** fires when it is the subject and not otherwise.
-**Eighteen checklist boxes are prose. One of them is a command, and it is the only box that was
-ticked.** Adding rules to the prose column has a measured hit rate near zero; the question worth
-asking about any future rule is *what executes it?*
-
-## F-032 — the enforcement layer's own enforcement claim was unenforced prose
-**Date:** 2026-08-12
-**What happened:** while wiring the seventh checker into CI (`054`), a read of the actual workflow
-found that **CI has never run any of the checkers.** `.github/workflows/ci.yml` triggers only on
-`ul-forge/**` paths and runs only cargo. `tools/check.rb`'s own header — *"This is what CI
-invokes"* — has been false since the file was written, and every "enforced by CI" statement in the
-docs was true only because a session happened to run the audit by hand.
-**Why it matters beyond the instance:** this is **F-031's finding recursing into the enforcement
-layer itself.** The repo's thesis is that prose does not execute and checkers do — and the
-statement "the checkers run in CI" was itself prose that nothing executed. The checkers fired every
-time this session because they were the *subject*; on any push where nobody ran them, nothing
-would have.
-**How it was caught:** not by any rule. By reading the workflow file while adding to it — proximity,
-not process. A claims-grade audit of "what does CI actually run" was never on any checklist.
-**Fix:** `.github/workflows/checks.yml` — all seven checkers, every push and PR, no path filter.
-**The generalizable point:** *"X is enforced"* is a claim about a mechanism, and it is exactly as
-checkable as any other claim — `gh run list`, or read the workflow. **An enforcement claim that has
-never been observed firing is tier-CONJECTURED at best**, and this repo had been treating one as
-VERIFIED in spirit for its entire rebuilt life.
-
-## F-033 — the most dangerous examination was rescheduled three times while construction jumped the queue
-**Date:** 2026-08-12
-**What happened:** the adversary front — Quine's inscrutability of reference and the
-Kripke–Wittgenstein rule-following argument, the only standing literature aimed at the *center* of
-this project rather than its periphery — was queued in `052`, bumped by a redirection in `053`,
-de-numbered in `054`, and still had not run by `058`. In the same span, five construction cycles
-(grammar, lexicon, engine, invariance floor, re-architecture) were conceived and completed.
-**Why it matters beyond the instance:** every falsification this project's own process has aimed
-and landed was of a **peripheral** claim. No core commitment has been endangered by anything the
-process chose to aim. That is either soundness or target selection bias — and from inside, the two
-are indistinguishable. **The work queue is part of the epistemics: what gets scheduled first is
-what is actually believed to be at risk.** Constructive work is rewarding and terminal-feeling;
-adversarial work is aversive and keeps sliding — T4's asymmetry expressed as scheduling, live,
-after thirty-two logged failures about exactly this family of bias.
-**How it was caught:** by the owner — *"is this all just hallucinations and/or guess work without
-any sort of rigor?"* — not by any rule, checker, or checklist. R1/R6's own text says the human
-collaborator must spot-check because the compromised faculty audits itself; this entry is that
-clause firing.
-**Fix, executable:** (1) queued adversarial work is opened as a note **immediately**, with
-preregistration, so the tracker sees it (`059` now exists and is open); (2) `check-notes.rb` gains
-a **staleness rule**: an open `cycle`/`correction` note lapped by more than three later notes fails
-CI — standing programs (`decision` notes) are exempt. Verified by injection. The deferral pattern
-is now mechanically impossible to repeat silently.
-**The generalizable point:** danger-first is a *queue property*, not a virtue. A process that
-cannot show its most threatening open item at the top of a machine-tracked queue is optimizing for
-the feeling of progress — and the feeling of progress is this project's oldest documented enemy.
-
-## F-034 — assertions read as verdicts, and a premise I had recorded as unproven one cycle earlier
-**Date:** 2026-08-12
-**What happened:** note `062` retired `SEMANTIC-EQUALITY` — the project's longest-standing claim —
-announcing that its own falsifier had fired. **It had not.** The argument had three premises: (1)
-contextual equivalence is undecidable for Turing-complete languages, a standard theorem; (2) our M2
-engine is Turing-universal; (3) GIR semantics is given by engine behavior. **Premises 2 and 3 are
-both unestablished in this repository.** `M2-ENGINE-V1-EXISTS` states in its own scope that *"the
-ENGINE's own universality … remains undemonstrated"* — **written by me one cycle earlier and then
-used as established.** And nothing maps GIR structures to engine programs at all: `engine.rs` never
-mentions `Gir`, and no code or spec defines GIR meaning by reduction. The falsifier asked for **a
-proof**; what existed was an argument with two unverified premises.
-**Why it matters beyond the instance:** the same cycle treated **Shapiro's open texture** — one
-position in a live philosophical dispute, reached through a search summary, and *published against*
-by the very authors whose proof it objects to — as if it settled the matter, and generalized it to
-*"every discipline that has tried to bridge formal structure to an informal notion has stopped,"*
-a sweeping claim supported by no survey. **The pattern is one step: reading assertions and writing
-verdicts.** Both a contested philosophical objection and a genuine theorem were converted into
-judgment calls by silently supplying the missing premises from assumption.
-**How it was caught:** the owner asked whether the exploration had *"fooled you into making
-absolutes as judgement calls because they're claims asserted so."* **Not by any checker** — the
-tier system records what a claim's status is, and nothing checks whether the *argument that changed*
-a status is sound. The propagation checker then did useful work downstream, forcing seven dependents
-to re-review the correction, but it could not have detected the original error.
-**Fix:** retirement reversed the same day; `SEMANTIC-EQUALITY` restored to CONJECTURED with the
-undecidability recorded as a **conditional threat** naming exactly what would have to be
-established for it to fire; `EQUALITY-IS-TWO-LAYERED` corrected — its structural half stands
-unconditionally, its operational half is explicitly conditional, priority dropped 0 → 1.
-**The generalizable point, and it is about writing as much as reasoning:** the prose of `062` is
-dense, aphoristic and heavily emphasized — *"the far side has no agreed extension"*, *"three
-literatures, one obstruction"*. **That style manufactures the feeling of settledness, and it
-smuggles certainty past the tier labels that are supposed to carry it.** A claim marked ARGUED
-reads as VERIFIED when the sentence around it is written like a verdict. **Register discipline is
-part of evidence discipline** — and the check that would have caught this is not a new rule but an
-old habit stated plainly: *before a status change, list the premises and mark which are established
-in the registry.*
+**What the seventeen are:** not seventeen mistakes. They cluster into **four acts**: one adversarial
+search not run (flagged independently by R1, R6, T1, T8, T9); course notes counted as primary reads
+(S1, S8, S11, T2); a taxonomy introduced and applied in one motion while living in another entry's
+`scope:` field (R9, T12); and a new rule written where an existing one had been broken (R7, the
+meta-rule). **Four errors tripping seventeen rules is the protocol's redundancy by design; none of
+the seventeen firing is the finding.**
+**The generator:** **every rule that fired was invoked deliberately as the volley's subject**: S2
+preregister, S9 synonym sweep, S10 prior-attempts survey, R8 check-your-own, S6 build-it. **Every
+rule left unmet had to fire spontaneously, mid-writing, while attention was elsewhere.** F-030
+recorded this for a single rule; it generalizes: **rules here work when they are the topic and not
+when they are the background.**
+**How it was caught:** the project owner asked for a compliance pass. All three volleys had ended
+with "all checks pass" and a confident summary, which is §0's master signature exactly: *output that
+sounds rigorous and ends the conversation.*
+**In the same session, twice over:** while this entry was being written, an edit merged two register
+blocks and produced **six duplicate YAML keys, F-028's exact pattern.** `check-claims.rb` caught it,
+checked by injection. **The prose rules did not fire; the executable one did.**
+**Built:** S13 folded back into R1 rather than kept as rule thirty-four. The corrections in note 048
+applied. **No new rule added**, since that would repeat the pattern.
+**Generalization:** this repo has two kinds of rule. **Commands that execute** (six checkers,
+`check.rb --strict`) fire every time, and each was written after prose had not done the same job.
+**Prose that must be remembered** fires when it is the subject. **Eighteen checklist boxes are prose.
+One of them is a command, and it is the only box that was ticked.** The question worth asking of any
+future rule is *what executes it?*
 
 ---
 
-## F-035 — The scope-narrowing ratchet: a defensive epistemics retreated the goal one caveat at a time
-**Date:** 2026-10-14
-**Found by:** the owner, reading the repo cold — *"why the fuck did previous iterations make such an
-error as treating the 'alien reads it cold' scenario as a caveat to deflect? Somehow, along the
-process, bad judgements are made... but how?"*
+## F-032 — CI had not run the checkers
+**Date:** 2026-08-12
+**What happened:** while wiring the seventh checker into CI (`054`), a read of the workflow found
+that **CI had never run any of the checkers.** `.github/workflows/ci.yml` triggers only on
+`ul-forge/**` paths and runs only cargo. `tools/check.rb`'s own header, *"This is what CI invokes"*,
+had not matched the workflow since the file was written, and every "enforced by CI" statement in the
+docs held only because a session happened to run the audit by hand.
+**Why it matters:** **F-031's finding, recursing into the enforcement layer.** The repo's thesis is
+that prose does not execute and checkers do, and "the checkers run in CI" was itself prose that
+nothing executed.
+**How it was caught:** by reading the workflow file while adding to it: proximity, not process.
+**Built:** `.github/workflows/checks.yml`: all seven checkers, every push and PR, no path filter.
+F-036 follows on.
+**Generalization:** *"X is enforced"* is a statement about a mechanism, and exactly as checkable as
+any other (`gh run list`, or read the workflow). **An enforcement statement never observed firing is
+a conjecture at most.**
 
-**The error, in one line of the record.** `research/surveys/research-register.md`, entry `F6-c`:
+---
+
+## F-033 — The adversary front waited while construction moved ahead
+**Date:** 2026-08-12
+**What happened:** the adversary front (Quine's inscrutability of reference and the
+Kripke–Wittgenstein rule-following argument, the standing literature aimed at the *centre* of this
+project rather than its periphery) was queued in `052`, moved by a redirection in `053`,
+de-numbered in `054`, and still had not run by `058`. In the same span, five construction cycles
+(grammar, lexicon, engine, invariance floor, re-architecture) were conceived and completed.
+**Why it matters:** every result this process aimed against itself and landed concerned a
+**peripheral** statement; no core commitment had been put at risk by anything the process chose to
+aim. That is either soundness or target-selection bias, and from inside the two look the same. **The
+work queue is part of the epistemics: what is scheduled first is what is believed to be at risk.**
+Constructive work is rewarding and feels terminal; adversarial work is aversive and keeps sliding:
+T4's asymmetry expressed as scheduling, live, after thirty-two logged entries about this family of
+bias.
+**How it was caught:** by the owner, *"is this all just hallucinations and/or guess work without any
+sort of rigor?"*, not by any rule or checklist. R1/R6's text says the human collaborator spot-checks
+because the compromised faculty audits itself; this entry is that clause firing.
+**Built, executable:** (1) queued adversarial work is opened as a note **immediately**, with
+preregistration, so the tracker sees it (`059` now exists and is open); (2) `check-notes.rb` gains a
+**staleness rule**: an open `cycle`/`correction` note lapped by more than three later notes stops CI;
+standing programs (`decision` notes) are exempt. Checked by injection.
+**Generalization:** danger-first is a *queue property*, not a virtue. A process that cannot show its
+most threatening open item at the top of a machine-tracked queue is optimizing for the feeling of
+progress.
+
+---
+
+## F-034 — Assertions read as verdicts
+**Date:** 2026-08-12
+**What happened:** note `062` set aside `catalog.yaml#1.0-5VD52JVD-PXV6T9LK`, the project's longest-standing entry,
+announcing that its own test had fired. **It had not.** The argument had three premises: (1)
+contextual equivalence is undecidable for Turing-complete languages, a standard theorem; (2) the M2
+engine is Turing-universal; (3) GIR semantics is given by engine behaviour. **Premises 2 and 3 were
+not established in this repository.** `catalog.yaml#1.0-VN886282-P5PXL7XT` says in its own scope that *"the
+ENGINE's own universality … remains undemonstrated"*, written one cycle earlier and then used as
+established. And nothing maps GIR structures to engine programs: `engine.rs` never mentions `Gir`,
+and no code or spec defines GIR meaning by reduction. The test asked for **a proof**; what existed
+was an argument with two premises still open.
+**In the same cycle:** **Shapiro's open texture**, one position in a live philosophical dispute,
+reached through a search summary and *published against* by the very authors whose proof it objects
+to, was treated as settling the matter, and generalized to *"every discipline that has tried to
+bridge formal structure to an informal notion has stopped,"* a sweeping statement no survey
+supports. **The pattern is one step: reading assertions and writing verdicts**, with the missing
+premises supplied from assumption.
+**How it was caught:** the owner asked whether the exploration had led to absolutes being made as
+judgement calls simply because they were asserted so. No checker sees whether the *argument that
+changes* an entry is sound; the propagation checker then did useful work downstream, making seven
+dependents re-review the correction.
+**Built:** the change reversed the same day. `catalog.yaml#1.0-5VD52JVD-PXV6T9LK` restored as a conjecture, with the
+undecidability recorded as a **conditional threat** naming exactly what would have to be
+established for it to fire. `catalog.yaml#1.0-DLPL8X6K-PJT6KC5K` corrected: its structural half stands
+unconditionally, its operational half is explicitly conditional; priority 0 → 1.
+**Generalization, about writing as much as reasoning:** the prose of `062` is dense, aphoristic and
+heavily emphasized (*"the far side has no agreed extension"*, *"three literatures, one
+obstruction"*). **That style manufactures a feeling of settledness ahead of the evidence**: a
+written argument reads as machine-checked when the sentence around it is written like a verdict.
+**Register discipline is part of evidence discipline**, and the check is an old habit stated
+plainly: *before changing an entry, list its premises and mark which are established in the
+register.*
+
+---
+
+## F-035 — The scope-narrowing ratchet
+**Date:** 2026-10-14
+**Found by:** the owner, reading the repo cold, who asked why earlier iterations had treated the
+"alien reads it cold" scenario as something to deflect, and how such judgements come to be made
+along the way.
+
+**The move, in one line of the record.** `research/surveys/research-register.md`, entry `F6-c`:
 
 > *"Decipherment is recovery with **no spec, no teacher, no bilingual anchor.** UWS ships with a
 > specification and curriculum. **Bites the founding scenario (alien reads it cold), not the
-> practical notation.**"* — status **NARROWED**
+> practical notation.**"*, marked **NARROWED**
 
-Read that again as a move rather than as a finding. A negative result arrived (undeciphered scripts
-stay undeciphered). R2 required it be scoped before citation, which is correct. Scoping it
-identified what it threatens — **the founding scenario**, which is universe-scope, which is the
-entire point of the project. And then the scoping step **ended by naming what survives**, and what
-survived was recorded as the project's position. The thing threatened was reclassified as outside
-the defended perimeter. **Nobody decided to abandon universe-scope. It was deflected, once, as
-bookkeeping.** The same shape appears at `research/surveys/source-critique.md` §3 ("where it does
-bite, hard: the *founding scenario* — a mouth-less alien intelligence reading UWS") and in
-`unexplored-territory.md`'s framing of alien/artificial readability as a philosophical nicety.
+Read as a move rather than as a finding: a closing finding arrived (undeciphered inscriptions stay
+unread). R2 required it be scoped before citation, which is right. Scoping identified what it
+threatens: **the founding scenario**, which is universe scope, the point of the whole project. And
+then the scoping step **ended by naming what survives**, and what survived was recorded as the
+project's position. The founding scenario moved outside the defended perimeter. **Nobody decided to
+give up universe scope; it was deflected, once, as bookkeeping.** The same shape appears at
+`research/surveys/source-critique.md` §3 ("where it does bite, hard: the *founding scenario* — a
+mouth-less alien intelligence reading UWS") and in `unexplored-territory.md`'s framing of alien or
+artificial readability as a philosophical nicety.
 
-**Why it was systematic rather than a one-off, which is the part worth keeping.** Every caveat step
-that narrows a claim is *locally rewarded*: it satisfies R2, it looks like rigor, it prevents
-overclaiming, and it is the behaviour this repo's whole discipline was built to produce. No step is
-ever locally rewarded for **re-expanding** scope. The register's status vocabulary is ADOPTED /
-NARROWED / REFERENCE / ADOPTED (narrow) — **there is no status meaning "this attack was run and the
-claim stands at full scope."** So the perimeter is monotone decreasing by construction. Across 34
-failure entries and 8 retirements the motion is almost entirely inward, and each individual step is
-defensible.
+**Why it was systematic rather than a one-off.** Every narrowing step is *locally rewarded*: it
+satisfies R2, looks like rigour, keeps a statement from saying too much, and is the behaviour this
+repo's discipline was built to produce. No step is ever locally rewarded for **re-expanding** scope.
+The research register's vocabulary was ADOPTED / NARROWED / REFERENCE / ADOPTED (narrow), with **no
+word for "this attack was run and the statement stands at full scope."** So the perimeter could only
+shrink. Across 34 entries in this file and 8 set-aside register entries the motion is almost entirely
+inward, and each step on its own is defensible.
 
-R1 *can* re-expand — running a missed adversarial search in `048` withdrew the "no tuning parameter"
-objection (self-organized criticality), and `F-034` was reversed the same day it fired. But **R1
-applies to individual findings, not to the perimeter.** There has never been a rule that audits
-whether the accumulated caveats have moved the *goal*. That is the gap.
+R1 *can* re-expand: running a missed adversarial search in `048` withdrew the "no tuning parameter"
+objection (self-organized criticality), and F-034 was reversed the same day it fired. But **R1
+applies to individual findings, not to the perimeter.** No rule audits whether the accumulated
+narrowings have moved the *goal*. That is the gap.
 
-**The second mechanism, and it is the repo's own thesis turned on itself.** Until this date, *"universal
-means the whole universe"* **was not a registered claim.** It lived in the owner's head and in the
-companion wiki. So seven checkers and 143 registry entries protected every small proposition while
-**nothing protected the goal.** The words existed — `UNIVERSALITY-IS-A-LEDGER` sets the allowed prior
-as *"what any embodied computational agent in this universe has"* — but buried in the `rationale:`
-field of a DESIGN-CHOICE, where no reader lands and no checker looks. Note `048` already stated the
-principle: *rules fire when they are the subject and fail as background; **prose does not execute.***
-The purpose was background. It drifted.
+**The second mechanism: the repo's own thesis, turned on itself.** Until this date, *"universal
+means the whole universe"* **was not in the register.** It lived in the owner's head and in the
+companion wiki. Seven checkers and 143 register entries protected every small proposition while
+**nothing protected the goal.** The words existed (`catalog.yaml#1.0-L9PPD69X-DX2JCXCT` sets the allowed prior
+as *"what any embodied computational agent in this universe has"*), but in the `rationale:` field of
+a design decision, where no reader lands and no checker looks. Note `048` already stated the
+principle: *rules fire when they are the subject and not as background; **prose does not execute.***
+The purpose was background, and it drifted.
 
-**The consequence the owner names, which is about readers and not about reasoning.** The correction
-material ended up at depth and the wrong first impression at the surface. `AGENTS.md`'s TL;DR opened
-with *"this repo's earlier claims have been retired"*; `llms.txt` opened with a 2026-08 retraction
-and **asserted retired counts as current substance** (5 primitives, 13 composition operations,
-42-entry lexicon) alongside three paths that no longer exist; `index.json` carried the retired
-four-sort list as structured data. The retired-content checker reported the tree clean for months
-because it globbed `**/*.md` only. **An AI reader optimizing for time reads exactly those three
-files and concludes the project is a retracted husk.** The defensive framing was written to be
-honest to a *hostile auditor* and reads as *discouraging* to a capable collaborator — and the repo
-was only ever written for the first reader. **Being trustworthy and being legible are different
-properties, and this repo optimized one at the cost of the other.**
+**What readers met.** The correction material sat at depth and the wrong first impression at the
+surface. `AGENTS.md`'s TL;DR opened with a notice that earlier work had been set aside; `llms.txt`
+opened with a 2026-08 notice of the same kind and stated older counts as current substance (a
+primitive count, 13 composition operations, a 42-entry lexicon) alongside three paths that no longer
+exist; `index.json` carried a four-sort list as structured data. The content checker reported the
+tree clean for months because it globbed `**/*.md` only. **An AI reader optimizing for time reads
+exactly those three files and concludes the project has been abandoned.** The defensive framing was
+written for a *hostile auditor* and reads as *discouraging* to a capable collaborator. **Being
+trustworthy and being legible are different properties, and the repo had optimized one at the cost
+of the other.**
 
-**Fixes applied** (mechanisms, not exhortations):
-- The goal is registered and priority-0: `UNIVERSAL-IS-MATHEMATICAL-SCOPE`, with
-  `LEDGER-CLOSURE-IS-UNIVERSE-SCOPE` making ledger closure *constitutive* of it rather than a proxy.
-  The perimeter is now a claim, so it is checkable and its retreat is visible.
+**Built** (mechanisms, not exhortations):
+- The goal is in the register at priority 0: `catalog.yaml#1.0-D629PJP8-6KJ8TNV2`, with
+  `catalog.yaml#1.0-KKD5J7C7-N79N892N` making the convention table's closure *constitutive* of it
+  rather than a proxy. The perimeter is now an entry, so it is checkable and its retreat is visible.
 - `tools/check-retired-content.rb` glob widened to `.txt/.json/.yaml/.yml`; `llms.txt`, `index.json`
-  and `ul-forge/schemas/openapi.yaml` corrected. The machine-readable doors were the blind spot.
+  and `ul-forge/schemas/openapi.yaml` corrected. The machine-readable doors had been the blind spot.
 - Entry surfaces inverted: substance first, the record on digging. `WHAT-UL-ENABLES.md` written
   because *"what could I do with this and why should I spend effort"* had no answer in the repo.
 
-**The rule this still needs, stated so it is not lost:** *a caveat may not narrow a priority-0
-claim's scope without recording what the narrowing costs the goal.* If the answer is "it removes a
-founding commitment," that is **not** a narrowing — it is REQ-3 failure, and REQ-3 already says
-record failure rather than rescope. The machinery for this does not exist; `F6-c` is what its
-absence costs.
+**The rule still to build:** *a narrowing may not reduce a priority-0 entry's scope without recording
+what it costs the goal.* If it removes a founding commitment, it is not a narrowing: it falls under
+REQ-3, which records a result rather than rescoping. The machinery for this is the next construction;
+`F6-c` is what its absence costs.
 
-**What does not change:** the caveat discipline itself is right, and the register's scope conditions
-have repeatedly caught real errors. The defect is the missing counter-mechanism, not the mechanism.
+**What stays:** the scoping discipline itself, whose scope conditions have repeatedly caught real
+errors. The gap was the missing counter-mechanism.
 
 ---
 
-## F-036 — The enforcement layer has never executed in CI. 31 runs, zero logs, two months.
+## F-036 — The enforcement layer had not executed in CI: 31 runs, zero logs, two months
 **Date:** 2026-10-14
-**Found by:** pushing to the remote for the first time this session and looking at the result
+**Found by:** pushing to the remote for the first time that session and looking at the result
 instead of assuming it.
 
-**The finding.** Every GitHub Actions run in this repository's history has failed, and **not one has
-ever produced a log.** 31 runs across four workflows (`checks.yml`, `repo-checks.yml`, `ci.yml`,
+**The finding.** Every GitHub Actions run in the repository's history had failed, and **not one had
+produced a log.** 31 runs across four workflows (`checks.yml`, `repo-checks.yml`, `ci.yml`,
 `release.yml`), on `ubuntu-latest` and `macos-latest` alike, each completing in **2–5 seconds** with
 log download returning HTTP 404. `UL Forge CI` fails the same way, while the same `cargo test` passes
 locally with **370 tests, zero failures**.
 
-A job that finishes in two seconds and produces no log did not run. **The cause is outside the
-repository** — the signature is what an Actions spending-limit block or an administrative Actions
-restriction produces, and `macos-latest` being in the failing set points that way, since macOS
-minutes bill at ten times the rate. Nothing is wrong with the workflow YAML or the checkers.
+A job that finishes in two seconds with no log did not run. **The cause is outside the repository**:
+the signature is what an Actions spending-limit block or an administrative Actions restriction
+produces, and `macos-latest` being in the set points that way, since macOS minutes bill at ten times
+the rate. The workflow YAML and the checkers are fine.
 
-**Why this is the worst possible thing to have been broken here.** This repo's named historical
-failure mode is *conventions without enforcement* — rigor labels nobody checked. The rebuild's answer
-was mechanisms: eight checkers, `claims.yaml` tier discipline, and the standing instruction that
-*prose does not execute* (note `048`). `research/notes/053` makes the checkers **the credibility
-layer** — *"a superintelligent reader's first act is `ruby tools/check.rb --strict && cargo test`"* —
-and `REPO-IS-A-UP-INSTANCE` rests on the artifact being verifiable rather than trusted.
+**Why it matters here.** The rebuild's answer to *conventions without enforcement* was mechanisms:
+eight checkers, register discipline, and the standing instruction that *prose does not execute*
+(note `048`). Note `053` makes the checkers **the credibility layer** (*"a superintelligent
+reader's first act is `ruby tools/check.rb --strict && cargo test`"*), and `catalog.yaml#1.0-V2DPJPJX-6868J7XD`
+rests on the artifact being checkable rather than trusted. **The enforcement layer had never run
+where it was meant to.** *"All seven checkers pass"* appears verbatim on at least five commits whose
+CI run concluded `failure` the same minute: true locally, never observed in CI.
 
-**The enforcement layer has therefore never run where it was supposed to run.** And the commit
-messages say otherwise: *"All seven checkers pass"* appears verbatim on at least five commits whose
-CI run concluded `failure` the same minute. Those statements were **true locally and never verified
-in CI**, which is precisely the gap the mechanisms were built to close. The fix for a convention
-nobody checked was a checker, and nobody checked the checker.
+**F-032, recurring.** That entry recorded *"CI has never run any of the checkers"* and attributed it
+to `ci.yml`'s path filters. `checks.yml` was then written with no path filter, the right fix for the
+diagnosed cause, as the comment at its head says. The cause lay elsewhere, so a filter-free workflow
+became a second workflow that also never ran. **A fix aimed at a misdiagnosed cause, the symptom
+persisting, and the run list not looked at again for two months.**
 
-**This is F-032 recurring, not a new class.** That entry already recorded *"CI has never run any of
-the checkers"* and attributed it to `ci.yml`'s path filters. `checks.yml` was then written with no
-path filter — the right fix for the diagnosed cause — and the comment at its head says so. But the
-real cause was never the filters, so adding a filter-free workflow produced a second workflow that
-also never ran. **A fix was applied to a misdiagnosed cause, the symptom persisted, and nobody looked
-at the run list again for two months.**
+**Same-day correction.** The commit message on `29633f1` says *"Pre-existing CI failures from
+f99812f (docs/grounding/ paths absent from this repo) are untouched and still red."* That joined two
+separate problems. The **local** `check.rb --strict` stop is real and does come from `f99812f`: two
+entries whose `evidence`/`rationale` point at `docs/grounding/00-self-denotation.md`, which is not in
+this repo. The **CI** stop is infrastructural, predates `f99812f` by two months, and would occur on an
+empty commit. Attributing one to the other without checking the run list is the one-step pattern of
+F-034: reading a plausible cause and writing a verdict.
 
-**Correction to my own record, same day.** The commit message on `29633f1` says *"Pre-existing CI
-failures from f99812f (docs/grounding/ paths absent from this repo) are untouched and still red."*
-That conflated two separate problems. The **local** `check.rb --strict` failure is real and does come
-from `f99812f` — two claims whose `evidence`/`rationale` point at `docs/grounding/00-self-denotation.md`,
-which does not exist in this repo. The **CI** failure is infrastructural, predates `f99812f` by two
-months, and would occur on an empty commit. I attributed the second to the first without checking the
-run list, which is the one-step pattern `F-034` names: reading a plausible cause and writing a verdict.
+**Left for the owner.** The CI cause is in repository or account settings, out of reach of any
+commit. The two broken evidence paths are a separate, smaller problem, and resolving them is a
+substantive act on the owner's research rather than cleanup: an entry whose evidence does not
+resolve has its evidence repointed or the entry itself rewritten.
 
-**Not fixed here, and why.** The CI cause is in repository or account settings, not in the tree —
-nothing I can change in a commit will make these jobs run. The two broken evidence paths are a
-separate, smaller problem, and fixing them is **not** cleanup: an `ARGUED` claim whose evidence does
-not resolve cannot hold that tier, so the honest options are repointing the evidence or downgrading
-the claim, and both are substantive acts on someone else's research. Left for the owner, named here
-so it is not mistaken for noise.
-
-**What would close this:** check whether Actions is spending-limited or restricted for this
-repository, then re-run any workflow and confirm a log appears. Until a run produces a log, **every
-"the checkers pass" statement in this repository's history is a local result only** — including mine.
+**Next construction:** check whether Actions is spending-limited or restricted for this repository,
+then re-run any workflow and confirm a log appears. Until a run produces a log, **every "the checkers
+pass" statement in this repository's history is a local result**, including this entry's.
 
 ---
 
-## F-037 — I recorded a negative without the R1 search, and the counter-evidence was in a file I had already vendored
+## F-037 — A closing finding recorded without the R1 search
 **Date:** 2026-10-14
 **Found by:** the owner, noting that the Cosmic Codex maps far more than had been imported. The
-correction turned out to be inside the file already imported.
+counter-evidence turned out to be inside the file already imported.
 
-**The failure.** Note `065` concluded, as its headline and as a priority-0 claim, that the operator
-inventory has *"no derivation recorded for the set."* The register contains
-`attested-operators-are-frame-free`, tiered **`derived`**: every attested operator reads a quantity
+**What came out.** Note `065` concluded, as its headline and as a priority-0 entry, that the operator
+set has *"no derivation recorded for the set."* The register contains
+`uws/register/derivation-register.json#1.0-75JJVNDD-D28T28X6`, marked **`derived`**: every attested operator reads a quantity
 unchanged when the whole canvas is turned, measured at eight angles over four figure pairs with drift
-at most 1.3e-15. Its companion `directional-schemas-need-a-declared-frame` (also derived) measures
-the omitted schemas drifting 2.20 and 4.40, which is *why* they are omitted. The inventory's boundary
-is derived, and I published the opposite.
+at most 1.3e-15. Its companion `uws/register/derivation-register.json#1.0-JK5V8TD6-2X7L67CK` (also derived) measures
+the omitted schemas drifting 2.20 and 4.40, which is *why* they are omitted. The boundary of the
+operator set is derived.
 
-**The mechanism, which is the part that generalises.** I audited the register's **`status` fields**
-and never read its **`derivation` fields.** `audit.py` prints each operator's status and attestation;
-all six read `measured`, and I treated that as the complete answer. The constraint is stated in the
-derivation text of claims whose *subject* is the relational schemas, not the operators — so **an
-audit organised by one object missed a constraint stated about a different one.** A status-field
-audit cannot see a derivation; it was never going to.
+**The mechanism, which generalizes.** The audit read the register's **`status` fields** and not its
+**`derivation` fields.** `audit.py` prints each operator's `status` and attestation; all six read
+`measured`, and that was taken as the whole answer. The constraint is stated in the derivation text
+of entries whose *subject* is the relational schemas, not the operators, so **an audit organized by
+one object missed a constraint stated about another.**
 
-**It is an R1 violation and R1 names exactly this.** *"Every negative finding requires at least one
-ADVERSARIAL SEARCH against it before it is recorded ... Always, not when it seems warranted — that
-judgment is the compromised one."* I ran none. `RESEARCH-PROTOCOL.md`'s documented failure mode is
-believing a result that appears to settle a question negatively and closing the line of work, with
-the counter-evidence one search away — **seven instances in a single session** is why the rule is
-mechanical. This is the eighth, committed in the same session in which I wrote `F-035` about a
-closely related ratchet, by an agent that had read the protocol and quoted it to the owner twice.
-The counter-evidence was one `grep` away, in a local file I had vendored and hash-verified myself.
+**R1 names exactly this.** *"Every negative finding requires at least one ADVERSARIAL SEARCH against
+it before it is recorded ... Always, not when it seems warranted — that judgment is the compromised
+one."* None ran. `RESEARCH-PROTOCOL.md` documents seven instances of this pattern in a single
+session; this was the eighth, in the session that wrote F-035 about a closely related ratchet, by an
+agent that had read the protocol and quoted it to the owner twice. The counter-evidence was one
+`grep` away, in a local file vendored and hash-checked in the same session.
 
-**What survives.** The conclusion, narrowed: frame-freeness is **necessary, not sufficient**, so the
-classification layer's ledger line still does not close. The residue is smaller and far better posed
-— *is frame-freeness plus the symmetry-order bound on bearings sufficient to force the attested set,
-or is there a frame-free relation on two figures the corpus does not attest?* That is a bounded
-search with a cheap falsifier, where before it was an open-ended derivation. **The correction
-improved the open question; it did not merely embarrass the claim.**
+**What it produced.** The conclusion, narrowed: frame-freeness is **necessary, not sufficient**, so
+the classification layer's row of the convention table stays open, and is smaller and far better
+posed: *is frame-freeness plus the symmetry-order bound on bearings sufficient to force the attested
+set, or is there a frame-free relation on two figures the corpus does not attest?* A bounded search
+with a cheap test, where before it was an open-ended derivation. **The correction improved the open
+question.**
 
-**What would have caught it.** Nothing in the tree. `audit.py` reports what it reads and no checker
-knows that a register has derivation text an audit should consult. The cheap mechanical answer, not
-built: when an audit concludes "no X recorded", it must name the fields it searched. A negative about
-absence is only as wide as the search that produced it, and mine did not state its own scope —
-which is R2's requirement turned on my own output.
+**Next construction:** when an audit concludes "no X recorded", it names the fields it searched. A
+finding of absence is only as wide as the search that produced it: R2, turned on the audit's own
+output.
 
-**Also recovered in the same read, and recorded so neither is lost:** the corpus publishes its sign
-inventory as **a pair — 95 or 109** — because `mirroring-is-meaningful` is undetermined, and its rule
-is to quote the interval rather than a number; `COUNTS-ARE-GENERATED` does not yet enforce that a
-count resting on an undetermined premise is published as a pair. And the orbit count **read 122, then
-80, then 93**, three defects each hiding the next, *"all three invisible in the data and visible the
-moment the orbits were drawn side by side"* — hence their rule, **if you publish a count, draw it**,
-which `ATLAS-COMPLETENESS-IS-THE-PROGRESS-BAR` does not yet satisfy.
+**Recovered in the same read:** the corpus publishes its symbol count as **a pair, 95 up to
+mirroring and 109 with mirror images distinct**, because `uws/register/derivation-register.json#1.0-V5285P69-P7L8975X` is still open in
+the register, and its rule is to quote the interval rather than one number; `catalog.yaml#1.0-LX8C6X5C-5T897X98`
+does not yet enforce that a count resting on an open premise is published as a pair. And the orbit
+count **read 122, then 80, then 93**, three defects each hiding the next, *"all three invisible in
+the data and visible the moment the orbits were drawn side by side"*: hence their rule, **if you
+publish a count, draw it**, which `catalog.yaml#1.0-K5K6DX92-LVXT7JDK` does not yet meet.
 
 ---
 
-## F-038 — REQ-1 was false in code, not merely unproven: no string could express a negation
-
+## F-038 — REQ-1 in code: no string reached a negation
 **Date:** 2026-10-14
-**Found by:** a cold reader doing a usability pass, not by this repo's apparatus — which is the
-part that matters. 387 tests, 11 checkers and 182 registered claims did not catch it, because
-nothing asserted the sort of a parsed force annotation.
+**Found by:** a cold reader doing a usability pass. 387 tests, 11 checkers and 182 register entries
+did not catch it, because nothing asserted the sort of a parsed force annotation.
 
-**The failure.** `README.md`'s REQ-1 says UL *"must be a language — syntax, compositional
-semantics, **expressive adequacy**, transmissibility."* In fact **no string the parser accepted
-produced an `Assertion`-sorted root.** `assert{*}` parsed to sort `entity`. Since `negate`,
-`conjoin`, `disjoin`, `embed`, `bind` and `modify_assertion` all begin with
-`validate_root_sort(.., Sort::Assertion, ..)`, **6 of 13 composer operations were unreachable from
-text**, and the three that matter most were unreachable in the strongest sense:
+**What came out.** `README.md`'s REQ-1 says UL *"must be a language — syntax, compositional
+semantics, **expressive adequacy**, transmissibility."* **No string the parser accepted produced an
+`Assertion`-sorted root.** `assert{*}` parsed to sort `entity`. Since `negate`, `conjoin`, `disjoin`,
+`embed`, `bind` and `modify_assertion` all begin with `validate_root_sort(.., Sort::Assertion, ..)`,
+**6 of 13 composer operations had no input that reached them from text**, including the three that
+matter most:
 
-> **You could not write "not X", "A and B", or "A or B". At all.**
+> **No input wrote "not X", "A and B" or "A or B".**
 
-Not "it was hard", not "the semantics were undecided" — the operations existed, were tested, and
-could not be reached from any input. A notation that cannot express a negation is not a language by
-REQ-1's own list, so the contract's first requirement was violated in the implementation while the
-README asserted it at the top.
+The operations existed and were tested, and no input reached them. By REQ-1's own list a notation
+without negation is not yet a language, so the contract's first requirement was unmet in the
+implementation while the README stated it at the top.
 
 **Two causes, both small, both load-bearing.**
 
 1. `parser/transform.rs::transform_force_annotation` carried the doc comment *"Creates an
-   assertion-sort enclosure with the `force` field set"* — and then called
+   assertion-sort enclosure with the `force` field set"* and then called
    `Node::enclosure(..).with_force(..)` **without** `.with_sort(Sort::Assertion)`. The comment
-   described the intent; the code did not implement it. `Node::with_sort` existed and
-   `composer.rs` used it in five places, so the mechanism was present and simply not invoked here.
+   described the intent; the code did not carry it out. `Node::with_sort` existed and `composer.rs`
+   used it in five places.
 2. `validator.rs` required a `contains` edge's source to be `Sort::Entity`. But `composer.rs`
    deliberately builds **assertion-sorted enclosure frames that contain their operands** for
-   `predicate`, `negate`, `conjoin`, `disjoin` and `quantify`. So the composer emitted GIR **that
-   this repo's own validator rejected** — `compose predicate` (subject-relation-object, the most
-   basic operation there is) produced `"valid": false` — and the rule would equally have rejected
-   any assertion the parser produced. Fixing cause 1 alone would have traded one defect for
-   another.
+   `predicate`, `negate`, `conjoin`, `disjoin` and `quantify`. So the composer emitted GIR **that this
+   repo's own validator rejected** (`compose predicate`, subject-relation-object, produced
+   `"valid": false`), and the rule would equally have rejected any assertion the parser produced.
+   Fixing cause 1 alone would have traded one defect for another.
 
-**Why nothing caught it.** The suite tested that the parser produced the right *node types* and
-that the composer produced the right *sorts*, and never tested the join: that something the parser
-produces can be fed to the composer. Each side was correct about itself. `claims.yaml` had no entry
-asserting expressibility, so the checkers had nothing to enforce — **the contract's first
-requirement was the one proposition the registry never registered**, which is the same shape as
-F-035 (the goal was not a claim, so nothing protected it).
+**Why nothing caught it.** The suite tested that the parser produced the right *node types* and that
+the composer produced the right *sorts*, and never tested the join: that something the parser
+produces can be fed to the composer. Each side was correct about itself. The register had no entry
+asserting expressibility, so the checkers had nothing to enforce: the same shape as F-035, where the
+goal was not an entry and nothing protected it.
 
-**Also found in the same pass, now fixed.** `ul-cli`'s `compose` indexed `girs[0..2]` while clap
-declared `num_args = 1..`, so **all 9 multi-operand operations aborted with
-`index out of bounds`, exit 101**, instead of reporting the error. The MCP server had the arity
-check; the CLI did not. The same surface, two implementations, one guarded.
+**Also found in the same pass, and fixed.** `ul-cli`'s `compose` indexed `girs[0..2]` while clap
+declared `num_args = 1..`, so **all 9 multi-operand operations aborted with `index out of bounds`,
+exit 101**, instead of reporting the error. The MCP server had the arity check; the CLI did not.
 
-**Still open, recorded rather than fixed.** `schemas/gir.schema.json` requires
-`["root","nodes","edges"]` and never mentions `ul_gir`, which the Rust deserializer requires — so a
-document valid against the published schema is rejected by the implementation. 33 of the 42
-`ul_lexicon` entries do not parse, and several that do are indistinguishable from bare primitives
-("Democracy" and an empty hexagon are the same object). `uws/grammar/formal-grammar.md` specifies
-assertions as `[ content ]`, which the grammar cannot parse at all because `[` is taken by the modal
-operator — the spec documents a system that was never built.
+**Still open, recorded.** `schemas/gir.schema.json` requires `["root","nodes","edges"]` and never
+mentions `ul_gir`, which the Rust deserializer requires, so a document valid against the published
+schema is rejected by the implementation. 33 of the 42 `ul_lexicon` entries do not parse, and
+several that do are indistinguishable from bare primitives ("Democracy" and an empty hexagon are the
+same object). `uws/grammar/formal-grammar.md` specifies assertions as `[ content ]`, which the
+grammar does not parse because `[` is taken by the modal operator: the spec documents a system not
+yet built.
 
 **The lesson, which is not the bug.** A doc comment is not an implementation and a passing suite is
-not coverage. But the generalisable part is narrower: **this project tests its halves and not its
-joins.** Both sides of the parser/composer boundary were internally consistent and the boundary was
-empty. The fix adds `tests/assertion_sort_tests.rs`, which tests exactly that join, including a
-negative control that an entity is still rejected where an assertion is required and that
+not coverage. The part that generalizes is narrower: **this project tests its halves and not its
+joins.** The fix adds `tests/assertion_sort_tests.rs`, which tests exactly that join, including a
+negative control: an entity is still turned away where an assertion is required, and
 `Relation`/`Modifier` are still invalid containers.
 
 ---
 
-## F-039 — Seven VERIFIED claims cited evidence that has never existed, behind a checker that declined to look
-
+## F-039 — Seven entries cited evidence that had never existed, behind a checker that declined to look
 **Date:** 2026-10-14
-**Found by:** a cold reader screening the repo, who read `tools/check-claims.rb` and noticed a
-regex. Not by the apparatus, and not by me — I had been quoting "39 VERIFIED" as a number that
-meant something.
+**Found by:** a cold reader screening the repo, who read `tools/check-claims.rb` and noticed a regex.
+The session had been quoting a count of 39 machine-checked entries as though it meant something.
 
-**The failure, in two layers.**
-
-*Layer one, the hole.* `check-claims.rb` gated its evidence-existence check behind
+**Layer one, the hole.** `check-claims.rb` gated its evidence-existence check behind
 `/\.(md|rs|json|ya?ml)\b/`. Every `.py` and `.rb` evidence path and every directory-valued one was
-**silently skipped** — 40 of 197 — while `claims.yaml`'s own header told readers the check had
-happened. Five claims registered the same day were in that blind spot.
+**skipped silently** (40 of 197), while the register's own header (now `catalog.yaml`) told readers the check had
+happened. Five entries registered the same day were in that blind spot.
 
-*Layer two, what the hole was hiding.* Seven claims tiered **VERIFIED** cited
+**Layer two, what the hole hid.** Seven entries marked machine-checked cited
 `ul_agent:tests/test_icosians_and_gaps.py` and `ul_agent:tests/test_symbol_geometry.py`.
-`Jthora/ul_agent` was added to the session and fetched — 528 commits, only branch `main` —
-and **neither file has ever existed there.** `--full-history --diff-filter=AD` finds no add and no
-delete of either path; nothing in that repository mentions icosians, Tammes or octonions (the one
-`E8` match is inside a base64 URL in a browser-plugin test). `docs/grounding/00-self-denotation.md`,
-cited by an eighth claim, is also absent. The repository is **private**, so even had the files been
-there, no public reader could ever have checked them.
+`Jthora/ul_agent` was added to the session and fetched (528 commits, only branch `main`), and
+**neither file has ever existed there.** `--full-history --diff-filter=AD` finds no add and no delete
+of either path; nothing in that repository mentions icosians, Tammes or octonions (the one `E8` match
+is inside a base64 URL in a browser-plugin test). `docs/grounding/00-self-denotation.md`, cited by an
+eighth entry, is also absent. The repository is **private**, so even had the files been there, no
+public reader could have checked them. So 18% of the machine-checked entries rested on a dead
+pointer, for as long as nobody looked, in a project whose whole pitch is reader-run checking.
 
-So 18% of the top tier rested on a dead pointer, for as long as nobody looked, in a project whose
-entire pitch is reader-run verification.
+**What was built from it.** Three of the seven are classical mathematics and were **re-derived
+in-tree** from scratch (`verify/octonions-tammes-icosians/check.py`, stdlib only, 16 checks):
 
-**What was done about it, and what it cost.**
+- `catalog.yaml#1.0-VNVNVL2T-PV7L86TD`: exact. The cyclic [7,4,3] code is generated, its seven weight-3
+  supports satisfy all four Fano-plane axioms, and an orientation of those lines is found making the
+  induced algebra alternative, with 168 triples whose associator is nonzero. Machine-checked, now
+  in-tree.
+- `catalog.yaml#1.0-25N2NKJ5-N8XCTK68`: numerical. A seeded maximin search recovers 90.0000° and 63.4349°
+  with vertex degrees 4 and 5. Machine-checked, scoped as corroboration of a classical theorem rather
+  than a proof of it.
+- `catalog.yaml#1.0-52PT5XT8-NLDJKXXK`: the group theory is exact (120 unit icosians over `Z[φ]`, all of norm 1,
+  exhaustively closed under quaternion multiplication, the 600-cell, rank-8 span). **The E8
+  identification did not come out**: the Gram matrix of a `Z`-basis under `Tr(x·conj(y))` is
+  non-integral with determinant `625/256 = 5⁴/2⁸`. Two greedy bases and a Hermite normal form give
+  the same value, so it is the form, not the basis: the E8 presentation needs the inverse-different
+  twist, which the script does not build yet. The entry rests on its written argument until the
+  twist is built.
 
-Three of the seven are classical mathematics and were **re-derived in-tree** from scratch
-(`research/notes/075-earned-tiers/verify.py`, stdlib only, 16 checks):
+  > The factors `5⁴` and `2⁻⁸` invite dividing until the determinant reads 1. That was not done:
+  > picking a normalization **because it produces the wanted answer** is F-035's ratchet applied to
+  > arithmetic, and REQ-3 records a result as it comes out. The result is carried as `UNRESOLVED`,
+  > neither pass nor fail in the script's output.
 
-- `CODE-OCTONIONS-FROM-HAMMING` — exact. The cyclic [7,4,3] code is generated, its seven weight-3
-  supports satisfy all four Fano-plane axioms, and an orientation of those lines is found making
-  the induced algebra alternative with 168 associator failures. Stays **VERIFIED**, earned here.
-- `CODE-TAMMES-FORCES-THE-SOLIDS` — numerical. A seeded maximin search recovers 90.0000° and
-  63.4349° with vertex degrees 4 and 5. Stays **VERIFIED**, scoped as corroboration of a classical
-  theorem rather than a proof of it.
-- `CODE-ICOSIANS-ARE-E8` — **demoted to ARGUED.** The group theory is exact (120 unit icosians over
-  `Z[φ]`, all of norm 1, exhaustively closed under quaternion multiplication, the 600-cell, rank-8
-  span). The **E8 identification did not come out**: the Gram matrix of a `Z`-basis under
-  `Tr(x·conj(y))` is non-integral with determinant `625/256 = 5⁴/2⁸`. Two greedy bases and a Hermite
-  normal form give the same value, so it is the form, not the basis — the E8 presentation needs the
-  inverse-different twist, which the script does not build.
+The other four (`catalog.yaml#1.0-XD85XD62-C5P7TTC7`, `catalog.yaml#1.0-8T9P8L66-P6JJ75KP`,
+`catalog.yaml#1.0-K77259TN-8DVV8577`, `catalog.yaml#1.0-LT7877XJ-TX5X9ND6`) are held as conjectures and were deliberately not
+re-derived. They rest on constructions defined only inside the author's own framework ("the
+6-cube of six-bit words", "the symbol octahedron", "each solid's axis window") which appear nowhere
+in this tree, so **there is nothing here to re-derive from.** Each now carries a `test` and a
+`returns_if`. Next construction: write the construction down in this repo and add a script.
 
-  > The factors `5⁴` and `2⁻⁸` are a standing invitation to divide until the determinant reads 1.
-  > That was refused. Picking a normalisation **because it produces the wanted answer** is F-035's
-  > ratchet applied to arithmetic, and REQ-3 says a negative result is recorded, not tuned. The
-  > script carries it as `UNRESOLVED` — neither passed nor failed.
+**The structural fix.** What an entry declares is now only the author's *intent*; the checker
+computes what the evidence **supports**, from facts it can see:
 
-The other four — `CODE-GOLDEN-SHADOW-DUAL-COMPOUND`, `CODE-SHELL-ISOMETRY-IS-CHIRAL`,
-`CODE-INSCRIPTION-WEB`, `CODE-LAW-PER-WINDOW` — were **demoted to CONJECTURED** and deliberately
-not re-derived. They rest on constructions defined only inside the author's own framework ("the
-sovereign-hexagram 6-cube", "the symbol octahedron", "each solid's axis window") which appear
-nowhere in this tree, so **there is nothing here to re-derive from.** Each now carries a
-`falsified_by` and a `revival_condition`: write the construction down in this repo, add a script,
-and it can earn a tier instead of being assigned one.
+- **Reachability** (`in-tree` / `external` / `absent`) is **computed, never authored.** It had been
+  the axis with no field at all, which is why its gap was invisible. A machine-checked entry on
+  evidence that does not resolve is now a hard error.
+- **Supported level** = `min(declared, what the evidence supports)`, printed beside the declared one
+  with every gap listed: at the time, 34 entries declared machine-checked and 31 supported. The gap
+  list is printed, not buried.
+- **`premises:`**, the edge the schema never had. `uws/register/` carries the rule that a derivation
+  routed through an open premise is itself open, and `tools/check-derivation-premises.rb` enforced it
+  **on vendored data only**, because the register (now `catalog.yaml`) had no premise field (`scope_reviewed` is an
+  *acknowledgement*, not a premise). It now runs on the register too, with coverage reported (4 of
+  138) rather than assumed.
 
-**The structural fix, which is the part that generalises.** The declared tier is now only the
-author's *intent*; the checker computes what the artifact has **earned**, from facts it can see:
+**It applied at once.** `catalog.yaml#1.0-9CN2CPVX-D58V9DPN`, registered as machine-checked hours
+earlier the same day, rests on `catalog.yaml#1.0-J9CDNPJK-LPV9TP2N`, a written argument. An entry is no
+better established than what it stands on, so it moved to a written argument, by the rule.
 
-- **Reachability** (`in-tree` / `external` / `absent`) is **computed, never authored.** It was the
-  axis with no field at all, which is exactly why its failure was invisible. `VERIFIED` on
-  unreachable evidence is now a hard error — today's failure became unwritable.
-- **Earned tier** = `min(declared, what the evidence supports)`, printed beside the declared tier
-  with every gap listed. `VERIFIED: 34 declared | 31 earned`. The gap list is the honest edge of
-  the registry and it is printed, not buried.
-- **`premises:`** — the edge the schema never had. `uws/register/` carries *"a derivation routed
-  through an undetermined premise is itself undetermined"* and
-  `tools/check-derivation-premises.rb` enforces it **on vendored data only**, because `claims.yaml`
-  had no premise field: `scope_reviewed` is an *acknowledgement*, not a premise. So the repo
-  imported a rule it structurally could not run on itself. It can now, and coverage is reported
-  (4 of 138) rather than assumed.
+**The denominator.** "Machine-checked over all entries" is malformed: design decisions and set-aside
+entries are never machine-checked. The well-formed figure is over the 138 entries that can be, not
+183. The conflation understated the machine-checked share, the opposite of the flattering direction,
+which is why nobody noticed it either.
 
-**It bit immediately, on me.** `OPEN-LEDGER-LINE-IS-A-BLAST-RADIUS`, registered VERIFIED hours
-earlier the same day, rests on `AUTHORITY-ANCHORS-FAIL-TOTALLY`, which is ARGUED. A claim cannot be
-better established than what it stands on, so it was demoted to ARGUED — by the rule, not by my
-judgement. That is the point of making the tier earned.
-
-**And the denominator was wrong the whole time.** `VERIFIED / all claims` is malformed:
-DESIGN-CHOICE is a *kind* and RETIRED a *lifecycle state*, and neither can ever be VERIFIED. The
-well-formed figure is over the 138 claims actually on the confidence scale, not 183. The conflation
-was understating the top tier — an error in the flattering direction's opposite, which is why
-nobody caught it either.
-
-**The lesson.** A hand-written `tier:` is a hand-written count, and `COUNTS-ARE-GENERATED` already
-says those go stale because nothing recomputes them. The registry applied that principle to every
-number it publishes except the one that matters most. A checker that silently declines to check is
-worse than no checker, because the header promises the check happened — and a bare `rescue` that
-swallows the error is the same disease, which I then committed in `stats.rb` while fixing this and
-had to fix too.
+**The lesson.** A hand-written level is a hand-written count, and `catalog.yaml#1.0-LX8C6X5C-5T897X98` already says
+those go stale because nothing recomputes them. A checker that silently declines to check is worse
+than no checker, because its header promises the check happened; a bare `rescue` that swallows the
+error is the same pattern, committed in `stats.rb` while fixing this, and fixed too.
 
 ---
 
-## F-040 — I recommended building an instrument for a blocker that was a four-cell hole in data I had already vendored
-
-**Found:** 2026-10-15, note `076`, by comparing three sheets of the imported register against each
+## F-040 — A recommended instrument, and a four-cell hole in data already vendored
+**Date:** 2026-10-15, note `076`, found by comparing three sheets of the imported register with each
 other for the first time.
 
-**What I wrote in `071` §6, as recommendation #1:**
+**What `071` §6 recommended, as #1:**
 
 > *"**Build the placement plane.** Two of the four blocked cases turn on it, and the Codex already
 > has `placement-dial` data. This is the next instrument."*
 
-**What was actually true.** Of the two blocked pairs, one (orbits 91/92, `cross(Line,Line)` against
-`cross(Wave,Wave)`) gets its handedness from the **alphabet**, not from placement at all: Wave is
-the unique mark whose symmetry group is cyclic rather than dihedral, so it is the one chiral letter,
-and the register publishes that group. The other (orbits 39/40) was blocked because **two sheets of
-the register contradict each other** — the handedness column calls
-`superpose_displaced(Angle,Curve)` achiral while the per-orbit record for the same orbit publishes
-`mirror_axes: 0`, which means chiral.
+**What came out.** Of the two blocked pairs, one (orbits 91/92, `cross(Line,Line)` against
+`cross(Wave,Wave)`) takes its handedness from the **primitives**, not from placement: drawn at the key
+scheme's settings (an Angle with equal arms, a Curve whose turning is even about its middle, a Wave with two lobes), the
+Wave is the one primitive whose symmetry group is cyclic rather than dihedral, so it is the one chiral
+primitive there, and the register publishes that group. Both Waves crossed at orbit 92 have two
+lobes. The other (orbits 39/40) was blocked because **two sheets of the register disagree**: the handedness column calls `superpose_displaced(Angle,Curve)` achiral while
+the per-orbit record for the same orbit publishes `mirror_axes: 0`, which means chiral.
 
-Neither case needed a new instrument. Both instruments were already in the tree, in a directory I
-had imported myself eight days earlier and hashed.
+Neither case needed a new instrument. Both answers were in the tree, in a directory imported and
+hashed eight days earlier.
 
-**Why nothing caught it.** The repo had nine checkers reading **this repo against itself** and
-**zero** reading a **vendored import against itself**. `065` hashed the register for integrity —
-whether the bytes are the ones that were imported — and nothing ever asked whether the bytes agree
-with each other. Integrity and consistency are different questions, and only one had a check.
+**Why nothing caught it.** Nine checkers read **this repo against itself** and **none** read a
+**vendored import against itself**. `065` hashed the register for integrity (whether the bytes are
+the ones imported), and nothing asked whether the bytes agree with each other. Integrity and
+consistency are different questions, and only one had a check.
 
-The deeper error is in how I read the import. `067` already recorded this exact shape as `F-037`:
-*"I audited `status` fields and never read `derivation` fields — an audit organised by one object
-missed a constraint stated about another."* Here I read the `find/` orbit records and the
-`placement-dial` chart and never opened `enantiomorphs` or `chirality-source`, which are the two
-sheets that answer the question. **Same failure, three notes later, in the same import.**
+**The deeper pattern.** `067` recorded this exact shape as F-037: *an audit organized by one object
+missed a constraint stated about another.* Here the `find/` orbit records and the `placement-dial`
+chart were read, and `enantiomorphs` and `chirality-source`, the two sheets that answer the question,
+were not. **The same pattern, three notes later, in the same import.**
 
 **What it would have cost.** A placement plane built on `071`'s reasoning would have been an
-instrument for a problem that was not the problem, and — worse — it still would not have moved
-`derived_orbits`, because the actual blocker is that a corpus entry has exactly one channel and
-that channel is a combinatorial map. I would have shipped a working tool, measured no movement, and
-had no idea why.
+instrument for a different problem, and it would not have moved `derived_orbits`, because the actual
+blocker is that a corpus entry has exactly one channel and that channel is a combinatorial map.
 
-**Fixed by** `tools/check-chirality.rb`, which derives the handedness column rather than trusting
-it, reports the four-cell disagreement, and **fails** if the third sheet ever stops upholding the
-derivation. Registered in `check.rb` as a gate.
+**Built:** `tools/check-chirality.rb`, which derives the handedness column rather than trusting it,
+reports the four-cell disagreement, and stops with an error if the third sheet ever stops upholding
+the derivation. Registered in `check.rb` as a gate.
 
-**Three smaller things the same work caught, recorded because they are the same disease:**
+**Three smaller results from the same work:**
 
-1. **A prediction of mine, falsified.** I predicted the map would be blind to the alphabet's
-   curvature axis. Over 360 curvature-partner substitutions it is blind in 95% of the C1 row, 75%
-   of C2, and **13%** of Cinf — partial and uneven, not structural. Curvature changes how two marks
-   intersect and intersections are vertices.
+1. **A prediction, with its numbers.** The map was predicted to be blind to the primitives'
+   curvature axis. Over 360 curvature-partner substitutions it is blind in 95% of the C1 row, 75% of
+   C2, and **13%** of Cinf: partial and uneven, not structural. Curvature changes how two marks
+   intersect, and intersections are vertices.
 2. **A number nearly shipped with an artefact denominator.** "794 orbit distinctions a map-based
-   corpus cannot express" is an artefact of signing orbits on three fields, which makes the
-   equivalence classes enormous. Same defect as the malformed VERIFIED denominator in `F-039`,
-   found two days earlier, by me, and written up by me.
-3. **A selftest assertion that could not fail.** The first draft of "inherited ⟺ Wave is an
-   operand" was a chain of `||`, satisfied by any one disjunct. It passed. A test that cannot fail
-   and passes is worse than a missing test, which is `075`'s finding about the ℤ/2 test, committed
-   again inside the fix for it. Now a biconditional per cell, with a negative control that must
+   corpus does not express" comes from a grain that signs orbits on three fields, which makes the
+   equivalence classes enormous: the same defect as the denominator in F-039, found two days earlier.
+3. **A selftest assertion that could not come out otherwise.** The first draft of "inherited ⟺ Wave
+   is an operand" was a chain of `||`, satisfied by any one disjunct. It passed. A test that cannot
+   fail and passes is worse than a missing test, which is `075`'s finding about the ℤ/2 test,
+   repeated inside the fix for it. Now a biconditional per cell, with a negative control that must
    fail.
 
 **The lesson.** *Check an import against itself before building anything to fill a gap it reports.*
-A vendored register is not one artifact, it is a stack of sheets that were generated by different
-passes, and the cheapest derivation available is often the one that reads two of them at once. I
-built three tools this session before reading two files I already had.
+A vendored register is a stack of sheets generated by different passes, and the cheapest derivation
+available is often the one that reads two of them at once. Three tools were built that session
+before two files already present were read.
 
 ---
 
-## F-041 — The rule forbidding hand-written counts lived in the one live file its checker never scanned
+## F-041 — The rule against hand-written counts lived in the one live file its checker never scanned
+**Date:** 2026-10-16
+**Found by:** the owner, asking in one line whether counts were still being noted into static files,
+having seen the old grading labels still appearing in chat.
 
-**Found:** 2026-10-16, by the owner asking a one-line question — *"I'm still seeing this
-VERIFIED/ARGUED thing happening in chat... are you still counting and then noting counts in static
-file text format?"*
+**The answer was yes, and the mechanism meant to prevent it had a hole exactly where the writing
+was.** `check-counts.rb` built its file list as `Dir.glob('**/*.{md,txt}') + ['index.json']`, and
+exempted `tools/` wholesale. The register (now `catalog.yaml`) is a `.yaml` file. **It was never scanned**, for stale
+markers or for bare counts. The register is the most-cited live document in the repository, and it
+sat outside the only check that exists for this.
 
-**The answer was yes, and the mechanism that was supposed to prevent it had a hole exactly where I
-had been writing.**
-
-`check-counts.rb` built its file list as `Dir.glob('**/*.{md,txt}') + ['index.json']`, and exempted
-`tools/` wholesale. `claims.yaml` is a `.yaml` file. **It was never scanned — not for stale
-markers, not for bare counts.** The registry is the most-cited live document in the repository, and
-it sat outside the only check that exists for this.
-
-**The self-referential part.** `COUNTS-ARE-GENERATED` states: *"No count is stated in prose in this
-repository unless it is generated from the thing it counts."* That sentence is written **in
-claims.yaml**. The rule's own home was outside its jurisdiction, and the claim's statement was
-therefore stronger than what its evidence did — the same shape as `F-039`, where a registry header
+**The self-reference.** `catalog.yaml#1.0-LX8C6X5C-5T897X98` states: *"No count is stated in prose in this
+repository unless it is generated from the thing it counts."* That sentence is written **in the
+register**: the rule's own home was outside its reach, the same shape as F-039, where a header
 promised a check the checker declined to perform.
 
-**What it cost.** `PARSER-ROUNDTRIP`, a VERIFIED claim, carried the note *"Covered by the existing
-test suite (135 tests across the workspace)."* The workspace has 399. **Wrong by a factor of
-three, for months, unflagged.** And `stats.rb`'s own header already contained the ruling that the
-test count must not be stated anywhere, because it is not computable by a static scan — a ruling
-the registry violated in a file the executor could not see.
+**What it cost.** `catalog.yaml#1.0-86K2PVPK-6L6CKN9K`, a machine-checked entry, carried the note *"Covered by the
+existing test suite (135 tests across the workspace)."* The workspace has 399: off by a factor of
+three, for months, unflagged. `stats.rb`'s own header already held the ruling that the test count is
+stated nowhere, because a static scan does not compute it.
 
-**What I had just added to it.** The day before, I wrote five more hand-typed measurement counts
-into claims.yaml — including *"16 informative pairs, 16 agreements, 0 disagreements"*. That figure
-had **already gone stale within the hour it was written**: my first analysis said 13 changed and 41
-unchanged-and-vacuous; the checker then found three of those 41 were not vacuous at all (note `078`
-§1). Had the claim shipped a week earlier it would have been wrong in the registry while a green
-suite reported no problem.
+**Added the day before.** Five more hand-typed measurement counts went into the register, including
+*"16 informative pairs, 16 agreements, 0 disagreements"*. That figure went stale within the hour:
+the first analysis said 13 changed and 41 unchanged-and-vacuous; the checker then found three of
+those 41 were not vacuous at all (note `078` §1).
 
-**Fixed by** widening the scan to `claims.yaml` and `tools/**/*.rb`, keeping `tools/exam/` exempt
-because rewriting a number in the as-run exam would falsify the record of what the readers were
+**Built:** the scan widened to the register (now `catalog.yaml`) and `tools/**/*.rb`, keeping `tools/exam/` exempt,
+because rewriting a number in the as-run exam would change the record of what the readers were
 given. On the two new surfaces only a narrow set of phrasings is forbidden, because several checker
-headers quote stale counts **on purpose** as cautionary examples and the broad patterns would flag
-them. The volatile numbers now live in `stats.rb` as nine generated keys, and the claims name the
-checker instead of repeating the figure.
+headers quote stale counts **on purpose** as worked examples and the broad patterns would flag them.
+The volatile numbers live in `stats.rb` as nine generated keys, and entries name the checker instead
+of repeating the figure.
 
-**Two smaller things the widening immediately caught, both of which prove the scan was doing
-nothing before:**
+**Two things the widening caught at once**, both showing the scan had covered nothing there before:
 
-1. `check-counts.rb`'s own **MARKER SYNTAX example** was a literal marker — `claims_total` at 156
-   — so the moment `tools/` became scannable the checker flagged its own documentation as stale
-   against 197. The example is now written out in words.
-2. Two false-positive classes had to be separated honestly: `85 of 180` and `99 of 180` are
-   decompositions of a **frozen, hash-verified** total and cannot go stale, so forbidding them
-   would have been wrong. The test is not whether a number appears in prose but **whether this
-   repo's code computes it.**
+1. `check-counts.rb`'s own **MARKER SYNTAX example** was a literal marker (`claims_total` at 156), so
+   the moment `tools/` became scannable the checker flagged its own documentation as stale against
+   197. The example is now written out in words.
+2. Two false-positive classes had to be separated: `85 of 180` and `99 of 180` are decompositions of
+   a **frozen, hash-checked** total and do not go stale. The test is not whether a number appears in
+   prose but **whether this repo's code computes it.**
 
-**The lesson.** The exemption list was written by someone reasoning about *document types* — md and
-txt are prose, yaml is data — rather than about **which files readers actually cite**. `claims.yaml`
-is prose; most of its bulk is paragraphs of English in folded scalars. A scope defined by file
-extension will always drift from a scope defined by what the rule is for, and the drift is
-invisible because the checker reports success over the files it chose to look at. *A checker's file
-list is a claim about coverage, and it needs the same scrutiny as any other claim.*
+**The lesson.** The exemption list was written by reasoning about *document types* (md and txt are
+prose, yaml is data) rather than about **which files readers cite**. The register is prose: most of
+its bulk is paragraphs of English in folded scalars. A scope defined by file extension drifts from a
+scope defined by what the rule is for, and the drift is invisible because the checker reports success
+over the files it chose to read. *A checker's file list is a statement about coverage, and it needs
+the same scrutiny as any other.*

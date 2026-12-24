@@ -1,12 +1,17 @@
 {
   "orbit": 68,
+  "key": "1.0-JL77D6VD-N95PN9N6",
   "members": [
     "superpose_concentric(Curve,Curve)"
   ],
+  "member_keys": {
+    "superpose_concentric(Curve,Curve)": "1.24-67T578-L68NPX-CKPDDTCC-C7KD-VKPL-6L92P6"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-67T578-L68NPX-CKPDDTCC-C7KD"
+  ],
   "symmetry": "1",
   "curvature": "smooth",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "1",

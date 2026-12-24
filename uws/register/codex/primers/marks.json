@@ -3,46 +3,60 @@
   "title": "The mark factorisation",
   "teaches": "Z/6 = Z/3 x Z/2, both axes measured",
   "legend_on_sheet": true,
-  "status_on_face": true,
   "generated_not_traced": true,
-  "asserts": [
+  "entries": [
     {
-      "claim": "rotation-class-is-symmetry-order",
-      "status": "derived",
-      "statement": "The corpus's three rotation classes are the order of each mark's rotational symmetry group: infinite, 2, 1.",
-      "derivation": "Sampled each mark as a point set and rotated it; 6/6 agreement with the stated trichotomy. A sine is odd, so a half-turn returns it -- which is why Wave groups with Line.",
-      "finding": "F85"
+      "key": "1.0-6DPV992P-7TXK829L",
+      "produces": "The three rotation classes of the primitives are the orders of their rotational symmetry groups: Point and Circle infinite, Line and the two-lobe Wave 2, Angle and Curve 1.",
+      "construction": "Sampled each primitive as a point set and rotated it; 6/6 agreement with the three classes. A sine is odd, so a half-turn returns it -- which is why the Wave groups with the Line.",
+      "definitions": [
+        "1.0-D57VD8LT-NKCX67PP",
+        "1.0-VV88KNX5-VJXXDP7K",
+        "1.0-9LNV699V-7T55DDVX",
+        "1.0-V8KCK262-7X5265X8",
+        "1.0-JLVJ5VCL-JKP9NV78",
+        "1.0-76TX5PKJ-289XL8LV",
+        "1.0-VL7PNDC7-525V8KP6"
+      ],
+      "reading_notes": "F85"
     },
     {
-      "claim": "mark-polarity",
-      "status": "derived",
-      "statement": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
-      "derivation": "Largest discrete turning angle along each stroke; 6/6 against the corpus's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
-      "finding": "F88"
+      "key": "1.0-KJDK22D8-TV9XV8PT",
+      "produces": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
+      "construction": "Largest discrete turning angle along each stroke; 6/6 against the sheet set's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
+      "definitions": [
+        "1.0-D57VD8LT-NKCX67PP",
+        "1.0-VV88KNX5-VJXXDP7K",
+        "1.0-9LNV699V-7T55DDVX",
+        "1.0-V8KCK262-7X5265X8",
+        "1.0-JLVJ5VCL-JKP9NV78",
+        "1.0-76TX5PKJ-289XL8LV"
+      ],
+      "reading_notes": "F88"
     },
     {
-      "claim": "marks-factor-3x2",
-      "status": "derived",
-      "statement": "The six marks are 3 symmetry classes x 2 curvature classes, every cell filled once; Z/6 = Z/3 x Z/2.",
-      "derivation": "Both factors are now derived: symmetry order (F85) and curvature class (F88). Crossing them is a bijection, 6/6.",
-      "finding": "F84"
+      "key": "1.0-2D75VXV8-PVVD2V92",
+      "produces": "The six primitives are 3 symmetry classes x 2 curvature classes, every cell filled once; Z/6 = Z/3 x Z/2.",
+      "construction": "Both factors are constructed: symmetry order (1.0-6DPV992P-7TXK829L) and curvature class (1.0-KJDK22D8-TV9XV8PT). Crossing them is a bijection, 6/6.",
+      "reading_notes": "F84; F85, F88"
     },
     {
-      "claim": "six-marks-are-complete",
-      "status": "derived",
-      "statement": "The six marks are complete WITH RESPECT TO SYMMETRY ORDER: every order the corpus uses is either a mark's own or is produced by composition.",
-      "derivation": "Iterated superposition-with-rotation reaches every C_n, verified by construction for n=2..8 from the C1 Angle alone. Triangle (C3) and the hexagram (C6) are therefore produced, not posited. Closure was also tested and does NOT reach C3 -- a chevron closes to an isoceles triangle, which is C1.",
-      "scope": "Covers symmetry order only. Does NOT establish that every figure the corpus draws is reachable -- matching an order is weaker than being the same figure. Two figures are now known unreachable, for two different reasons: the Spiral wants scaling (spiral-requires-scaling) and the teardrop wants a curved join (teardrop-reachability, F123). Neither wants a seventh mark.",
-      "finding": "F91"
+      "key": "1.0-7PJKP9CD-P76T56NL",
+      "produces": "The six primitives are complete WITH RESPECT TO SYMMETRY ORDER: every order the sheet set uses is either a mark's own or is produced by composition.",
+      "construction": "Iterated superposition-with-rotation reaches every C_n, checked by construction for n=2..8 from the C1 Angle alone. Triangle (C3) and the six-pointed star (C6) are therefore produced, not posited. Closure was also tested and does NOT reach C3 -- a chevron closes to an isoceles triangle, which is C1.",
+      "definitions": [
+        "1.0-9LNV699V-7T55DDVX"
+      ],
+      "holds_for": "Covers symmetry order only. It does NOT establish that every figure the sheet set draws is reached -- matching an order is weaker than being the same figure. Two figures are not yet reached, for two different reasons: the Spiral wants scaling (1.0-22P7XXPK-TJXTK7LN) and the teardrop wants a curved join (1.0-KX8682X2-D6D9XPXN). Neither wants a seventh mark.",
+      "reading_notes": "F91; F86, F96, F123"
     }
   ],
-  "carries_undetermined": [
+  "rests_on": [
     {
-      "claim": "spiral-requires-scaling",
-      "status": "measured",
-      "statement": "The Spiral is not reachable by any attested operator, and the reason is not a missing scale parameter: it needs MODULATION -- varying a parameter along a mark's own extent -- which is a different operator family from placement.",
-      "scope": "Measured over the 186 enumerated depth-2 combinations, not proved for all compositions. Margin is 0.111 and the nearest case is a near-degenerate stroke. TWO EARLIER INVARIANTS FAILED and are kept on the record: curvature-per-sample (spiral measured 0.95, flat, indistinguishable from a circle) and radial monotonicity (0.967 vs 0.927, contaminated by component stacking order).",
-      "finding": "F95 -> F98"
+      "key": "1.0-22P7XXPK-TJXTK7LN",
+      "measured": "The Spiral is not yet reached by any attested operator, and the reason is not a missing scale parameter: it needs MODULATION -- varying a parameter along a mark's own extent -- which is a different operator family from placement.",
+      "holds_for": "Measured over the 186 enumerated depth-2 combinations, not proved for all compositions. Margin is 0.111 and the nearest case is a near-degenerate stroke. TWO EARLIER INVARIANTS MISSED and are kept on the record: curvature-per-sample (spiral measured 0.95, flat, indistinguishable from a circle) and radial monotonicity (0.967 vs 0.927, contaminated by component stacking order).",
+      "reading_notes": "F95 -> F98"
     }
   ],
   "marks": [
@@ -51,20 +65,35 @@
       "symmetry_order": "inf",
       "curvature_class": "singular",
       "rotation_class": "invariant",
-      "asserts": [
+      "entries": [
         {
-          "claim": "rotation-class-is-symmetry-order",
-          "status": "derived",
-          "statement": "The corpus's three rotation classes are the order of each mark's rotational symmetry group: infinite, 2, 1.",
-          "derivation": "Sampled each mark as a point set and rotated it; 6/6 agreement with the stated trichotomy. A sine is odd, so a half-turn returns it -- which is why Wave groups with Line.",
-          "finding": "F85"
+          "key": "1.0-6DPV992P-7TXK829L",
+          "produces": "The three rotation classes of the primitives are the orders of their rotational symmetry groups: Point and Circle infinite, Line and the two-lobe Wave 2, Angle and Curve 1.",
+          "construction": "Sampled each primitive as a point set and rotated it; 6/6 agreement with the three classes. A sine is odd, so a half-turn returns it -- which is why the Wave groups with the Line.",
+          "definitions": [
+            "1.0-D57VD8LT-NKCX67PP",
+            "1.0-VV88KNX5-VJXXDP7K",
+            "1.0-9LNV699V-7T55DDVX",
+            "1.0-V8KCK262-7X5265X8",
+            "1.0-JLVJ5VCL-JKP9NV78",
+            "1.0-76TX5PKJ-289XL8LV",
+            "1.0-VL7PNDC7-525V8KP6"
+          ],
+          "reading_notes": "F85"
         },
         {
-          "claim": "mark-polarity",
-          "status": "derived",
-          "statement": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
-          "derivation": "Largest discrete turning angle along each stroke; 6/6 against the corpus's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
-          "finding": "F88"
+          "key": "1.0-KJDK22D8-TV9XV8PT",
+          "produces": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
+          "construction": "Largest discrete turning angle along each stroke; 6/6 against the sheet set's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
+          "definitions": [
+            "1.0-D57VD8LT-NKCX67PP",
+            "1.0-VV88KNX5-VJXXDP7K",
+            "1.0-9LNV699V-7T55DDVX",
+            "1.0-V8KCK262-7X5265X8",
+            "1.0-JLVJ5VCL-JKP9NV78",
+            "1.0-76TX5PKJ-289XL8LV"
+          ],
+          "reading_notes": "F88"
         }
       ]
     },
@@ -73,20 +102,35 @@
       "symmetry_order": "2",
       "curvature_class": "singular",
       "rotation_class": "orientation-bearing",
-      "asserts": [
+      "entries": [
         {
-          "claim": "rotation-class-is-symmetry-order",
-          "status": "derived",
-          "statement": "The corpus's three rotation classes are the order of each mark's rotational symmetry group: infinite, 2, 1.",
-          "derivation": "Sampled each mark as a point set and rotated it; 6/6 agreement with the stated trichotomy. A sine is odd, so a half-turn returns it -- which is why Wave groups with Line.",
-          "finding": "F85"
+          "key": "1.0-6DPV992P-7TXK829L",
+          "produces": "The three rotation classes of the primitives are the orders of their rotational symmetry groups: Point and Circle infinite, Line and the two-lobe Wave 2, Angle and Curve 1.",
+          "construction": "Sampled each primitive as a point set and rotated it; 6/6 agreement with the three classes. A sine is odd, so a half-turn returns it -- which is why the Wave groups with the Line.",
+          "definitions": [
+            "1.0-D57VD8LT-NKCX67PP",
+            "1.0-VV88KNX5-VJXXDP7K",
+            "1.0-9LNV699V-7T55DDVX",
+            "1.0-V8KCK262-7X5265X8",
+            "1.0-JLVJ5VCL-JKP9NV78",
+            "1.0-76TX5PKJ-289XL8LV",
+            "1.0-VL7PNDC7-525V8KP6"
+          ],
+          "reading_notes": "F85"
         },
         {
-          "claim": "mark-polarity",
-          "status": "derived",
-          "statement": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
-          "derivation": "Largest discrete turning angle along each stroke; 6/6 against the corpus's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
-          "finding": "F88"
+          "key": "1.0-KJDK22D8-TV9XV8PT",
+          "produces": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
+          "construction": "Largest discrete turning angle along each stroke; 6/6 against the sheet set's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
+          "definitions": [
+            "1.0-D57VD8LT-NKCX67PP",
+            "1.0-VV88KNX5-VJXXDP7K",
+            "1.0-9LNV699V-7T55DDVX",
+            "1.0-V8KCK262-7X5265X8",
+            "1.0-JLVJ5VCL-JKP9NV78",
+            "1.0-76TX5PKJ-289XL8LV"
+          ],
+          "reading_notes": "F88"
         }
       ]
     },
@@ -95,20 +139,35 @@
       "symmetry_order": "1",
       "curvature_class": "singular",
       "rotation_class": "modulating",
-      "asserts": [
+      "entries": [
         {
-          "claim": "rotation-class-is-symmetry-order",
-          "status": "derived",
-          "statement": "The corpus's three rotation classes are the order of each mark's rotational symmetry group: infinite, 2, 1.",
-          "derivation": "Sampled each mark as a point set and rotated it; 6/6 agreement with the stated trichotomy. A sine is odd, so a half-turn returns it -- which is why Wave groups with Line.",
-          "finding": "F85"
+          "key": "1.0-6DPV992P-7TXK829L",
+          "produces": "The three rotation classes of the primitives are the orders of their rotational symmetry groups: Point and Circle infinite, Line and the two-lobe Wave 2, Angle and Curve 1.",
+          "construction": "Sampled each primitive as a point set and rotated it; 6/6 agreement with the three classes. A sine is odd, so a half-turn returns it -- which is why the Wave groups with the Line.",
+          "definitions": [
+            "1.0-D57VD8LT-NKCX67PP",
+            "1.0-VV88KNX5-VJXXDP7K",
+            "1.0-9LNV699V-7T55DDVX",
+            "1.0-V8KCK262-7X5265X8",
+            "1.0-JLVJ5VCL-JKP9NV78",
+            "1.0-76TX5PKJ-289XL8LV",
+            "1.0-VL7PNDC7-525V8KP6"
+          ],
+          "reading_notes": "F85"
         },
         {
-          "claim": "mark-polarity",
-          "status": "derived",
-          "statement": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
-          "derivation": "Largest discrete turning angle along each stroke; 6/6 against the corpus's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
-          "finding": "F88"
+          "key": "1.0-KJDK22D8-TV9XV8PT",
+          "produces": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
+          "construction": "Largest discrete turning angle along each stroke; 6/6 against the sheet set's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
+          "definitions": [
+            "1.0-D57VD8LT-NKCX67PP",
+            "1.0-VV88KNX5-VJXXDP7K",
+            "1.0-9LNV699V-7T55DDVX",
+            "1.0-V8KCK262-7X5265X8",
+            "1.0-JLVJ5VCL-JKP9NV78",
+            "1.0-76TX5PKJ-289XL8LV"
+          ],
+          "reading_notes": "F88"
         }
       ]
     },
@@ -117,20 +176,35 @@
       "symmetry_order": "1",
       "curvature_class": "smooth",
       "rotation_class": "modulating",
-      "asserts": [
+      "entries": [
         {
-          "claim": "rotation-class-is-symmetry-order",
-          "status": "derived",
-          "statement": "The corpus's three rotation classes are the order of each mark's rotational symmetry group: infinite, 2, 1.",
-          "derivation": "Sampled each mark as a point set and rotated it; 6/6 agreement with the stated trichotomy. A sine is odd, so a half-turn returns it -- which is why Wave groups with Line.",
-          "finding": "F85"
+          "key": "1.0-6DPV992P-7TXK829L",
+          "produces": "The three rotation classes of the primitives are the orders of their rotational symmetry groups: Point and Circle infinite, Line and the two-lobe Wave 2, Angle and Curve 1.",
+          "construction": "Sampled each primitive as a point set and rotated it; 6/6 agreement with the three classes. A sine is odd, so a half-turn returns it -- which is why the Wave groups with the Line.",
+          "definitions": [
+            "1.0-D57VD8LT-NKCX67PP",
+            "1.0-VV88KNX5-VJXXDP7K",
+            "1.0-9LNV699V-7T55DDVX",
+            "1.0-V8KCK262-7X5265X8",
+            "1.0-JLVJ5VCL-JKP9NV78",
+            "1.0-76TX5PKJ-289XL8LV",
+            "1.0-VL7PNDC7-525V8KP6"
+          ],
+          "reading_notes": "F85"
         },
         {
-          "claim": "mark-polarity",
-          "status": "derived",
-          "statement": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
-          "derivation": "Largest discrete turning angle along each stroke; 6/6 against the corpus's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
-          "finding": "F88"
+          "key": "1.0-KJDK22D8-TV9XV8PT",
+          "produces": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
+          "construction": "Largest discrete turning angle along each stroke; 6/6 against the sheet set's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
+          "definitions": [
+            "1.0-D57VD8LT-NKCX67PP",
+            "1.0-VV88KNX5-VJXXDP7K",
+            "1.0-9LNV699V-7T55DDVX",
+            "1.0-V8KCK262-7X5265X8",
+            "1.0-JLVJ5VCL-JKP9NV78",
+            "1.0-76TX5PKJ-289XL8LV"
+          ],
+          "reading_notes": "F88"
         }
       ]
     },
@@ -139,20 +213,35 @@
       "symmetry_order": "2",
       "curvature_class": "smooth",
       "rotation_class": "orientation-bearing",
-      "asserts": [
+      "entries": [
         {
-          "claim": "rotation-class-is-symmetry-order",
-          "status": "derived",
-          "statement": "The corpus's three rotation classes are the order of each mark's rotational symmetry group: infinite, 2, 1.",
-          "derivation": "Sampled each mark as a point set and rotated it; 6/6 agreement with the stated trichotomy. A sine is odd, so a half-turn returns it -- which is why Wave groups with Line.",
-          "finding": "F85"
+          "key": "1.0-6DPV992P-7TXK829L",
+          "produces": "The three rotation classes of the primitives are the orders of their rotational symmetry groups: Point and Circle infinite, Line and the two-lobe Wave 2, Angle and Curve 1.",
+          "construction": "Sampled each primitive as a point set and rotated it; 6/6 agreement with the three classes. A sine is odd, so a half-turn returns it -- which is why the Wave groups with the Line.",
+          "definitions": [
+            "1.0-D57VD8LT-NKCX67PP",
+            "1.0-VV88KNX5-VJXXDP7K",
+            "1.0-9LNV699V-7T55DDVX",
+            "1.0-V8KCK262-7X5265X8",
+            "1.0-JLVJ5VCL-JKP9NV78",
+            "1.0-76TX5PKJ-289XL8LV",
+            "1.0-VL7PNDC7-525V8KP6"
+          ],
+          "reading_notes": "F85"
         },
         {
-          "claim": "mark-polarity",
-          "status": "derived",
-          "statement": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
-          "derivation": "Largest discrete turning angle along each stroke; 6/6 against the corpus's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
-          "finding": "F88"
+          "key": "1.0-KJDK22D8-TV9XV8PT",
+          "produces": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
+          "construction": "Largest discrete turning angle along each stroke; 6/6 against the sheet set's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
+          "definitions": [
+            "1.0-D57VD8LT-NKCX67PP",
+            "1.0-VV88KNX5-VJXXDP7K",
+            "1.0-9LNV699V-7T55DDVX",
+            "1.0-V8KCK262-7X5265X8",
+            "1.0-JLVJ5VCL-JKP9NV78",
+            "1.0-76TX5PKJ-289XL8LV"
+          ],
+          "reading_notes": "F88"
         }
       ]
     },
@@ -161,20 +250,35 @@
       "symmetry_order": "inf",
       "curvature_class": "smooth",
       "rotation_class": "invariant",
-      "asserts": [
+      "entries": [
         {
-          "claim": "rotation-class-is-symmetry-order",
-          "status": "derived",
-          "statement": "The corpus's three rotation classes are the order of each mark's rotational symmetry group: infinite, 2, 1.",
-          "derivation": "Sampled each mark as a point set and rotated it; 6/6 agreement with the stated trichotomy. A sine is odd, so a half-turn returns it -- which is why Wave groups with Line.",
-          "finding": "F85"
+          "key": "1.0-6DPV992P-7TXK829L",
+          "produces": "The three rotation classes of the primitives are the orders of their rotational symmetry groups: Point and Circle infinite, Line and the two-lobe Wave 2, Angle and Curve 1.",
+          "construction": "Sampled each primitive as a point set and rotated it; 6/6 agreement with the three classes. A sine is odd, so a half-turn returns it -- which is why the Wave groups with the Line.",
+          "definitions": [
+            "1.0-D57VD8LT-NKCX67PP",
+            "1.0-VV88KNX5-VJXXDP7K",
+            "1.0-9LNV699V-7T55DDVX",
+            "1.0-V8KCK262-7X5265X8",
+            "1.0-JLVJ5VCL-JKP9NV78",
+            "1.0-76TX5PKJ-289XL8LV",
+            "1.0-VL7PNDC7-525V8KP6"
+          ],
+          "reading_notes": "F85"
         },
         {
-          "claim": "mark-polarity",
-          "status": "derived",
-          "statement": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
-          "derivation": "Largest discrete turning angle along each stroke; 6/6 against the corpus's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
-          "finding": "F88"
+          "key": "1.0-KJDK22D8-TV9XV8PT",
+          "produces": "The mark polarity axis is curvature class: zero or singular curvature vs smooth non-zero curvature.",
+          "construction": "Largest discrete turning angle along each stroke; 6/6 against the sheet set's stated split. Point 0 (0-dim), Line 0 (straight), Angle 33.7 (corner), Curve/Wave/Circle 0.75-8.5 (smooth). This is the `singularity` shape axis of notes 022-026.",
+          "definitions": [
+            "1.0-D57VD8LT-NKCX67PP",
+            "1.0-VV88KNX5-VJXXDP7K",
+            "1.0-9LNV699V-7T55DDVX",
+            "1.0-V8KCK262-7X5265X8",
+            "1.0-JLVJ5VCL-JKP9NV78",
+            "1.0-76TX5PKJ-289XL8LV"
+          ],
+          "reading_notes": "F88"
         }
       ]
     }
@@ -183,7 +287,7 @@
     "how": "Re-derive this bundle from source.",
     "commands": [
       "python3 tools/verify_symbology_grammar.py    # 12/12 off the sheets",
-      "python3 tools/symbology_glyph.py --check     # glyphs read back as their rule",
+      "python3 tools/symbology_glyph.py --check # figures read back as their rule",
       "python3 tools/symbol_combinations.py --closure"
     ]
   }

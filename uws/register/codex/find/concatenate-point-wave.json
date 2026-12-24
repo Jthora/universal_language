@@ -1,5 +1,6 @@
 {
   "orbit": 14,
+  "key": "1.0-7C6K59TK-6D588652",
   "members": [
     "superpose_concentric(Point,Wave)",
     "superpose_concentric(Wave,Point)",
@@ -11,10 +12,24 @@
     "nest(Point,Wave)",
     "nest(Wave,Point)"
   ],
+  "member_keys": {
+    "superpose_concentric(Point,Wave)": "1.24-7257KX-6PDDTC-TTTDVD6V-5NNL-77D8-K59VDD",
+    "superpose_concentric(Wave,Point)": "1.24-7257KX-6PDDTC-TTTDVD6V-5NNL-77D8-K59VDD",
+    "superpose_concentric(Wave,Wave)": "1.24-67T578-X7DNJP-T5TLKLV6-8872-2VKK-99667V",
+    "cross(Point,Wave)": "1.24-7257KX-6PDDTC-TTTDVD6V-5NNL-77D8-962DKD",
+    "cross(Wave,Point)": "1.24-7257KX-6PDDTC-TTTDVD6V-5NNL-77D8-K59VDD",
+    "concatenate(Point,Wave)": "1.24-7257KX-6PDDTC-DCJT6NDL-2PDC-8D8L-KVC75C",
+    "concatenate(Wave,Point)": "1.24-7257KX-6PDDTC-DCJT6NDL-2PDC-8D8L-P78XLT",
+    "nest(Point,Wave)": "1.24-7257KX-6PDDTC-TTTDVD6V-5NNL-77D8-K59VDD",
+    "nest(Wave,Point)": "1.24-7257KX-6PDDTC-TTTDVD6V-5NNL-77D8-K59VDD"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-67T578-X7DNJP-T5TLKLV6-8872",
+    "1.24-7257KX-6PDDTC-DCJT6NDL-2PDC",
+    "1.24-7257KX-6PDDTC-TTTDVD6V-5NNL"
+  ],
   "symmetry": "2",
   "curvature": "smooth",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 1,
   "mirror_axes": "0",

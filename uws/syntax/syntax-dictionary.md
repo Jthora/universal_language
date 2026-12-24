@@ -1,34 +1,49 @@
 # Universal Syntax Dictionary
 
-> The complete ruleset for valid constructions in Universal Language.  
-> Syntax IS geometric construction. Grammar rules ARE axioms.  
-> Every valid sentence is a valid geometric figure. Every invalid sentence is a geometric impossibility.
+> The ruleset for constructions in Universal Language.
+> Syntax IS geometric construction. Grammar rules ARE axioms.
+> Every well-formed sentence is a geometric figure, and a sentence that breaks an axiom shows it as
+> a geometric fact anyone can check.
+>
+> Frame: [the ontology](../../ONTOLOGY.md). Every drawing is in the space by construction (Writing
+> System §1). Well-formedness picks out the constructions that read as sentences of Σ_UL.
 
 ### How This Document Relates to Its Siblings
 
 | If you need... | Consult | Why |
 |----------------|---------|-----|
-| What the atomic symbols look like | **Symbology** (symbology/symbol-map.md) | Symbology defines the pieces; Syntax defines how they combine |
-| Why meanings emerge from combinations | **Grammar** (grammar-book.md) | Grammar explains the semantic theory; Syntax provides the mechanical rules |
-| Whether a construction is canonical | **Lexicon** (lexicon/lexicon.md) | Lexicon catalogs distinguished results of applying these rules |
-| Synonyms under transformation | **Thesaurus** (thesaurus/thesaurus.md) | Thesaurus maps equivalence classes between valid constructions |
+| What the primitives look like | **Symbology** (symbology/symbol-map.md) | Symbology defines the pieces; Syntax defines how they combine |
+| What a symbol's symmetry lets it carry | **Grammar** (grammar-book.md) | Grammar reads symmetry and relationship; Syntax provides the mechanical rules |
+| Records of distinguished constructions | **Lexicon** (lexicon/lexicon.md) | The Lexicon writes out what these rules produce at distinguished inputs |
+| Neighbours under transformation | **Thesaurus** (thesaurus/thesaurus.md) | The Thesaurus maps categories of well-formed constructions |
 | Practical writing and reading procedures | **Writer's Companion** (writing-system/writers-companion.md) | Step-by-step pen-and-paper guidance |
-| Full visual composition algebra | **Glyph Composition** (composition/glyph-composition.md) | Extends binary operations to ternary, radial, fractal; formalizes 5 spatial relationships |
+| Full visual composition algebra | **Composition** (composition/glyph-composition.md) | Extends binary operations to ternary, radial, fractal; formalizes the region standings |
 
-> **Note on two classification systems:** This document classifies expressions algebraically by **sort** (Entity, Relation, Modifier, Assertion) from Σ_UL. Grammar classifies symbols linguistically by **symmetry group** (determining parts of speech). These are complementary: the same symbol (e.g., →) is both a Relation (sort, algebraic role) and a Verb (part of speech, linguistic role due to low rotational symmetry). Sort determines what algebraic operations apply; symmetry determines how the symbol behaves linguistically.
+> **Two classifications side by side.** This document classifies expressions algebraically by
+> **sort** (Entity, Relation, Modifier, Assertion) from Σ_UL. Grammar classifies symbols by
+> **symmetry group**. They work together: the arrow → fills a Relation slot (its sort, the
+> operations it can enter) and has no rotational symmetry (so a turn changes it, and it carries
+> direction). Sort determines which algebraic operations apply; symmetry determines which turns and
+> mirrors carry information on the symbol.
 
-> **Geometric vs. Algebraic Representation:** Some geometric features (like enclosure boundary shapes: triangle vs. hexagon) are geometric-only properties that enter Σ_UL indirectly through the modifier sort (via `abstract(e) → m`). See Lexicon §0.8 for the full G ≠ Σ_UL distinction.
+> **Geometric and algebraic representation.** Some geometric features, such as an enclosure's
+> boundary shape (triangle or hexagon), are geometric properties that enter Σ_UL indirectly,
+> through the modifier sort (via `abstract(e) → m`). See Lexicon §0.8 for the full G ≠ Σ_UL
+> distinction.
 
 ---
 
 ## I. FIRST PRINCIPLES
 
 ### The Syntactic Axiom
-**Syntax is the set of rules governing valid constructions.** In geometry, axioms govern valid constructions. Therefore:
+**Syntax is the set of rules governing valid constructions.** In geometry, axioms govern valid
+constructions. Therefore:
 
 > **Geometric axioms ARE the grammatical rules of Universal Language.**
 
-A "sentence" in UL is a geometric figure within a frame. A "valid sentence" is a figure that obeys the construction axioms. An "invalid sentence" is a figure that violates them — and a geometric violation is objectively detectable, not a matter of convention.
+A "sentence" in UL is a geometric figure within a frame. A "valid sentence" is a figure that
+obeys the construction axioms. A figure that breaks one shows the break as a geometric fact,
+which anyone anywhere can check without agreeing on anything first.
 
 ---
 
@@ -40,12 +55,13 @@ A "sentence" in UL is a geometric figure within a frame. A "valid sentence" is a
 **Syntactic rule:** Any two entities can be related.
 
 ```
-VALID:   •───•     (any two things can be connected)
-VALID:   •───•───•  (any chain of connections)
-VALID:   △───○     (any two concept-types can be connected)
+VALID:   •───•      (any two points can be joined)
+VALID:   •───•───•  (any chain of joins)
+VALID:   △───○      (any two enclosures can be joined)
 ```
 
-**What this forbids:** Nothing. Any two symbols may be connected. There are no "syntactically incompatible" entities. This is the maximum-freedom postulate.
+**What this allows:** every pair. Any two symbols may be connected; no pair of entities is
+syntactically incompatible. This is the postulate of greatest freedom.
 
 ### Axiom 2: Extensibility
 > *"A finite straight line can be extended continuously in a straight line."* — Euclid, Postulate 2
@@ -57,58 +73,73 @@ VALID:   •──•  →  •──•──•  →  •──•──•─
          (extend any connection)
 
 VALID:   △{•}──○{•}  →  △{•}──□{──}──○{•}
-         (insert mediating structure into any relation)
+         (insert a mediating structure into any relation)
 ```
 
-**What this means:** There is no "maximum sentence length." Every construction can be extended with additional structure. UL has no upper bound on complexity.
+**What this means:** there is no greatest sentence length. Every construction can be extended
+with further structure, so complexity has no upper bound.
 
 ### Axiom 3: Scope Freedom
 > *"A circle can be described with any center and any radius."* — Euclid, Postulate 3
 
-**Syntactic rule:** Any concept can be defined with any scope. Definitions can be as broad or narrow as needed.
+**Syntactic rule:** An enclosure can be drawn at any scope, as broad or as narrow as needed.
 
 ```
-VALID:   ○{•}           (concept containing one thing — very narrow)
-VALID:   ○{•,•,•,...}    (concept containing many things — broad)
-VALID:   ○{○{○{•}}}     (nested concepts — multi-level scope)
+VALID:   ○{•}           (an enclosure holding one point: narrow)
+VALID:   ○{•,•,•,...}   (an enclosure holding many: broad)
+VALID:   ○{○{○{•}}}     (nested enclosures: several levels of scope)
 ```
 
-**What this means:** There is no fixed "granularity" of concepts. You can define concepts at any level of specificity. A single symbol can encompass a universe or a quark.
+**What this means:** there is no fixed granularity. A single enclosure can be drawn at any scale
+and hold anything from one point to a whole page.
 
 ### Axiom 4: Orthogonal Consistency
 > *"All right angles are equal to one another."* — Euclid, Postulate 4
 
-**Syntactic rule:** Independence is a universal, consistent operation. When two relations are orthogonal (∠90°), their independence is absolute — not context-dependent.
+**Syntactic rule:** Orthogonality is one and the same everywhere. When two relations meet at ∠90°,
+the zero projection of one on the other holds in every context.
 
 ```
 PROPERTY:  If A ⊥ B (A orthogonal to B), then A ⊥ B everywhere.
-           Independence does not depend on where you measure it.
+           Orthogonality does not depend on where it is measured.
 ```
 
-**What this means:** The quality markers are consistent across all contexts. If two concepts are independent in one construction, they are independent in every construction. This prevents the syntactic ambiguity of natural languages where "independent" might mean different things in different sentences.
+**What this means:** the angle markers read the same in every construction. Two relations
+orthogonal in one construction are orthogonal in every construction.
 
 ### Axiom 5: Unique Parallelism
 > *"Through a point not on a line, exactly one parallel line can be drawn."* — Euclid, Postulate 5
 
-**Syntactic rule:** For any statement and any external concept, exactly one non-intersecting analog exists.
+**Syntactic rule:** For any statement and any external point, exactly one non-intersecting analog
+exists.
 
 ```
 PROPERTY:  Given statement S and point P not in S,
            there exists exactly ONE relation through P
-           that is parallel to (never contradicts) S.
+           that is parallel to (never meets) S.
 ```
 
-**What this means:** Every meaning has exactly one "structural analog" — a parallel meaning that never contradicts the original. This is the basis for **analogy** in UL: parallel lines = parallel meanings. The parallel postulate guarantees that analogy is unique (not many-to-many) in Euclidean meaning-space.
+**What this produces:** each statement has exactly one structural parallel through a given point.
+This is the basis for **analogy** in UL: parallel runs give parallel statements, and in the
+Euclidean plane the parallel through a point is unique.
 
-**⚠ Caveat — The Euclidean Assumption:** The claim that analogy is unique (exactly one structural parallel per meaning) is a consequence of adopting Euclidean geometry. Empirical evidence suggests this may be wrong for global meaning-space: a single concept like "love" admits multiple non-intersecting structural analogs from a single external domain (chemical bonding, gravitational attraction, economic exchange, symbiosis, harmonic resonance). This pattern is characteristic of **hyperbolic** geometry (infinitely many parallels), not Euclidean (exactly one). Most core UL theorems (Unique Grounding, Free Algebra, Polysemy-Holonomy) are geometry-independent and survive under non-Euclidean alternatives. The Euclidean plane should be understood as a **local simplification**, not a claim about global meaning-space geometry. See
-
-**Note:** Non-Euclidean extensions (hyperbolic, elliptic) modify this axiom and would produce meaning-spaces with different analogy properties. This is an active research direction — not merely open, but motivated by the evidence above.
+**The parallel postulate as a setting.** In hyperbolic geometry infinitely many parallels pass
+through P, and in elliptic geometry none do; under those axioms one statement would have many
+structural analogs, or none. Natural-language usage shows one term with several
+non-intersecting structural analogs from a single external domain (chemical bonding,
+gravitational attraction, economic exchange, symbiosis, harmonic resonance): the many-parallel
+pattern of hyperbolic geometry. The Euclidean plane may then be the local form of a meaning-space
+whose global geometry is non-Euclidean. The Free Algebra and Polysemy-Holonomy results do not use
+the parallel postulate and hold under the non-Euclidean alternatives. Building the hyperbolic and
+elliptic versions of this axiom is the next construction here (SYNTHESIS, Path 1).
 
 ---
 
-## III. THE 16 SYNTACTIC OPERATIONS (From Σ_UL⁺ + Extensions)
+## III. THE SYNTACTIC OPERATIONS (Σ_UL⁺ and its defined patterns)
 
-Each operation has a **type signature** (what goes in, what comes out) and a **geometric realization** (how it looks).
+Each operation has a **type signature** (what goes in, what comes out) and a **geometric
+realization** (how it looks). Σ_UL⁺ has the thirteen operations of §3.1 to §3.13; §3.14 adds three
+defined patterns built from them, so the reference table in §VIII has sixteen rows.
 
 ### 3.1 predicate: e × r × e → a
 **"Combine subject, relation, and object into a complete statement."**
@@ -120,69 +151,69 @@ OUTPUT: Assertion (complete sentence)
 GEOMETRIC REALIZATION:
   ┌─────────────────────────────┐
   │                             │
-  │   [E₁] ──r──→ [E₂]        │
+  │   [E₁] ──r──→ [E₂]          │
   │                             │
   └─────────────────────────────┘
 
   Place E₁ and E₂ in a sentence frame,
   connected by directed relation r.
-  The frame encloses a complete thought.
+  The frame encloses a complete statement.
 ```
 
 **Examples:**
 ```
-  ┌───────────────┐
-  │  • ──→ •      │   "Something acts on something"
-  └───────────────┘
+  (a) ┌───────────────┐
+      │  • ──→ •      │
+      └───────────────┘
 
-  ┌───────────────┐
-  │  △ ──∠60°──○  │   "A fundamental thing harmonizes with a universal thing"
-  └───────────────┘
+  (b) ┌───────────────┐
+      │  △ ──∠60°──○  │
+      └───────────────┘
 
-  ┌───────────────┐
-  │  ⬠ ──→ □     │   "A living thing acts on a structured thing"
-  └───────────────┘
+  (c) ┌───────────────┐
+      │  ⬠ ──→ □      │
+      └───────────────┘
 ```
 
 ### 3.2 modify_entity: m × e → e
-**"Apply a quality/transformation to an entity."**
+**"Apply a transformation to an entity."**
 
 ```
 INPUT:  Modifier, Entity
 OUTPUT: Modified Entity
 
 GEOMETRIC REALIZATION:
-  Apply geometric transformation to entity-glyph.
-  - Scaling: changes emphasis/magnitude
-  - Rotation: changes perspective
-  - Projection: changes abstraction level
+  Apply a geometric transformation to the entity's construction.
+  - Scaling: a ratio against the default size
+  - Rotation: a turned copy
+  - Projection: a change of the level of description
 ```
 
 **Examples:**
 ```
-  Scale(2×, •) = •⁺       "the significant thing" (emphasized existence)
-  Scale(½×, □) = □⁻       "a minor structure" (diminished structure)
-  Rotate(90°, △) = △₉₀    "the fundamental, from a perpendicular view"
+  Scale(2×, •) = •⁺       (the point scaled up)
+  Scale(½×, □) = □⁻       (the square scaled down)
+  Rotate(90°, △) = △₉₀    (the triangle turned a quarter)
 ```
 
 ### 3.3 modify_relation: m × r → r
-**"Apply a quality/transformation to a relation."**
+**"Apply a transformation to a relation."**
 
 ```
 INPUT:  Modifier, Relation
 OUTPUT: Modified Relation
 
 GEOMETRIC REALIZATION:
-  - Scaling: changes intensity of relation
-  - Rotation: changes character
-  - Reflection: reverses valence
+  - Scaling: changes the intensity of the relation (stroke weight)
+  - Rotation: changes its character (its angle)
+  - Reflection: reverses its valence (its direction)
 ```
 
 **Examples:**
 ```
-  Scale(2×, →) = ═→       "strong action" (intensified relation)
-  Scale(½×, →) = ╌→       "weak action" (attenuated relation)
-  Rotate(θ, →) = →_θ      "action with quality θ"
+  Scale(2×, →) = ═→       (the run doubled)
+  Scale(½×, →) = ╌→       (the run broken)
+  Rotate(θ, →) = →_θ      (the run at angle θ)
 ```
 
 ### 3.4 negate: a → a
@@ -194,23 +225,23 @@ OUTPUT: Negated Assertion
 
 GEOMETRIC REALIZATION:
   Flip the frame boundary from solid to dashed (or dashed to solid).
-  Content is unchanged — only the assertional status flips.
-  
+  Content is unchanged; only the assertional sign flips.
+
   ASSERTION:                   NEGATION:
-  ┌───────────────┐              ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐
-  │  △ ──→ ○      │              ╎  △ ──→ ○      ╎
-  └───────────────┘              └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘
-  "fundamental acts              "NOT: fundamental
-   on universal"                  acts on universal"
+  ┌───────────────┐            ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐
+  │  △ ──→ ○      │            ╎  △ ──→ ○      ╎
+  └───────────────┘            └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘
 ```
 
-> **Design note:** The previous definition used reflection of content through a vertical axis. This was incorrect — reflection produces the *converse* (subject-object swap), not logical *negation* (truth-value flip). The converse is derivable from `predicate` + `invert`. See
+> **Negation and the converse.** Reflecting the content through a vertical axis swaps subject and
+> object: that is the *converse*, written with `predicate` and `invert`. Negation flips the truth
+> value, and its realization is the boundary flip.
 
 **Properties:**
-- negate(negate(a)) = a (double boundary flip = identity) ✓
-- negate is total (every assertion can be negated) ✓
-- conjoin(a, negate(a)) = ⊥ (same content, both asserted and denied = contradiction) ✓
-- disjoin(a, negate(a)) = ⊤ (content is either asserted or denied = tautology) ✓
+- negate(negate(a)) = a (a double boundary flip is the identity)
+- negate is total (every assertion can be negated)
+- conjoin(a, negate(a)) = ⊥ (the same content both asserted and denied is a contradiction)
+- disjoin(a, negate(a)) = ⊤ (the content is either asserted or denied: a tautology)
 
 ### 3.5 conjoin: a × a → a
 **"Combine two statements with AND."**
@@ -220,13 +251,13 @@ INPUT:  Assertion₁, Assertion₂
 OUTPUT: Conjoined Assertion
 
 GEOMETRIC REALIZATION:
-  Overlap two sentence-frames. The shared boundary = shared context = AND.
-  
+  Overlap two sentence frames. The shared region belongs to both: AND.
+
   ┌────────────┬────────────┐
   │  A₁        │    A₂      │
-  │     (shared region)      │
+  │     (shared region)     │
   └────────────┴────────────┘
-  "A₁ AND A₂"
+  A₁ AND A₂
 ```
 
 ### 3.6 disjoin: a × a → a
@@ -237,64 +268,61 @@ INPUT:  Assertion₁, Assertion₂
 OUTPUT: Disjoined Assertion
 
 GEOMETRIC REALIZATION:
-  Place two sentence-frames adjacent (touching but not overlapping).
+  Place two sentence frames adjacent (touching but not overlapping).
   Either frame can be read. Touching = disjunction.
-  
+
   ┌────────────┐┌────────────┐
   │     A₁     ││     A₂     │
   └────────────┘└────────────┘
-  "A₁ OR A₂"
+  A₁ OR A₂
 ```
 
 ### 3.7 embed: a → e
-**"Turn a statement into an entity (nominalization)."**
+**"Turn a statement into an entity."**
 
 ```
 INPUT:  Assertion
-OUTPUT: Entity (the assertion treated as a thing)
+OUTPUT: Entity (the assertion taken as a thing)
 
 GEOMETRIC REALIZATION:
-  Shrink the sentence-frame and place it inside an enclosure.
-  A statement becomes a thing that can be talked about.
-  
+  Shrink the sentence frame and place it inside an enclosure.
+  A statement becomes an entity that other statements can relate.
+
   BEFORE (assertion):           AFTER (entity):
   ┌───────────────┐             ○{┌──────┐}
-  │  △ ──→ ○      │     →→      │ │△──→○│ 
+  │  △ ──→ ○      │     →→      │ │△──→○│
   └───────────────┘             ○{└──────┘}
-  "fundamental acts              "the fact that fundamental
-   on universal"                  acts on universal"
 ```
 
-**This is nominalization:** "It rains" → "the fact that it rains" → usable as subject/object.
+An embedded statement can then fill a subject or object slot.
 
 ### 3.8 abstract: e → m
-**"Turn an entity into a modifier (adjectivalization)."**
+**"Turn an entity into a modifier."**
 
 ```
 INPUT:  Entity
-OUTPUT: Modifier (the entity's properties as a quality)
+OUTPUT: Modifier (the entity's boundary as a shape to apply)
 
 GEOMETRIC REALIZATION:
   Draw the entity's OUTLINE only (no interior content), detached from
-  any spatial position. This outline is now a modifier — a shape-template 
+  any spatial position. This outline is now a modifier: a shape template
   that can be applied to other entities.
 
   Step 1: Original entity       Step 2: Extract outline      Step 3: Apply as modifier
-  
-    ┌───┐                          ┌───┐                       ┌───┐
-    │ ⬠ │  "wood"           →     │   │  "wooden"        →    │ △ │  "wooden thing"
-    │   │  (entity with            └───┘  (outline only,       └───┘  (triangle entity
-    └───┘   structure)                     no fill)                    reshaped by
-                                                                      wood-outline)
 
-  RULE: abstract(e) visually = ∂(e), the boundary of the entity glyph,
+    ┌───┐                          ┌───┐                       ┌───┐
+    │ ⬠ │  (entity with            │   │  (outline only,       │ △ │  (triangle entity
+    │   │   structure)       →     └───┘   no fill)       →    └───┘   reshaped by
+    └───┘                                                              the outline)
+
+  RULE: abstract(e) visually = ∂(e), the boundary of the entity's construction,
         drawn as an empty outline detached from its original position.
-        When applied via modify_entity, the outline encloses/reshapes 
+        When applied via modify_entity, the outline encloses or reshapes
         the target entity.
 
-  "wood" (entity: □{⬠}) → "wooden" (modifier: □ outline)
-  "circle" (entity: ●) → "circular" (modifier: ○ outline)
-  △ (entity) → "△-like" (modifier: △ outline, no fill)
+  abstract(□{⬠}) = the □ outline
+  abstract(●)    = the ○ outline
+  abstract(△)    = the △ outline, no fill
 ```
 
 ### 3.9 compose: r × r → r
@@ -306,13 +334,12 @@ OUTPUT: Composed Relation
 
 GEOMETRIC REALIZATION:
   Concatenate directed connections. Endpoint of r₁ = startpoint of r₂.
-  
+
   •──r₁──→•──r₂──→•
-  
+
   compose(r₁, r₂) = •──r₁∘r₂──→→•
-  
-  "father" ∘ "father" = "grandfather"
-  → ∘ → = →→ (double action)
+
+  → ∘ → = →→ (the run doubled in sequence)
 ```
 
 ### 3.10 invert: r → r
@@ -324,11 +351,8 @@ OUTPUT: Inverted Relation
 
 GEOMETRIC REALIZATION:
   Reverse the direction of the directed connection.
-  
+
   •──→•    becomes    •←──•
-  
-  "A acts on B"  →  "B is acted upon by A"
-  "A causes B"   →  "B is caused by A"
 ```
 
 ### 3.11 quantify: m × e → a
@@ -339,20 +363,20 @@ INPUT:  Modifier (quantifier type), Entity
 OUTPUT: Assertion (quantified statement)
 
 GEOMETRIC REALIZATION:
-  Scale entity relative to the glyph space boundary:
-  
-  UNIVERSAL (∀):     • scaled to fill GS    "ALL things"
-  EXISTENTIAL (∃):   • small, off-center     "SOME thing"
-  NEGATIVE (¬∃):     reflected + complement   "NO thing"
+  Scale the entity relative to the symbol disc boundary:
+
+  UNIVERSAL (∀):     • scaled to fill GS              ALL
+  EXISTENTIAL (∃):   • small, off-centre              SOME
+  NEGATIVE (¬∃):     • small inside a dashed frame    NONE (negate with ∃; formal-grammar C11)
 
   GRADUATED (p ∈ [0,1]):
   Scale the entity to fill a PROPORTION of the frame:
-    p = 1.0 → fills entire frame         "ALL" (∀)
-    p ≈ 0.7 → fills most of frame        "MOST"
-    p ≈ 0.5 → fills half of frame         "ABOUT HALF"  
-    p ≈ 0.2 → fills small area            "FEW / SOME"
-    p → 0⁺  → point-like                  "AT LEAST ONE" (∃)
-  Area(σ_p(C))/Area(F) = p — the visual fill proportion IS the quantificational force.
+    p = 1.0 → fills the entire frame      ALL (∀)
+    p ≈ 0.7 → fills most of the frame     MOST
+    p ≈ 0.5 → fills half of the frame     ABOUT HALF
+    p ≈ 0.2 → fills a small area          FEW / SOME
+    p → 0⁺  → point-like                  AT LEAST ONE (∃)
+  Area(σ_p(C))/Area(F) = p: the visual fill proportion IS the quantificational force.
 ```
 
 ### 3.12 bind: e × a → a
@@ -366,72 +390,73 @@ GEOMETRIC REALIZATION:
   Before binding:              After binding:
   ┌─────────────────┐          ┌─────────────────┐
   │  ○_x ──→ ●      │          │  ●_x ──→ ●      │
-  │                  │    →     │     ↑ bound     │
+  │                 │    →     │     ↑ bound     │
   │  ○_x ──→ ●      │          │  ●_x ──→ ●      │
   └─────────────────┘          └─────────────────┘
 
   ○_x = hollow mark (open slot for entity x)
-  ●_x = filled mark (bound variable — all occurrences denote the same entity)
+  ●_x = filled mark (bound variable: all occurrences denote the same entity)
 ```
 
 **Scope ordering via nesting depth:**
 ```
   ∀x. ∃y. R(x, y):
 
-  ┌─────────────────────────────────┐    bind(x) — OUTER scope (wider)
+  ┌─────────────────────────────────┐    bind(x): OUTER scope (wider)
   │   ┌─────────────────────────┐   │
-  │   │  ●_x ───R──→ ●_y       │   │    bind(y) — INNER scope (narrower)
+  │   │  ●_x ───R──→ ●_y        │   │    bind(y): INNER scope (narrower)
   │   └─────────────────────────┘   │
   └─────────────────────────────────┘
 ```
 
-**Key rules:**
-- ○_x must appear inside the assertion's frame before binding
+**Rules:**
+- ○_x appears inside the assertion's frame before binding
 - After binding, all ○_x → ●_x within that frame (co-reference)
 - Nesting depth = scope ordering (outer frame = wider scope)
-- See `ul-forge/crates/ul-core/src/composer.rs`.12 and `formal-grammar.md` C12
+- See `ul-forge/crates/ul-core/src/composer.rs` and `formal-grammar.md` C12
 
 ### 3.13 modify_assertion: m × a → a
-**"Apply a modifier to an assertion's frame boundary, encoding epistemic stance."**
+**"Apply a modifier to an assertion's frame boundary."**
 
 ```
 INPUT:  Modifier (epistemic type), Assertion
 OUTPUT: Assertion (with decorated frame boundary)
 
 GEOMETRIC REALIZATION:
-  The modifier transforms the frame BOUNDARY (∂F), not the content (C) or sign (σ):
+  The modifier transforms the frame BOUNDARY (∂F), not the content (C) or the sign (σ):
 
-  Default:      ┌───────────────┐     Solid — direct assertion
+  Default:      ┌───────────────┐     Solid: the baseline
                 │  ● ──→ ●      │
                 └───────────────┘
 
-  Evidential:   ┌···············┐     Dotted — "apparently," "reportedly"
+  Evidential:   ┌···············┐     Dotted
                 ╎  ● ──→ ●      ╎
                 └···············┘
 
-  Emphatic:     ╔═══════════════╗     Double — "definitely," "certainly"
+  Emphatic:     ╔═══════════════╗     Double
                 ║  ● ──→ ●      ║
                 ╚═══════════════╝
 
-  Hedged:       ┌~~~~~~~~~~~~~~~┐     Wavy — "maybe," "sort of," "arguably"
+  Hedged:       ┌~~~~~~~~~~~~~~~┐     Wavy (a closed Wave)
                 │  ● ──→ ●      │
                 └~~~~~~~~~~~~~~~┘
 ```
 
 **Distinction from negate (C4):**
-- `negate` flips σ (solid ↔ dashed) — changes TRUTH STATUS
-- `modify_assertion` decorates ∂F — changes EPISTEMIC STANCE
-- Both can co-occur: dashed + dotted = "apparently NOT p"
+- `negate` flips σ (solid ↔ dashed): it changes the truth value
+- `modify_assertion` decorates ∂F: it changes the epistemic stance
+- Both can co-occur: a frame both dashed and dotted
 
-**Key rules:**
+**Rules:**
 - The modifier applies to the frame as a whole, not to individual entities or relations
 - Content inside the frame is unchanged
-- Multiple modifications can compose (dotted + emphatic = "reportedly and certainly")
-- See `ul-forge/crates/ul-core/src/composer.rs`.13 and `formal-grammar.md` C13
+- Several modifications can compose (dotted with double)
+- See `ul-forge/crates/ul-core/src/composer.rs` and `formal-grammar.md` C13
 
 ### 3.14 Modal Operators (Defined Patterns)
 
-> These are **defined abbreviations**, not new primitive operations. They compose existing operations into standard modal constructions. See `claims.yaml` (retired) for formal definitions.
+> These are **defined abbreviations**, not new primitive operations. They compose existing
+> operations into the standard modal constructions.
 
 #### necessary(r_R, a): Necessity □_R
 
@@ -442,10 +467,10 @@ DEFINED AS:  bind(w, quantify(m_∀, w, disjoin(negate(predicate(w_current, r_R,
              predicate(w, r_satisfies, embed(a)))))
 
 GEOMETRIC REALIZATION:
-  Bold-border frame wrapping content, labeled with accessibility type:
+  Bold-border frame wrapping the content, with the accessibility index on the border:
 
   ┏━━━━━━━━━━━━━━━━━━━━━━┓
-  ┃  •₁ ──r──→ •₂        ┃   r_R label on border
+  ┃  •₁ ──r──→ •₂        ┃   r_R on the border
   ┗━━━━━━━━━━━━━━━━━━━━━━┛
 ```
 
@@ -457,10 +482,10 @@ GEOMETRIC REALIZATION:
 DEFINED AS:  negate(necessary(r_R, negate(a)))
 
 GEOMETRIC REALIZATION:
-  Dashed-border frame wrapping content, labeled with accessibility type:
+  Dashed-border frame wrapping the content, with the accessibility index on the border:
 
   ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐
-  ╎  •₁ ──r──→ •₂         ╎   r_R label on border
+  ╎  •₁ ──r──→ •₂        ╎   r_R on the border
   └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘
 ```
 
@@ -473,7 +498,7 @@ DEFINED AS:  necessary(r_closest(a), b)
   WHERE:     r_closest(a) = modify_relation(abstract(embed(a)), r_closeness)
 
 GEOMETRIC REALIZATION:
-  Dashed-dot-border frame. Antecedent and consequent inside, separated:
+  Dash-dot-border frame. Antecedent and consequent inside, separated:
 
   ╌·╌·╌·╌·╌·╌·╌·╌·╌·╌·╌·╌
   ╎  IF:   [antecedent]    ╎
@@ -483,13 +508,14 @@ GEOMETRIC REALIZATION:
 
 #### Stacking Rule
 
-Modal operators nest: each takes assertion-in, assertion-out. Nesting depth is limited only by legibility (see OP-4, §6.5).
+Modal operators nest: each takes an assertion in and gives an assertion out. Nesting depth is set
+by legibility (OP-4, §6.5).
 
 ```
   ┏━━━━━━━━━━━━━━━━━━━━━━━━━┓     outer: necessity (r_O)
-  ┃  ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐  ┃     inner: possibility (r_ability)
-  ┃  ╎  •₁ ──r──→ •₂     ╎  ┃
-  ┃  └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘  ┃
+  ┃  ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐   ┃     inner: possibility (r_ability)
+  ┃  ╎  •₁ ──r──→ •₂    ╎   ┃
+  ┃  └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘   ┃
   ┗━━━━━━━━━━━━━━━━━━━━━━━━━┛
 ```
 
@@ -497,66 +523,75 @@ Modal operators nest: each takes assertion-in, assertion-out. Nesting depth is l
 
 ### 3.15 Performative Force Annotations
 
-> Force annotations set the **illocutionary force** on assertion frames — they determine whether a claim is stated, questioned, commanded, promised, expressed, or declared. Not new operations: 0 new primitives. See `claims.yaml` (retired)
+> Force annotations set the **illocutionary force** of an assertion frame: whether its content is
+> stated, questioned, commanded, promised, expressed or declared. They are not new operations: no
+> new primitives.
 
 #### Notation: `φ[force]{content}`
 
-| Force | Token | ASCII | Border Convention | Example |
-|-------|-------|-------|-------------------|---------|
-| Assert | (default) | (none) | Single solid | "Water boils at 100°C" |
-| Query | `query{...}` | `query{...}` | Single + `?` corner | "Is it raining?" |
-| Direct | `direct{...}` | `direct{...}` | Double solid | "Close the door!" |
-| Commit | `commit{...}` | `commit{...}` | Bold + `⊢` corner | "I promise to return" |
-| Express | `express{...}` | `express{...}` | Wavy | "How beautiful!" |
-| Declare | `declare{...}` | `declare{...}` | Triple + `⊨` corner | "I pronounce you married" |
+| Force | Token | ASCII | Border convention |
+|-------|-------|-------|-------------------|
+| Assert | (default) | (none) | Single solid |
+| Query | `query{...}` | `query{...}` | Single + `?` corner |
+| Direct | `direct{...}` | `direct{...}` | Double solid |
+| Commit | `commit{...}` | `commit{...}` | Bold + `⊢` corner |
+| Express | `express{...}` | `express{...}` | Wavy |
+| Declare | `declare{...}` | `declare{...}` | Triple + `⊨` corner |
 
 #### Interaction Rules
 
-1. **One force per frame:** Each assertion enclosure has at most one force annotation. Nested frames may have different forces.
-2. **Force under negation:** `negate(query{a})` negates the content, not the force. Force is preserved.
-3. **Force under conjunction:** `conjoin(query{a}, query{b})` = `query{conjoin(a, b)}` (FC2: same-force conjunction).
-4. **Embedding strips force:** `embed(query{a})` produces an entity; the force is discarded (FC4).
-5. **Default = assert:** Bare assertion frames `○{...}` are assertive by default.
+1. **One force per frame:** each assertion enclosure has at most one force annotation. Nested
+   frames may carry different forces.
+2. **Force under negation:** `negate(query{a})` negates the content, not the force. The force is
+   kept.
+3. **Force under conjunction:** `conjoin(query{a}, query{b})` = `query{conjoin(a, b)}` (FC2:
+   same-force conjunction).
+4. **Embedding strips force:** `embed(query{a})` produces an entity; the force drops away (FC4).
+5. **Default = assert:** bare assertion frames `○{...}` are assertive by default.
 
 #### Geometric Realization
 
 ```
-  assert{a}        query{a}         direct{a}
-  ┌──────────┐     ┌──────────┐?    ╔══════════╗
-  │  content  │     │  content  │     ║  content  ║
-  └──────────┘     └──────────┘     ╚══════════╝
+  assert{a}        query{a}          direct{a}
+  ┌──────────┐     ┌──────────┐?     ╔══════════╗
+  │  content │     │  content │      ║  content ║
+  └──────────┘     └──────────┘      ╚══════════╝
 ```
 
 ### 3.16 Pragmatic Inference Notation
 
-> Pragmatic notation documents the gap between surface (literal) and intended (implicated) meaning. The inference arrow ⟹ is **meta-syntactic** — it annotates meaning relationships, not compositional content. See `claims.yaml` (retired)
+> Pragmatic notation records the step from surface (literal) meaning to intended (implicated)
+> meaning. The inference arrow ⟹ is **meta-syntactic**: it annotates relationships between
+> meanings, not compositional content.
 
 #### Notation: `surface ⟹ intended`
 
-The inference arrow ⟹ is not a Σ_UL operation. It sits outside the object language, documenting how compositional structure triggers pragmatic inferences.
+The inference arrow ⟹ is not a Σ_UL operation. It sits outside the object language and records how
+compositional structure triggers a pragmatic inference.
 
 #### Inference Rules
 
-| Rule | Name | Pattern | Example |
-|------|------|---------|---------|
-| SI-1 | Scalar implicature | `quantify(∠p, e)` where 0 < p < 1.0 ⟹ `negate(quantify(∠1.0, e))` | "Some students passed" ⟹ "Not all passed" |
-| SI-2 | Quantity scale | `modify_entity(∠warm, e)` ⟹ `negate(modify_entity(∠hot, e))` | "It's warm" ⟹ "It's not hot" |
-| SI-3 | Disjunction exclusivity | `disjoin(a, b)` ⟹ `negate(conjoin(a, b))` | "A or B" ⟹ "not both" |
-| CI-1 | Contrastive "but" | `conjoin_but(a, b)` ⟹ contrast(a, b) | "Poor but honest" ⟹ unexpected combination |
-| CI-2 | Appositive | `modify_assertion(appositive, a)` ⟹ presupposed content | "John, who is tall, left" ⟹ John is tall (presupposed) |
-| CI-3 | Indirect speech act | `query{possible(r_ability, a)}` ⟹ `direct{a}` | "Can you pass the salt?" ⟹ "Pass the salt!" |
+| Rule | Name | Pattern |
+|------|------|---------|
+| SI-1 | Scalar implicature | `quantify(∠p, e)` where 0 < p < 1.0 ⟹ `negate(quantify(∠1.0, e))` |
+| SI-2 | Quantity scale | `modify_entity(∠warm, e)` ⟹ `negate(modify_entity(∠hot, e))` |
+| SI-3 | Disjunction exclusivity | `disjoin(a, b)` ⟹ `negate(conjoin(a, b))` |
+| CI-1 | Contrastive "but" | `conjoin_but(a, b)` ⟹ contrast(a, b) |
+| CI-2 | Appositive | `modify_assertion(appositive, a)` ⟹ presupposed content |
+| CI-3 | Indirect speech act | `query{possible(r_ability, a)}` ⟹ `direct{a}` |
 
 #### Cancellability
 
-- **Scalar/conversational (SI):** Cancellable. "Some students passed — in fact, all did."
-- **Conventional (CI):** Not cancellable. *"Poor but honest — and it's not surprising" is incoherent.
+- **Scalar or conversational (SI):** cancellable; a following statement can set the inference
+  aside.
+- **Conventional (CI):** not cancellable; setting the inference aside yields an incoherent pair.
 
 #### Geometric Realization
 
 ```
   Surface                    Intended
   ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐       ╔══════════════════╗
-  ╎ query{<>{ a }}   ╎  ⟹   ║  direct{ a }      ║
+  ╎ query{<>{ a }}   ╎  ⟹   ║  direct{ a }     ║
   └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘       ╚══════════════════╝
 ```
 
@@ -565,40 +600,40 @@ The inference arrow ⟹ is not a Σ_UL operation. It sits outside the object lan
 ## IV. SENTENCE TYPES
 
 ### Atomic Sentence (Minimum Construction)
-The minimum sentence has THREE elements — analogous to the triangle as the minimum polygon:
+The minimum sentence has THREE elements, as the triangle is the polygon with the fewest sides:
 
 ```
-  ┌───────────────┐
+  ┌─────────────────┐
   │  [S] ──r──→ [P] │
-  └───────────────┘
+  └─────────────────┘
   Subject + Relation + Predicate
 ```
 
 ### Compound Sentence (Multiple Frames)
 
-| Structure | Geometric form | Logical meaning |
+| Structure | Geometric form | Logical form |
 |-----------|---------------|-----------------|
-| Conjunction | Overlapping frames | "A AND B" |
-| Disjunction | Adjacent frames | "A OR B" |
-| Subordination | Nested frames | "A BECAUSE B" / "A IN WHICH B" |
-| Sequence | Left-to-right frames | "A THEN B" |
-| Conditional | Frame A inside Frame B | "IF A THEN B" |
-| Contrast | Frames connected by ∠180° line | "A BUT B" (opposition) |
+| Conjunction | Overlapping frames | A AND B |
+| Disjunction | Adjacent frames | A OR B |
+| Subordination | Nested frames | A BECAUSE B / A IN WHICH B |
+| Sequence | Left-to-right frames | A THEN B |
+| Conditional | Frame A inside Frame B | IF A THEN B |
+| Contrast | Frames connected by a ∠180° line | A BUT B (opposition) |
 
 ### Recursive Sentence (Self-Embedding)
 
-Via the `embed` operation, any sentence can become an entity inside another sentence:
+Through the `embed` operation, any sentence can become an entity inside another sentence:
 
 ```
   ┌──────────────────────────────┐
-  │  ○{┌────────┐} ──→ △        │
+  │  ○{┌────────┐} ──→ △         │
   │    │• ──→ • │                │
   │    └────────┘                │
   └──────────────────────────────┘
-  "The fact that [something acts on something] acts on a fundamental thing"
 ```
 
-Recursion depth is theoretically unlimited. Practical legibility decreases with nesting level (fractal self-similarity at decreasing scales).
+Recursion depth has no bound in the algebra. On a page, legibility falls with each nesting level
+(self-similarity at decreasing scales), so the drawing's resolution sets a practical depth.
 
 ---
 
@@ -610,53 +645,56 @@ Recursion depth is theoretically unlimited. Practical legibility decreases with 
 2. **Every enclosure has a closed boundary** (Jordan Curve Theorem)
 3. **Every assertion is contained in a sentence frame** (completeness)
 4. **Operations respect sort constraints:**
-   - predicate takes (e, r, e) — not (r, e, r)
-   - negate takes (a) — not (e) or (r)
-   - embed takes (a) → e — assertion becomes entity
-   - abstract takes (e) → m — entity becomes modifier
-5. **No free-floating relations** — every line has endpoints
-6. **No open enclosures** — every boundary is closed
+   - predicate takes (e, r, e), not (r, e, r)
+   - negate takes (a), not (e) or (r)
+   - embed takes (a) → e: an assertion becomes an entity
+   - abstract takes (e) → m: an entity becomes a modifier
+5. **No free-floating relations:** every line has endpoints
+6. **No open enclosures:** every boundary is closed
 
 ### A sentence is ILL-FORMED if:
 
 ```
-INVALID:  ──→        (relation with no entities — free-floating line)
-INVALID:  • ∠ •      (angle requires two RELATIONS, not two entities)
-INVALID:  ┌──── •     (open enclosure — boundary not closed)
-INVALID:  negate(•)   (negation of entity — sort mismatch: negate takes assertion, not entity)
+INVALID:  ──→        (relation with no entities: free-floating line)
+INVALID:  • ∠ •      (an angle joins two RELATIONS, not two entities)
+INVALID:  ┌──── •    (open enclosure: boundary not closed)
+INVALID:  negate(•)  (negation of an entity: sort mismatch; negate takes an assertion)
 ```
+
+Each of these is still a construction in the space; it is the Σ_UL reading that asks for the
+missing piece.
 
 ---
 
 ## VI. TRANSFORMATION RULES (How Sentences Are Modified)
 
-### Meaning-Preserving Transformations (Isometries)
+### Isometries
 
-These change the form but not the meaning:
+These change the form and keep every distance and angle:
 
-| Transformation | Effect | Linguistic Analog |
-|---------------|--------|-------------------|
-| Translation | Move entire construction | Change tense |
-| Rotation | Turn entire construction | Change perspective/voice |
-| Reflection | Mirror entire construction | Converse (role swap; derivable from predicate + invert) |
+| Transformation | Effect |
+|---------------|--------|
+| Translation | Move the entire construction |
+| Rotation | Turn the entire construction |
+| Reflection | Mirror the entire construction (the converse: a role swap, written with predicate + invert) |
 
-### Meaning-Scaling Transformations (Similarities)
+### Similarities
 
-These change magnitude but preserve structure:
+These change magnitude and keep the structure:
 
-| Transformation | Effect | Linguistic Analog |
-|---------------|--------|-------------------|
-| Scale up | Enlarge construction | Intensify / emphasize |
-| Scale down | Shrink construction | Diminish / de-emphasize |
+| Transformation | Effect |
+|---------------|--------|
+| Scale up | Enlarge the construction |
+| Scale down | Shrink the construction |
 
-### Meaning-Abstracting Transformations (Projections)
+### Projections
 
 These change the level of description:
 
-| Transformation | Effect | Linguistic Analog |
-|---------------|--------|-------------------|
-| Projection (collapse dim) | Remove a dimension | Generalize: "this dog" → "dogs" → "animals" |
-| Section (intersect plane) | Fix a dimension | Specify: "animals" → "dogs" → "this dog" |
+| Transformation | Effect |
+|---------------|--------|
+| Projection (collapse a dimension) | Remove a dimension: a coarser description |
+| Section (intersect with a plane) | Fix a dimension: a finer description |
 
 ---
 
@@ -668,29 +706,29 @@ To read a UL construction:
 PARSE(construction):
   1. IDENTIFY FRAMES: Find all sentence-frame boundaries (outermost first)
   2. FOR EACH frame, outside → inside:
-     a. IDENTIFY ENCLOSURES within the frame (concepts)
+     a. IDENTIFY ENCLOSURES within the frame (entities)
      b. IDENTIFY CONNECTIONS between enclosures (relations)
-     c. READ ANGLES on connections (qualities)
-     d. READ CURVES (processes)
+     c. READ ANGLES on connections (modifiers)
+     d. READ CURVES AND WAVES (relations that turn)
      e. IDENTIFY TRANSFORMATIONS applied to base symbols
      f. READ NESTING (recursive sub-constructions)
-  3. COMPOSE: Build meaning bottom-up from atomic to compound
-  4. RETURN: Complete semantic interpretation
+  3. COMPOSE: Build the expression bottom-up from atomic to compound
+  4. RETURN: The Σ_UL expression
 ```
 
-**Reading order:** Structural (enclosures → connections → details), not linear (left-to-right).
+**Reading order:** structural (enclosures → connections → details), not linear (left-to-right).
 
-This mirrors reading a geometric diagram — from the largest features to the smallest details.
+This is how a geometric diagram is read: from the largest features to the smallest details.
 
 ---
 
-## VIII. COMPLETE OPERATION REFERENCE TABLE
+## VIII. OPERATION REFERENCE TABLE
 
 | Operation | Signature | Geometric Act | Sort Flow |
 |-----------|-----------|--------------|-----------|
 | predicate | e × r × e → a | Place entities, connect by relation, enclose in frame | Entity + Relation → Assertion |
-| modify_entity | m × e → e | Transform entity glyph | Modifier + Entity → Entity |
-| modify_relation | m × r → r | Transform relation glyph | Modifier + Relation → Relation |
+| modify_entity | m × e → e | Transform the entity's construction | Modifier + Entity → Entity |
+| modify_relation | m × r → r | Transform the relation's construction | Modifier + Relation → Relation |
 | negate | a → a | Flip frame boundary (solid ↔ dashed) | Assertion → Assertion |
 | conjoin | a × a → a | Overlap sentence frames | Assertion² → Assertion |
 | disjoin | a × a → a | Adjoin sentence frames | Assertion² → Assertion |
@@ -701,21 +739,22 @@ This mirrors reading a geometric diagram — from the largest features to the sm
 | quantify | m × e → a | Scale entity relative to GS | Modifier + Entity → Assertion |
 | bind | e × a → a | Fill slot entity ○→● within frame | Entity + Assertion → Assertion |
 | modify_assertion | m × a → a | Decorate frame boundary | Modifier + Assertion → Assertion |
-| *necessary* (defined) | r × a → a | Bold-border frame + accessibility label | Relation + Assertion → Assertion |
-| *possible* (defined) | r × a → a | Dashed-border frame + accessibility label | Relation + Assertion → Assertion |
-| *counterfactual* (defined) | a × a → a | Dashed-dot frame, antecedent + consequent | Assertion² → Assertion |
+| *necessary* (defined) | r × a → a | Bold-border frame + accessibility index | Relation + Assertion → Assertion |
+| *possible* (defined) | r × a → a | Dashed-border frame + accessibility index | Relation + Assertion → Assertion |
+| *counterfactual* (defined) | a × a → a | Dash-dot frame, antecedent + consequent | Assertion² → Assertion |
 
 #### Force Parameter Convention
 
-The **illocutionary force** φ ∈ {assert, query, direct, commit, express, declare} is a frame-boundary decoration on assertions, orthogonal to content and epistemic modification:
+The **illocutionary force** φ ∈ {assert, query, direct, commit, express, declare} is a
+frame-boundary decoration on assertions, orthogonal to content and to epistemic modification:
 
 | Force | Frame decoration | Syntactic effect |
 |-------|-----------------|-----------------|
 | assert (default) | Solid border | Unchanged from base syntax |
-| query | Gapped border (open side) | Frame has open right side |
+| query | Gapped border (open side) | Frame has an open right side |
 | direct | Arrow-out border (→) | Frame arrows point outward |
 | commit | Arrow-in border (←) | Frame arrows point inward |
 | express | Wavy border (~~~) | Frame uses wavy lines |
 | declare | Bold double border (╔══╗) | Frame uses bold double lines |
 
-See `grammar-book.md` §VI-C for ASCII diagrams. See `claims.yaml` (retired) for formal specification.
+See `grammar-book.md` §VI-C for ASCII diagrams.

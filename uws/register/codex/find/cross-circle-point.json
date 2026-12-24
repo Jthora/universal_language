@@ -1,5 +1,6 @@
 {
   "orbit": 22,
+  "key": "1.0-L662L8JL-86TP5K7X",
   "members": [
     "superpose_concentric(Point,Circle)",
     "superpose_concentric(Circle,Point)",
@@ -8,10 +9,19 @@
     "nest(Point,Circle)",
     "nest(Circle,Point)"
   ],
+  "member_keys": {
+    "superpose_concentric(Point,Circle)": "1.24-T2NX65-5VT8CP-2298V8DX-X7L8-V5TD-VD98VJ",
+    "superpose_concentric(Circle,Point)": "1.24-T2NX65-5VT8CP-2298V8DX-X7L8-V5TD-VD98VJ",
+    "cross(Point,Circle)": "1.24-T2NX65-5VT8CP-2298V8DX-X7L8-V5TD-VD98VJ",
+    "cross(Circle,Point)": "1.24-T2NX65-5VT8CP-2298V8DX-X7L8-V5TD-VD98VJ",
+    "nest(Point,Circle)": "1.24-T2NX65-5VT8CP-2298V8DX-X7L8-V5TD-VD98VJ",
+    "nest(Circle,Point)": "1.24-T2NX65-5VT8CP-2298V8DX-X7L8-V5TD-VD98VJ"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-T2NX65-5VT8CP-2298V8DX-X7L8"
+  ],
   "symmetry": "inf",
   "curvature": "smooth",
-  "meaning": "Sun-in-Circle (F43)",
-  "status": "recorded",
   "strokes": 2,
   "components": 1,
   "mirror_axes": "inf",

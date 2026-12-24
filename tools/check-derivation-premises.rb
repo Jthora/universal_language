@@ -1,36 +1,29 @@
 #!/usr/bin/env ruby
 # encoding: utf-8
-# check-derivation-premises.rb — the undetermined-premise rule, executed.
+# check-derivation-premises.rb — reads the imported register (uws/register/derivation-register.json)
+# against itself, in the form of ONTOLOGY.md.
 #
-# WHY THIS EXISTS (note 065)
-#   The imported derivation register (uws/register/) carries one rule its own author calls
-#   "the part that transfers to a corpus we did not write":
+# Each entry lists the entries it builds on in `uses` (keys), carries its own chosen setting in
+# `settings`, and lists in `settings_inherited_from` every entry in its uses-chain that carries a
+# chosen setting or a next construction. That list is written by the export; this check recomputes
+# it from `uses` and refuses a register where the two differ, so what an entry rests on is always
+# read off the entry itself. The entries it names without building on them (a different
+# construction set beside it, a later entry that takes up its work) stand in `names`; two entries
+# may name each other, so `names` is not followed.
 #
-#       A derivation routed through an undetermined premise is itself undetermined.
+# CHECKS
+#   1. every key in `uses`, `settings_inherited_from` and `names` is an entry
+#   2. `settings_inherited_from` equals the recomputed set
+#   3. the uses graph has no cycle
+#   4. coverage: entries whose prose names another entry's key that neither `uses` nor `names`
+#      lists. Only an entry's key can stand in either (check 1), so a key named in prose that is
+#      not an entry (a primitive's definition key, an ontology concept key) is not counted.
 #
-#   This repo had no equivalent. `scope:` plus `scope_reviewed:` is a LOCAL, per-node
-#   acknowledgement — each edge is judged on its own and nothing propagates uncertainty
-#   forward through a chain. FAILURES.md F-035 records what a per-node check costs: a
-#   perimeter can retreat one locally-defensible step at a time with nothing summing the
-#   steps. Forward propagation is the shape of check that cannot be defeated that way.
-#
-#   So the rule is adopted, and this file is what executes it — because the register states
-#   the rule in prose and prose does not execute (note 048). Running it on the register's own
-#   data found no violations in the traceable portion and showed the traceable portion is
-#   small: the premises are mostly free text. That is reported as coverage, not hidden.
-#
-# WHAT IT CHECKS
-#   1. No assertable entry (derived / derived_given / measured / conventional) transitively
-#      routes through a premise that is `undetermined` or `withdrawn`.
-#   2. No cycles in the premise graph.
-#   3. Reports COVERAGE — how much of the register the rule can actually see. A rule whose
-#      coverage is unstated is a rule that can pass by being blind.
-#
-# USAGE
 #   ruby tools/check-derivation-premises.rb            # report
-#   ruby tools/check-derivation-premises.rb --strict   # exit 1 on violations (CI mode)
+#   ruby tools/check-derivation-premises.rb --strict   # exit 1 on violations
 
 require 'json'
+require 'set'
 
 ROOT = File.expand_path('..', __dir__)
 Dir.chdir(ROOT)
@@ -41,80 +34,60 @@ unless File.exist?(REGISTER)
   exit 0
 end
 
-doc    = JSON.parse(File.read(REGISTER, encoding: 'UTF-8'))
-claims = doc['claims'] or abort "#{REGISTER}: no `claims` key"
-ids    = claims.keys
+doc     = JSON.parse(File.read(REGISTER, encoding: 'UTF-8'))
+entries = doc['entries'] or abort "#{REGISTER}: no `entries` key"
+keys    = entries.keys
+KEY     = /1\.0-[256789CDJKLNPTVX]{8}-[256789CDJKLNPTVX]{8}/
 
-ASSERTABLE = %w[derived derived_given measured conventional].freeze
-BLOCKING   = %w[undetermined withdrawn].freeze
+carries = keys.select do |k|
+  e = entries[k]
+  !(e['settings'] || {}).empty? || (e.key?('next_construction') && !e.key?('construction'))
+end.to_set
 
-# Premises are referenced by id INSIDE free text, so the edge set is recovered by substring
-# match. That under-reads (prose-only premises are invisible) and never over-reads.
-premises = {}
-ids.each do |id|
-  c = claims[id]
-  text = %w[given derivation].map { |f| c[f].to_s }.join(' ')
-  premises[id] = ids.reject { |o| o == id }.select { |o| text.include?(o) }
-end
-
-def reach(id, premises, seen = nil)
-  seen ||= {}
-  out = []
-  premises[id].each do |p|
-    next if seen[p]
-    seen[p] = true
-    out << p
-    out.concat(reach(p, premises, seen))
+def reach(k, entries, seen)
+  out = Set.new
+  Array(entries.dig(k, 'uses')).each do |u|
+    next if seen.include?(u) || !entries.key?(u)
+    out << u
+    out.merge(reach(u, entries, seen | [u]))
   end
-  out.uniq
+  out
 end
 
-violations = []
-ids.each do |id|
-  st = claims[id]['status']
-  next unless ASSERTABLE.include?(st)
-  bad = reach(id, premises).select { |p| BLOCKING.include?(claims[p]['status']) }
-  violations << [id, st, bad.sort] unless bad.empty?
+problems = []
+keys.each do |k|
+  e = entries[k]
+  (Array(e['uses']) + Array(e['settings_inherited_from']) + Array(e['names'])).each do |u|
+    problems << "#{k}: names #{u}, which is not an entry" unless entries.key?(u)
+  end
+  want = reach(k, entries, Set[k]).select { |u| carries.include?(u) }.sort
+  have = Array(e['settings_inherited_from']).sort
+  problems << "#{k}: settings_inherited_from is #{have.inspect}, the uses-chain gives #{want.inspect}" if want != have
 end
 
-cycles = ids.select { |id| reach(id, premises).include?(id) }
+cycles = keys.select { |k| reach(k, entries, Set.new).include?(k) }
 
-by_status = claims.values.group_by { |c| c['status'] }.transform_values(&:size)
-linked    = premises.count { |_, v| !v.empty? }
-edges     = premises.values.sum(&:size)
-dg        = claims.values.count { |c| c['status'] == 'derived_given' }
-dg_prose  = ids.count { |id| claims[id]['status'] == 'derived_given' && premises[id].empty? }
+unlisted = 0
+keys.each do |k|
+  e = entries[k]
+  prose = e.reject { |f, _| %w[uses settings_inherited_from names].include?(f) }.values.map(&:to_s).join(' ')
+  named = prose.scan(KEY).uniq.select { |x| entries.key?(x) } - [k]
+  unlisted += 1 unless (named - Array(e['uses']) - Array(e['settings_inherited_from']) - Array(e['names'])).empty?
+end
 
-puts "register: #{ids.size} entries  " + by_status.sort_by { |_, n| -n }.map { |s, n| "#{s}=#{n}" }.join('  ')
-puts "premise graph: #{linked} entries with id-linked premises, #{edges} edges"
-puts
-
-if violations.empty? && cycles.empty?
-  puts 'OK — no assertable entry routes through an undetermined or withdrawn premise; no cycles.'
+linked = keys.count { |k| !Array(entries[k]['uses']).empty? }
+edges  = keys.sum { |k| Array(entries[k]['uses']).size }
+naming = keys.count { |k| !Array(entries[k]['names']).empty? }
+puts "register: #{keys.size} entries; uses graph: #{linked} entries with uses, #{edges} edges; " \
+     "#{naming} entries name others they do not build on; " \
+     "#{carries.size} carry a chosen setting or a next construction"
+if problems.empty? && cycles.empty?
+  puts 'OK — every inherited setting is read off the uses-chain; no cycles.'
 else
-  unless violations.empty?
-    puts "PREMISE VIOLATIONS: #{violations.size}\n\n"
-    violations.each do |id, st, bad|
-      puts "  x #{id}  [#{st}]"
-      bad.each { |b| puts "      routes through #{b}  [#{claims[b]['status']}]" }
-    end
-    puts
-    puts 'FIX: the rule is not negotiable — downgrade the entry to `undetermined`, or settle'
-    puts '     the premise. An assertable claim standing on an unsettled one is the defect.'
-    puts
-  end
-  unless cycles.empty?
-    puts "PREMISE CYCLES: #{cycles.size}"
-    cycles.each { |c| puts "  x #{c}" }
-    puts
-  end
+  problems.each { |p| puts "  x #{p}" }
+  cycles.each { |c| puts "  x cycle through #{c}" }
 end
+puts "COVERAGE: #{unlisted} of #{keys.size} entries name, in prose, another entry's key that neither their " \
+     "`uses` nor their `names` lists."
 
-# Coverage is part of the result. A rule that passes by being blind has not passed.
-pct = ids.empty? ? 0 : (100.0 * linked / ids.size).round
-puts "COVERAGE: the rule can see #{linked}/#{ids.size} entries (#{pct}%)."
-puts "  #{dg_prose} of #{dg} `derived_given` entries state their premise as PROSE ONLY and are"
-puts '  invisible to this check. Converting those premises to id references is what raises'
-puts '  coverage; until then a pass here is a pass over the linked portion, nothing more.'
-
-exit 1 if (!violations.empty? || !cycles.empty?) && ARGV.include?('--strict')
+exit 1 if (!problems.empty? || !cycles.empty?) && ARGV.include?('--strict')
