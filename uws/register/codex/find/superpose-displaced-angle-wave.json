@@ -1,12 +1,17 @@
 {
   "orbit": 41,
+  "key": "1.0-C2X9NTJJ-CT5T7X7L",
   "members": [
     "superpose_displaced(Angle,Wave)"
   ],
+  "member_keys": {
+    "superpose_displaced(Angle,Wave)": "1.24-NNNK8T-DNVDJP-XNVDVK5P-JN6T-2KCL-J9VVTD"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-NNNK8T-DNVDJP-XNVDVK5P-JN6T"
+  ],
   "symmetry": "1",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "0",

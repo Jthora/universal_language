@@ -1,13 +1,19 @@
 {
   "orbit": 71,
+  "key": "1.0-TN9X8J8J-7JXN6CTK",
   "members": [
     "superpose_displaced(Point,Curve)",
     "superpose_displaced(Curve,Point)"
   ],
+  "member_keys": {
+    "superpose_displaced(Point,Curve)": "1.24-7JTDV5-TKPPPN-9P6T2CDJ-CNVN-KKDP-697JDJ",
+    "superpose_displaced(Curve,Point)": "1.24-7JTDV5-TKPPPN-9P6T2CDJ-CNVN-K5CK-697CJD"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-7JTDV5-TKPPPN-9P6T2CDJ-CNVN"
+  ],
   "symmetry": "1",
   "curvature": "smooth",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 1,
   "mirror_axes": "0",

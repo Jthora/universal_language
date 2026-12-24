@@ -1,12 +1,17 @@
 {
   "orbit": 3,
+  "key": "1.0-929D2KNC-PLL9PXKJ",
   "members": [
     "close(Wave)"
   ],
+  "member_keys": {
+    "close(Wave)": "1.24-2JN9PX-K7725L-C52KDVX7-9LK6-LXK8-LT2XJV"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-2JN9PX-K7725L-C52KDVX7-9LK6"
+  ],
   "symmetry": "2",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 1,
   "mirror_axes": "0",

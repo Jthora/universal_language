@@ -1,33 +1,20 @@
 {
   "id": "003-two-triangles-raw",
-  "tier": "VERIFIED",
-  "description": "Two disjoint triangles WITHOUT nesting information. The rotation system alone treats each component as embedded on its own sphere: four faces, chi = 2c. Decidable and wrong for the plane — nothing signals it.",
+  "construction": {
+    "string": "v1 n24 z1 t90 | lobe.angled(closed,opening=60) + lobe.angled(closed,opening=60)@0,-1.5^0*1",
+    "key": "1.24-89N8TN-9299TC-7X7X8PCL-98V9-6V7L-XKCL8L",
+    "reached_by": "written for this entry from its parts: two equilateral triangles side by side",
+    "grain": "The construction places the two triangles side by side; the map below reads it without that placement, which is what this entry shows. The connectivity block 1.24-89N8TN (two loops, no contact) is shared with 012's two circles apart and with two concentric circles (the generator's nest(Enclosure, Enclosure), 1.24-89N8TN-7T6XXN-7PL979DN-J7TT-KV87-922J2C). Inside or beside is written at the structure block, as nesting writes it into the map (004)."
+  },
+  "description": "Two disjoint triangles WITHOUT nesting information. The rotation system alone treats each component as embedded on its own sphere: four faces, chi = 2c. The count is decidable and is not the plane's, and nothing in the rotations signals the difference.",
   "n_darts": 12,
   "rotations": {
-    "v0": [
-      0,
-      5
-    ],
-    "v1": [
-      2,
-      1
-    ],
-    "v2": [
-      4,
-      3
-    ],
-    "v3": [
-      6,
-      11
-    ],
-    "v4": [
-      8,
-      7
-    ],
-    "v5": [
-      10,
-      9
-    ]
+    "v0": [0, 5],
+    "v1": [2, 1],
+    "v2": [4, 3],
+    "v3": [6, 11],
+    "v4": [8, 7],
+    "v5": [10, 9]
   },
   "expected": {
     "vertices": 6,
@@ -35,14 +22,7 @@
     "components": 2,
     "faces": 4,
     "genus": null,
-    "degree_sequence": [
-      2,
-      2,
-      2,
-      2,
-      2,
-      2
-    ]
+    "degree_sequence": [2, 2, 2, 2, 2, 2]
   },
   "provenance": "map.rs::tests::degree_sequence_cannot_see_connectivity",
   "teaches": "Module F: Heffter-Edmonds is stated for CONNECTED graphs (F-025). Disconnection costs information the map does not carry."

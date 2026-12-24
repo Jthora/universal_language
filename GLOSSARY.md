@@ -1,120 +1,151 @@
 # GLOSSARY
 
-**Normative for this repository.** One definition per term. If two layers need different concepts,
-they get different names — never the same word twice.
+**Normative for this repository.** One definition per term, and one key per definition. If two
+levels need different concepts, they get different names, never the same word twice.
 
-> **Rule:** A term defined twice is a bug. Terminology collisions caused real damage in this
-> project's history (see git history); this file exists to
-> prevent recurrence. Adding a term here is part of the definition of done for any new subsystem.
+> **Rule:** a term defined twice is a bug. Adding a term here is part of the definition of done for
+> any new subsystem. The frame for every term is `ONTOLOGY.md`; where a definition here and the
+> ontology differ, the ontology leads and this file is rebuilt to match.
+
+**Keys.** Each definition below carries a concept key computed from its text, so the same
+definition gets the same key anywhere and a changed definition gets a new key. The recipe, which
+anyone can rerun: take the definition text exactly as written in its cell; normalise it (Unicode
+NFKC, casefold, runs of whitespace collapsed to one space, a trailing `.` `;` or `:` dropped); take
+SHA-256 of `concept`, a newline, and that text; write the hash's first 16 hex digits as key digits,
+`2 5 6 7 8 9 C D J K L N P T V X` standing for 0 to f, in two blocks of eight, behind the header
+`1.0`. The term itself is not hashed. `ONTOLOGY.md` § Keys gives the scheme for symbols. A
+"Register entry" column names the matching entry in `catalog.yaml` by its key, where how it was worked
+and where it holds are recorded.
 
 ---
 
-## The construct stack (revised 2026-08 — emergent universality)
+## The frame's terms
 
-Full stack in `research/framework/emergent-universality.md`.
+Quoted word for word from `ONTOLOGY.md`, where each one sits in context.
 
-| Layer | Term | Definition |
+| Term | Definition | Key |
 |---|---|---|
-| **0** | **Distinction** | The mark; marked/unmarked (Spencer-Brown). Bateson's "difference that makes a difference." The pre-semantic floor — required by any information-bearing system, not chosen. |
-| **1** | **Universal Symbology** | The primitive marks. Geometric primitives live here. **Status: microscopic detail / symmetry clue, not foundation.** |
-| **2** | **Universal Syntax** | How marks combine. Measurable via TopSim, positional disentanglement, context independence. |
-| **3** | **Universal Grammar (cross-substrate)** | Which combinations are well-formed. **Always carry the qualifier** — see below. |
-| **4** | **Renderings** | UWS (written/spatial), Vocal Semantic Correspondence (prosodic), others. UWS is one rendering, not privileged. |
-| **5** | **UL** | The language itself, **two-tier** (`UL-IS-TWO-TIER`): a **natural tier** communicated without formal comprehension, and a **formal tier** requiring symbolic recombination. *(The earlier "universality class" reading survives only as a scoped conjecture with its precondition unmet — `UL-IS-EMERGENT-UNIVERSAL`.)* Not a code, not a dictionary, not a notation. |
-| **⊥** | **UP — Universal Protocol** | The bootstrapping/coupling procedure by which two independent instantiations reach correspondence. Its cost is measured on the convention ledger: rotation breaks ℤ/2 where a label alphabet breaks Sₙ. |
-| **⊤−** | **UPL — Universal Programming Language** | The *class*: languages that execute on semantic structure rather than machine state. UQPL is the subclass that adds the linear resource discipline. Design stage. |
-| **⊤** | **UQPL** | **The formal tier of UL, closed under execution** (`UQPL-IS-FORMAL-TIER-CLOSURE`). Universal = two-tier readability · Quantum = **linear resource discipline** (no free copy/delete) · Programming = **meaning as behavior** · Language = the full REQ-1 stack. |
+| Universal | Universal means the universe itself | `1.0-C97CL7CT-DDVN7C5C` |
+| Universal Language | Universal Language is the language that emerges naturally anywhere the mathematics is the same | `1.0-NTNX7LV5-6T5PX5JT` |
+| symbol feature | A symbol feature (geometric feature) is the fundamental level. Every feature is itself a symbol, and every symbol is built from features | `1.0-C6NLTT99-X7NC2VXJ` |
+| primitives | The six primitives are the generating set of symbol features | `1.0-PLVPJDD5-5LC8K9VT` |
+| Point | a location with no extent | `1.0-D57VD8LT-NKCX67PP` |
+| Line | a straight run between two ends | `1.0-VV88KNX5-VJXXDP7K` |
+| Angle | two straight runs joined at one corner | `1.0-9LNV699V-7T55DDVX` |
+| Curve | a run turning smoothly one way | `1.0-V8KCK262-7X5265X8` |
+| Wave | a run whose smooth turning alternates side to side | `1.0-JLVJ5VCL-JKP9NV78` |
+| Enclosure | a run that closes on itself, separating inside from outside; the Circle is its ideal | `1.0-76TX5PKJ-289XL8LV` |
+| construction | Every symbol is features plus settings plus relationships | `1.0-P8V6VN8V-29DD7L92` |
+| space | The space is every symbol these constructions reach | `1.0-NL7VN9K8-P6KNJTDC` |
+| construction string | a canonical written-out construction (features, settings at a stated grain, relationships), from which tools rebuild the symbol exactly | `1.0-KJ8885KN-T86C9JNV` |
+| key | a fixed-length hash of the construction string, written in an alphabet that cannot spell words | `1.0-9V79NL57-KK2J98C9` |
+| category | A category is the set of symbols that share a construction at a stated grain | `1.0-PJL5LX82-57C9LCP6` |
+| grain: exact | exactly the same settings | `1.0-X7657CCD-JTLJT8VX` |
+| grain: turn | the same up to turning | `1.0-D957T62K-5L225VJD` |
+| grain: mirror | the same up to mirroring | `1.0-TVJV869J-VVXPCCCX` |
+| grain: scale | the same up to scale | `1.0-7T7NJNNT-2JT265LL` |
+| grain: structure | the same structure (which features, how they stand) | `1.0-5CN775JD-9VT8L5JC` |
+| grain: connectivity | the same connectivity (what touches what) | `1.0-9C8DTP65-J65P96L6` |
+| meaning | Meaning is what the definitions and their relationships produce | `1.0-NJ289DC6-L9PV8J9X` |
+| Universal Writing System | the structure rendered on a surface, and read back off it | `1.0-78XNP2X8-C9KLNX85` |
+| Cosmic Codex | the published presentation of the work | `1.0-8PT8XT9V-V5CKP5P5` |
 
-**New terms the universality framing requires:**
+What each relationship produces (inside and outside, order, direction, which changes can carry
+information, ratio, how two features stand, number, how many distinct symbols fit in a size) is
+the table in `ONTOLOGY.md` § Meaning.
 
-| Term | Definition |
-|---|---|
-| **natural tier / formal tier** | UL's two tiers. *Natural*: communicated without formal comprehension — core geometric perception, motion, position, the relational part of sound; documented in humans without schooling. *Formal*: requires symbolic recombination; the field's own explanation of where human cognition is singular. **The boundary between them is an empirical variable, not a given.** ⚠ The human/primate core-geometry data is **corroboration, not the warrant for universality** (`HUMAN-UNIVERSALS-ARE-CORROBORATION`): under universe-scope it is a sample of size one on what the mathematics forces. The natural tier remains the bootstrap surface; what it is not is the *reason* the thing is universal. |
-| **universal (scope)** | **The whole universe, wherever the mathematics is the same.** `UNIVERSAL-IS-MATHEMATICAL-SCOPE` (owner ruling 2026-10-14): *universal* ranges over **the domain of mathematical identity** — a property is universal iff it is invariant across every region of reality in which the mathematics is the same. The object asserted to be shared is **the map of all possible symbolic geometry** (the classification of symbolic-geometric forms up to admissible transformation), **not** any notation, alphabet or inventory drawn from it. The claim is conditional by construction and shrinks with the domain of mathematical identity. Pan-human universality is a *different and weaker* claim this project does not make. See `research/notes/064-universal-scope/`. |
-| **convention ledger** | The instrument that makes "literal universality" arithmetic (`UNIVERSALITY-IS-A-LEDGER`): every conventional residue on the load-bearing path is listed and measured. Success = every line eliminated, derived, or a proven minimum with a bootstrap route. Current: marks→map = ℤ/2 (proved); map→meaning = unbounded (the semantic layer's open line); symbol alphabets = n! (derived-only). **Under universe-scope the ledger is constitutive, not a proxy** (`LEDGER-CLOSURE-IS-UNIVERSE-SCOPE`): an irreducible residue *is* a free parameter the mathematics does not fix, so closure and parameter-freeness are the same statement — which makes the proved ℤ/2 a measured bound: the syntax layer's entire residue is one bit. **The classification layer was audited in note `065`:** the marks are forced (a complete 3x2 product); the operators are attested rather than derived, `concatenate` and `superpose_displaced` are now tied to geometry by contact (note `078`), and deriving the rest is the open line (`OPERATOR-INVENTORY-IS-UNFORCED`). |
-| **reading invariance** | The theorem target at the program's center (`READING-INVARIANCE-TARGET`): the invariants must be recoverable through *every* reasonable forgetful reading, so meaning does not presuppose the receiver shares our reading procedure. |
-| **semantic stack (M1/M2/M3)** | The three convention-minimal meaning routes (`SEMANTIC-STACK-M1-M2-M3`): **M1 exemplification** (the mark *instantiates* what it denotes), **M2 operational** (meaning as behavior under rewriting; substrate: interaction nets), **M3 indexical** (reference via shared physics). Symbols enter only on top, derived. |
-| **alignment (format acquisition)** | What "UL aligns the mind" means, scoped (`ALIGNMENT-IS-FORMAT-ACQUISITION`): the acquired representational format becomes the format of thought within the language's domain. **Not** general cognitive purification — that reading is renounced on the far-transfer record. |
-| **Semantic Order Parameter** | The quantity characterizing the semantic phase. **Currently unknown**, and now understood as the unmet *hypothesis* of the universality-class conjecture, not a refinement of it. |
-| **Semantic Coarse-Graining** | The projection under which universals appear. Strong candidate: the Erlangen hierarchy (Euclidean → … → Topological). |
-| **Semantic Fixed Point** | ⚠ **Never write bare "fixed point"** (`TWO-DISTINCT-FIXED-POINTS`). The **Erlangen fixed point** (what survives the transformation-group tower; rests on theorems, needs no physics) and the **RG fixed point** (a universality class; needs a critical state, precondition unmet) are different objects, and results about one do not transfer to the other. UWS's fixed point — the combinatorial map — is the *Erlangen* one. |
-| **Relevant / irrelevant operator** | Borrowed from RG. An *irrelevant* feature does not affect behaviour at the fixed point. The primitive count (5 vs 6) is predicted to be irrelevant — not arbitrary, but below the level where universality lives. |
-| **presentation** | A specific choice of primitive set used to describe the structure. Base-6/octahedral, {point, line, angle, curve, enclosure}, and {point, circle, line, wave} are *different presentations of one object* — tools and evidence, not competing truth claims. |
-| **generating set (not basis)** | The primitives **generate** rather than span: a wave is a periodic curve, an angle is two lines meeting, so they are not independent. Unlike a vector-space basis, **generating sets of the same structure may differ in cardinality** — which is exactly why the count varies while the primitives remain. See `research/framework/cross-substrate-grammar.md` §4. |
+---
 
-> ⚠ **"Universal Grammar" — always qualify as *cross-substrate*.** Chomsky's UG attributes universals
-> to a *species-specific innate human* faculty. We claim the same phenomenon with a different cause:
-> **constraints on any learner**. This is not a fringe position — Christiansen & Chater (*BBS* 2008)
-> already argue universals are "emergent properties of how the brain learns, rather than genetically
-> encoded principles," since language changes far faster than genes can track. **We extend them by
-> one step:** those constraints aren't human-specific, and emergent-communication agents demonstrate
-> them in non-human learners. So Chomskyan UG is the *special case* — cross-substrate constraints
-> seen when the learner is a human brain. **Supersede the term; don't cede it.** Bare "Universal
-> Grammar" still reads as the nativist claim, so the qualifier is mandatory.
->
-> *(This reverses the 2026-08 recommendation to avoid the term entirely — see FAILURES.md F-014.)*
+## The construct stack
 
-## Invariants — two different things, deliberately renamed
+Each level rests on the one below. Full stack in `research/framework/emergent-universality.md`.
 
-The single most costly collision in this project's history. These were both called "invariant."
+| Level | Term | Definition | Key | Register entry |
+|---|---|---|---|---|
+| **0** | **Distinction** | The mark: marked and unmarked (Spencer-Brown), Bateson's difference that makes a difference. Every information-bearing system has it. A closed run produces it, since Jordan separation divides inside from outside. | `1.0-KJD2TT8J-J88N92C7` |  |
+| **1** | **Universal Symbology** | The symbol features: the six primitives, Point, Line, Angle, Curve, Wave and Enclosure, with the Circle as the ideal Enclosure, as the generating set, and every symbol constructed from them. This is the fundamental level. | `1.0-PJ2J2C2D-76PNNPVX` |  |
+| **2** | **Universal Syntax** | How features combine: the settings of a run, the placement of one feature against another, how two features stand, and the whole-symbol operations. Measurable by topographic similarity (TopSim), positional disentanglement and context independence. | `1.0-V65NPVD5-PK9CVDJ8` |  |
+| **3** | **Universal Grammar (cross-substrate)** | Which combinations are well-formed. Always written with the qualifier cross-substrate. | `1.0-56PPP872-2KT668JD` | see the note below |
+| **4** | **Renderings** | The structure carried in a medium: the Universal Writing System on a surface, Vocal Semantic Correspondence in sound, and touch. Each renders the same structure, and none is privileged. | `1.0-5JL6JPLC-97827NX8` |  |
+| **5** | **UL** | The structure: the symbols' definitions and the relationships between them, independent of any medium. It has two levels, a natural level read without formal schooling and a formal level built by symbolic recombination. It is not a code, a dictionary or a notation. | `1.0-VD6D59C9-2CNPC9T9` | `catalog.yaml#1.0-JKJV76PP-2667K65N`; the universality-class reading, `catalog.yaml#1.0-5672LNL6-D8JX9T7L`, waits on its precondition, a critical state |
+| **⊥** | **UP, Universal Protocol** | The bootstrapping and coupling procedure by which two independent constructions of UL reach correspondence. Its cost is measured in the convention table: a turn convention costs ℤ/2, one bit, where a set of n arbitrary labels costs Sₙ, n! orderings. | `1.0-8D62VKJC-6VLVXK8D` |  |
+| **⊤−** | **UPL, Universal Programming Language** | The class of languages that execute on semantic structure rather than on machine state. UQPL is the member that adds the linear resource discipline. At the design stage. | `1.0-9NLPKDJL-8782VTJC` |  |
+| **⊤** | **UQPL** | The formal level of UL, closed under execution. Universal: anywhere the mathematics is the same. Quantum: a linear resource discipline, with no free copy and no free delete. Programming: meaning as behaviour. Language: the full REQ-1 stack. | `1.0-N9T5525D-VVXPLKPV` | `catalog.yaml#1.0-NP7JP8JJ-KXD6L6T2` |
 
-| Term | Definition | Where |
-|---|---|---|
-| **graph invariant** | Syntactic well-formedness of a typed graph: no duplicate node IDs, no dangling edge references, root exists, edge endpoints have compatible sorts. **This is what `ul-forge` currently checks.** | `ul-forge/crates/ul-core/src/validator.rs` |
-| **semantic invariant** | A constraint on *meaning* that admissible transformations must preserve: identity preservation, containment stability, non-contradiction. **This does not exist in code yet.** It is what the Cure requires. | Not yet implemented |
+---
 
-Never write bare "invariant" in this repo. Say which one.
+## Terms the stack needs
+
+| Term | Definition | Key | Register entry |
+|---|---|---|---|
+| **natural level / formal level** | UL's two levels. The natural level is read without formal schooling: core geometric perception, motion, position, the relational part of sound, documented in humans without schooling. The formal level is built by symbolic recombination, where the field locates what is singular in human cognition. The boundary between them is an empirical variable. The human and primate core-geometry data sit beside the mathematics as one sample of what it produces; the natural level is the bootstrap surface. | `1.0-DCJ79DC5-NTPKTJPV` | `catalog.yaml#1.0-JKJV76PP-2667K65N`, `catalog.yaml#1.0-99C8VC8C-X7P5VX9X` |
+| **universal** | The universe itself: anywhere the mathematics is the same. A property is universal when it is invariant across every region of reality in which the mathematics is the same. What is shared is the map of all possible symbolic geometry, the classification of symbolic-geometric forms up to admissible transformation, rather than any notation or list drawn from it. The statement is conditional by construction and grows or shrinks with the domain of mathematical identity. Sharing across humans is a different and narrower statement, and is not the one made here. | `1.0-9LDX5JPC-D28KP69N` | `catalog.yaml#1.0-D629PJP8-6KJ8TNV2` (owner ruling 2026-10-14); `ONTOLOGY.md` |
+| **convention table** | Every chosen setting on the path from marks to meaning, listed with its measured size. It makes literal universality arithmetic: universality is reached when every row is eliminated, derived, or a measured minimum with a bootstrap route. Rows today: marks to map, ℤ/2, proved, one bit; map to meaning, open and unbounded, the semantic layer's row; arbitrary label sets, n! orderings, entering only on top. Under universe scope the table is constitutive rather than a proxy, since a residue that stays is a free parameter the mathematics does not fix. In the classification layer (note 065) the six primitives fill a 3×2 product of rotation symmetry and curvature, the operators are read from drawn sheets, concatenate and superpose_displaced are tied to geometry by contact (note 078), and deriving the rest is the next construction. | `1.0-56LDT2P8-8JKLL2LD` | `catalog.yaml#1.0-L9PPD69X-DX2JCXCT`, `catalog.yaml#1.0-KKD5J7C7-N79N892N`, `catalog.yaml#1.0-V2JXXPCP-N67LDTT7` |
+| **chosen setting** | A setting the definitions do not produce, such as which way is up on a page, pen width or colour. Chosen settings are listed once per sheet, page or record in a settings block, and the convention table measures those on the path from marks to meaning. | `1.0-PDXJJN2K-NL65XN8N` |  |
+| **stepping** | How finely the continuous settings are stepped. At stepping n, ratios step by 1/n and angles by 90/n degrees. Every count of symbols is stated with its grain and its stepping, and shown moving with them. | `1.0-DV56L7TV-2X6287N7` |  |
+| **reading invariance** | The theorem target at the centre of the work: the invariants are recoverable through every reasonable forgetful reading, so meaning does not presuppose that the receiver shares our reading procedure. | `1.0-7PV7VN8V-TTXPD592` | `catalog.yaml#1.0-N2L9PDJ2-KLPJ8X8P` |
+| **semantic stack (M1, M2, M3)** | The three routes to meaning that need the fewest chosen settings. M1, exemplification: the mark instantiates what it denotes, as a closed curve encloses. M2, operational: meaning as behaviour under rewriting, on interaction nets. M3, indexical: reference through shared physics. Arbitrary labels enter only on top, derived. | `1.0-KT26D2TC-T57K97JL` | `catalog.yaml#1.0-7CC7D25K-DCP7JNL5` |
+| **alignment (format acquisition)** | What UL aligns in a mind, scoped: the acquired representational format becomes the format of thought within the language's domain of space, structure, relation and computation. General cognitive purification is a different reading, set aside on the far-transfer record. | `1.0-KL27JVNX-6J2CVLC6` | `catalog.yaml#1.0-JXT2TKN5-P2LTC2JN` |
+| **Semantic Order Parameter** | The quantity characterizing the semantic phase. Finding it is the next construction, and it is the precondition the universality-class reading waits on. | `1.0-NVT797PD-55J9TLJL` |  |
+| **Semantic Coarse-Graining** | The projection under which universals appear. Strong candidate: the Erlangen hierarchy, from Euclidean to topological. | `1.0-N98L6268-5K7VX9CL` |  |
+| **Semantic Fixed Point** | Always named, never bare. The Erlangen fixed point is what survives the tower of transformation groups; it rests on theorems and needs no physics. The RG fixed point is a universality class; it needs a critical state, a precondition not yet met. Results about one do not transfer to the other. The combinatorial map, UWS's fixed point, is the Erlangen one. | `1.0-NV6TPKDC-X58DNJD5` | `catalog.yaml#1.0-TTXXXCKL-PC97KJP9` |
+| **relevant and irrelevant operator** | Borrowed from renormalization-group theory. An irrelevant feature does not affect behaviour at the fixed point. The size of a generating set is predicted to be irrelevant in this sense, below the level where universality lives. | `1.0-N765PK97-D227TDPJ` |  |
+| **presentation** | A chart of the one structure: a chosen way of setting out its generating features. The six primitives as a 3×2 product, the octahedral Base-6 arrangement, and the chart of point, circle, line and wave set out the same object, as tools and evidence for it rather than rivals. | `1.0-C5LCLXTJ-C5P7N99L` |  |
+| **generating set** | The primitives generate rather than span. A wave is a periodic curve and an angle is two lines meeting, so the primitives relate to one another, unlike the members of a vector-space basis. Six is the size of the generating set, and the space it generates has no outer edge. | `1.0-7KL92JKC-PDD87T86` | `research/framework/cross-substrate-grammar.md` §4 |
+
+> **"Universal Grammar": always qualified as *cross-substrate*.** Chomsky's UG attributes
+> universals to a *species-specific innate human* faculty. Here the same phenomenon has a different
+> cause: **constraints on any learner**. Christiansen & Chater (*BBS* 2008) already argue that
+> universals are "emergent properties of how the brain learns, rather than genetically encoded
+> principles," since language changes far faster than genes can track. **This work extends them by
+> one step:** the constraints are not human-specific, and emergent-communication agents show them
+> in non-human learners. Chomskyan UG is then the *special case*: cross-substrate constraints seen
+> when the learner is a human brain. **Supersede the term; don't cede it.** Bare "Universal
+> Grammar" still reads as the nativist position, so the qualifier is part of the term. F-014 in
+> `FAILURES.md` records the earlier recommendation to avoid the term.
+
+## Invariants: two different things, named apart
+
+These were once both called "invariant", and the collision was costly.
+
+| Term | Definition | Key | Where |
+|---|---|---|---|
+| **graph invariant** | Syntactic well-formedness of a typed graph: no duplicate node IDs, no dangling edge references, the root exists, and edge endpoints have compatible sorts. This is what ul-forge checks today. | `1.0-VJ9NL5X2-DD795K5T` | `ul-forge/crates/ul-core/src/validator.rs` |
+| **semantic invariant** | A constraint on meaning that admissible transformations preserve: identity preservation, containment stability, non-contradiction. It is what the Cure requires, and building it in code is the next construction. | `1.0-5D76JPJL-67D97TPL` | next construction |
+
+Never write bare "invariant" in this repository. Say which one.
 
 ---
 
 ## Notation internals
 
-| Term | Definition |
-|---|---|
-| **GIR** — Geometric Intermediate Representation | The typed-graph IR that `ul-forge` parses to, validates, and renders from. Nodes carry a sort; edges carry an edge type. Schema at `ul-forge/schemas/gir.schema.json`. |
-| **primitive** | An atomic mark-feature of the UWS alphabet (e.g. Point, Line, Angle). A **drawing** unit. |
-| **sort** | A type in the notation's type system (Entity, Relation, Modifier, Assertion). A **typing** unit. Primitives and sorts are *not* in one-to-one correspondence, and conflating them caused finding F7. |
-| **operation** | A composition rule taking sorted inputs to a sorted output (e.g. `predicate : e × r × e → a`). |
-| **`ul-core`** | **Ambiguous — avoid unqualified.** Now refers *only* to the Rust crate `ul-forge/crates/ul-core` (parser, composer, validator, renderer). The former top-level `ul-core/` documentation directory is now `uws/`. |
+| Term | Definition | Key |
+|---|---|---|
+| **GIR, Geometric Intermediate Representation** | The typed-graph representation that ul-forge parses to, validates and renders from. Nodes carry a sort and edges carry an edge type. The schema is at ul-forge/schemas/gir.schema.json. | `1.0-27VJ5L5P-JCTDCVNT` |
+| **primitive** | One of the six members of the generating set of symbol features: Point, Line, Angle, Curve, Wave, Enclosure. Each is itself a symbol. A drawing unit. | `1.0-57V95VXP-78DJJCK8` |
+| **sort** | A type in the notation's type system: Entity, Relation, Modifier, Assertion. A typing unit. Primitives and sorts do not correspond one to one, and finding F7 came from conflating them. | `1.0-NV68JPNT-K52LT2V7` |
+| **operation** | A composition rule taking sorted inputs to a sorted output, such as predicate : e × r × e → a. | `1.0-C95XNPPN-VNTLJTK6` |
+| **ul-core** | Only the Rust crate ul-forge/crates/ul-core, holding the parser, composer, validator and renderer; always written with its path or the word crate. The former top-level ul-core/ documentation directory is now uws/. | `1.0-5XJT58VN-XJXKJ5T5` |
 
 ---
 
 ## The safety application
 
-| Term | Definition |
-|---|---|
-| **The Cure (for the Terminators)** | **A corollary of the alignment thesis, not UL's purpose** (`CURE-IS-COROLLARY`, owner repositioning 2026-08-12): a mind that carries the derivable anchor as its representational format has an *internal* comparator — drift becomes self-detectable against a re-derivable fixed point. The engineering loop (**Encode → Check → Detect → Repair → Reconstruct**) remains the mechanism; what changed is the dependency direction — detection falls out of an aligned representation, rather than being bolted onto an unaligned one. **It is not value alignment.** |
-| **admissible region (𝒜)** | The subset of semantic space satisfying all semantic invariants. **Open problem:** projection onto 𝒜 is only a well-defined function if 𝒜 is convex (Hilbert projection theorem); it almost certainly is not. See the repair-operator problem. |
-| **repair operator** | The map returning a corrupted semantic state to 𝒜. **Currently ill-defined** — the central open engineering problem of the program. |
+| Term | Definition | Key | Register entry |
+|---|---|---|---|
+| **the Cure** | Drift detection and repair against a re-derivable anchor, a corollary of the alignment thesis rather than UL's purpose (owner repositioning 2026-08-12). A mind that carries the derivable anchor as its representational format has an internal comparator, so drift becomes self-detectable against a re-derivable fixed point. The engineering loop is Encode, Check, Detect, Repair, Reconstruct; detection falls out of an aligned representation instead of being bolted onto an unaligned one. It is format alignment, a separate axis from value alignment. | `1.0-9VXJP95N-5VC8KJV8` | `catalog.yaml#1.0-67TNJ9CX-5J66L8JX` |
+| **admissible region (𝒜)** | The subset of semantic space satisfying all semantic invariants. Projection onto 𝒜 is a well-defined function only when 𝒜 is convex (Hilbert projection theorem), and 𝒜 is very likely non-convex; see repair operator. | `1.0-8DD8DD5C-V62L7D8C` |  |
+| **repair operator** | The map returning a corrupted semantic state to 𝒜. Defining it is the central open engineering construction of the program. | `1.0-DLDCKV8X-95LD96XC` | `FAILURES.md` F-009 |
 
 ---
 
-## Retired terms
+## Terms met in older text
 
-Do not use these as live claims. They survive only in git history and in historical discussion.
+Older notes and git history use a few terms that are not part of this glossary. Where they appear:
 
-| Term | Status |
-|---|---|
-| **Σ_UL** | **RETIRED.** The former algebraic signature claimed as proven-unique. Its grounding argument was close to circular; the wiki independently dropped it ("no intervening algebraic signature required"). Not a foundation for anything. |
-| **Unique Grounding Theorem** | **RETIRED.** Defined semantic primitives to mirror geometric ones already chosen, then presented the forced bijection as proof. |
-| **D2 completeness score** | **RETIRED as evidence.** Reached 100% via nine rounds of patching the theory after failures. Internally consistent by construction; not independent validation. |
-
-**Naming caution:** the wiki uses `Σ` for a *symbolic state space* in Universal Language Control
-Systems. That is unrelated to the retired `Σ_UL` signature despite the shared glyph.
-
----
-
-## Rigor tiers
-
-Every substantive claim carries exactly one. Enforced via `claims.yaml`.
-
-| Tier | Meaning | Required evidence |
-|---|---|---|
-| `VERIFIED` | Machine-checked | Passing test or proof-assistant artifact, path given |
-| `ARGUED` | Written proof, not machine-checked | Link to the proof document |
-| `CONJECTURED` | Believed, unproven | Statement of what would falsify it |
-| `DESIGN-CHOICE` | A decision, not a discovery | Rationale + alternatives considered |
-| `RETIRED` | Withdrawn | Link to what superseded it |
-
-`DESIGN-CHOICE` is load-bearing. Most of what this project historically labeled "PROVEN" belongs
-here. Having no word for *decision* is precisely what pushed decisions to be reported as discoveries.
+- **Σ_UL**, an algebraic signature from before 2026-08, and the **Unique Grounding Theorem** behind
+  it: `FAILURES.md` F-003 and F-018.
+- **D2 completeness score**: a score that reached 100% across nine rounds of changing the theory
+  after each case and re-scoring; the header of `FAILURES.md`, and F-017.
+- The wiki uses **Σ** for a *symbolic state space* in Universal Language Control Systems, a separate
+  object from Σ_UL despite the shared character.

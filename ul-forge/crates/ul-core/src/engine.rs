@@ -1,5 +1,5 @@
 //! The M2 engine, v1 — interaction-net reduction over port-graphs whose agents are rotations
-//! with a marked dart (spec/engine-core.md; research/notes/051, 057).
+//! with a marked dart (spec/engine-core.md; notes 051 and 057).
 //!
 //! Meaning as behavior: a program's meaning is what it does under local rewriting, and the only
 //! rewrites are on ACTIVE PAIRS — two agents connected principal-to-principal (Lafont 1990, via

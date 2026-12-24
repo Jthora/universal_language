@@ -1,12 +1,17 @@
 {
   "orbit": 79,
+  "key": "1.0-X97VDVCN-KXLNVN2J",
   "members": [
     "cross(Curve,Curve)"
   ],
+  "member_keys": {
+    "cross(Curve,Curve)": "1.24-2JN9PX-6J8V6P-5TLT6PJ8-KDDX-KL75-KDP89D"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-2JN9PX-6J8V6P-5TLT6PJ8-KDDX"
+  ],
   "symmetry": "1",
   "curvature": "smooth",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "1",

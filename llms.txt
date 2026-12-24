@@ -1,140 +1,69 @@
 # Universal Language · Universal Writing System · UQPL
 
-> Source: https://github.com/Jthora/universal_language
-> Author: Jordan Traña (Jthora) · DOI: 10.5281/zenodo.15050731 · License: CC0 1.0 (Public Domain)
-> Current as of 2026-10-14. Companion drafts: cosmiccodex.app, wiki.cosmiccodex.app (wet clay).
+> Universal means the universe itself: Universal Language is the language that emerges naturally anywhere the mathematics is the same. Six primitives (Point, Line, Angle, Curve, Wave, and Enclosure, whose ideal is the Circle) are the generating set of symbol features; every possible symbol is in the space by construction; symbols are grouped by how they are constructed and identified by computed keys; meaning is what the relationships between the definitions produce.
 
-## In 60 seconds
+Repository: https://github.com/Jthora/universal_language
+Author: Jordan Traña (Jthora) · DOI: 10.5281/zenodo.15050731 · License: CC0 1.0 (public domain)
+Current as of 2026-11-15. The published presentation is the Cosmic Codex: cosmiccodex.app and wiki.cosmiccodex.app. The wiki usually receives changes first, and they flow back to this repository.
 
-A research program building a **geometric notation whose core meanings any careful reader can
-derive from the geometry itself** — with a working implementation and a machine-checked claim
-registry.
+## Universal
 
-**"Universal" here means the whole universe, not all humans.** This is the one thing to get right:
+Not planet-wide, not shared by every human culture: the universe. Nothing here rests on human history, human perception or human use. Wherever the definitions of point, line, angle, curve, wave and enclosure hold, the same symbols are constructible, the same relationships hold between them, and the same meaning emerges from those relationships. Any reader that computes, anywhere the mathematics is the same, can rebuild what is here and recompute every key in it.
 
-> Universal ranges over **the domain of mathematical identity**, not the domain of humanity. A
-> property is universal iff it is invariant across every region of reality in which the mathematics
-> is the same. The object asserted to be shared is **the map of all possible symbolic geometry** —
-> the classification of symbolic-geometric forms up to admissible transformation — not any
-> notation, alphabet or inventory drawn from it.
+## Read first, in this order
 
-So the assumed reader is not human, not necessarily alive, and shares no history with the authors.
-It computes, and it inhabits a region where the mathematics is the same. **The shared object is
-re-derived at both ends, not transmitted and not taught** — which is what separates this from every
-historical "universal language" project (Leibniz, Wilkins, Solresol, Blissymbolics: track record
-uniformly negative across three centuries).
+- [ONTOLOGY.md](https://github.com/Jthora/universal_language/blob/main/ONTOLOGY.md): the frame. Where anything else here differs from it, the ontology leads and the content is rebuilt to match.
+- [ONTOLOGY-AI-ADDENDUM.md](https://github.com/Jthora/universal_language/blob/main/ONTOLOGY-AI-ADDENDUM.md): for AI readers. The words your training will reach for and what to use instead, and the assumptions you bring set beside the position taken here. The legacy grading vocabulary is no longer used; the addendum lists its words. Do not use it, rebuild it, or route anyone to it.
+- [fluency/LOADER.md](https://github.com/Jthora/universal_language/blob/main/fluency/LOADER.md): how to load the fluency bundle, from a directory, a URL or a prompt.
+- [fluency/KEYS.md](https://github.com/Jthora/universal_language/blob/main/fluency/KEYS.md): how a construction is written as a string, hashed into a key at each grain of sameness, and how a key's prefix is its category path.
+- [fluency/index.json](https://github.com/Jthora/universal_language/blob/main/fluency/index.json): the primitives with their definitions and keys, concept keys for the ontology's core definitions, the categories at each grain with their members, and the counts at each grain and stepping.
+- [fluency/records.jsonl](https://github.com/Jthora/universal_language/blob/main/fluency/records.jsonl): one record per key: construction and settings, category path, what reaches it, how its features stand, what it produces, relationships, and an SVG rendering.
 
-`claims.yaml#UNIVERSAL-IS-MATHEMATICAL-SCOPE` · `research/notes/064-universal-scope/`
+## The frame
 
-## What exists, and what is open
+- Chain: definitions of the symbol features -> constructions (features combined, by settings and relationships) -> the space (every possible symbol) -> categories (symbols grouped by how they are constructed) -> relationships -> meaning (what those relationships produce).
+- Symbol features are the fundamental level, and every feature is itself a symbol. Six is the size of the generating set and never a limit on the space.
+- The space is continuous, has no outer edge, and is generated from the definitions, never gathered from anywhere. A symbol the generator does not build yet is the next construction to add.
+- Grains of sameness: exactly the same settings; the same up to turning; up to mirroring; up to scale; the same structure; the same connectivity. Categories nest.
+- Every count of symbols is a function of the grain and of how finely the continuous settings are stepped, stated with both and shown moving with them.
+- Meaning: a closed run produces inside and outside; position along a run, order; a run whose two ends differ, direction; what a turn or mirror leaves unchanged, which changes can carry information (direction, handedness, orientation); one feature sized against another, ratio; how two features stand, containment, contact, crossing, overlap and separation; corners, lobes, pieces, regions and repetitions, number.
+- Drawings that already exist, wherever they were drawn, are instances located in the space by their construction and key. Where a drawing came from, how people use it and what they call it never place it.
 
-| | | |
-|---|---|---|
-| **UWS** — the notation | Composable geometric marks; parser, validator, composer, renderer, combinatorial-map reduction, WASM, MCP server (run `cargo test`) | **exists, works** |
-| **UL** — the language | Two-tier: a natural tier needing no formal comprehension, a formal tier requiring symbolic recombination | ARGUED, open |
-| **UP** — the bootstrap | Minimum shared convention between independent parties; cost **measured**: rotation breaks ℤ/2 where a label alphabet breaks Sₙ | ARGUED, quantified |
-| **UQPL** | The formal tier of UL closed under execution. Substrate exists: interaction nets — Turing-universal, strongly confluent, **linear** (no free copy/delete) | CONJECTURED |
-| **The Cure** | Drift self-detection against a **re-derivable** anchor. A corollary, not the purpose. | DESIGN-CHOICE |
+## Keys
 
-**Why a re-derivable anchor and not a baseline:** a stored baseline drifts *with you* — drift
-measured against a maintained baseline is undetectable under common-mode drift. An anchor recomputed
-from mathematics has no state to drift. That is the one structural advantage over every monitoring
-scheme that keeps a reference copy.
+- Format: `1.<stepping>-CCCCCC-TTTTTT-SSSSSSSS-MMMM-RRRR-XXXXXX`, blocks coarse to fine: connectivity, structure, scale, mirror, turn, exact.
+- Each block is the first hex digits of SHA-256("<grain>\n<grain string>"), written in the digits `256789CDJKLNPTVX` (hex 0 to f), which cannot spell words. Every record carries its six grain strings, so any copy can be recomputed.
+- Example, two equal straight runs crossing at their middles: construction `v1 n24 z1 t0 | seg() + seg()@0.5,0^90*1`, key `1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX-KLC6PV`.
+- Concept keys: SHA-256("concept\n" + canonical definition text) behind the header `1.0`. "a location with no extent" is `1.0-D57VD8LT-NKCX67PP`.
+- Where a word would go in research data, put the key.
 
-## Two results you can check in a minute
+## Voice
 
-Both machine-checked, both exact in the **Fisher–Rao model**:
+- Contemplative exploration, toward doing this accurately and effectively. May, might and perhaps are welcome.
+- Write what the definitions produce, as they produce it. Checking is part of building.
+- Where a prediction did not hold, the result stays as a data row with its numbers.
+- UQPL is Jono's to state in ONTOLOGY.md. Until his line is there, leave it unwritten rather than carrying a definition over from older material.
+- AI sessions propose changes to ONTOLOGY.md; Jono approves them.
 
-- **Detectability requires excluded states.** If every state is admissible, every drift lands on an
-  admissible state and nothing is detectable. So a drift-correcting format **must** be discrete —
-  and UWS's fixed point, the combinatorial map, is discrete, reached by several independent lines none
-  aimed at the Cure. `DRIFT-DETECTION-REQUIRES-DISCRETENESS`
-- **Capacity and correction radius trade off.** Diameter **π regardless of alphabet size**, so
-  separation cannot be bought by enlarging the representation; at maximum radius capacity is
-  **exactly n**, the discrete symbols, by proof. `CAPACITY-RADIUS-TRADEOFF`
+## This repository
 
-```
-python3 research/notes/064-universal-scope/verify.py --strict
-ruby tools/check.rb --strict && cargo test --manifest-path ul-forge/Cargo.toml
-```
+- [AGENTS.md](https://github.com/Jthora/universal_language/blob/main/AGENTS.md): the route for AI agents, with a map of the repository.
+- [FOR-AI.md](https://github.com/Jthora/universal_language/blob/main/FOR-AI.md): the same material at length.
+- [README.md](https://github.com/Jthora/universal_language/blob/main/README.md): the front page for people.
+- [BRIEFING.md](https://github.com/Jthora/universal_language/blob/main/BRIEFING.md): for a mind without the repository; short enough to paste into a chat window.
+- [GLOSSARY.md](https://github.com/Jthora/universal_language/blob/main/GLOSSARY.md): one definition per term, each with its concept key.
+- [uws/NAVIGATION.md](https://github.com/Jthora/universal_language/blob/main/uws/NAVIGATION.md): the Universal Writing System, the structure rendered on a surface and read back off it.
+- [ul-forge/](https://github.com/Jthora/universal_language/tree/main/ul-forge): the writing system implemented: parser, validator, composer, renderer, combinatorial map, WASM bindings, MCP server.
 
-**The artifact never asks to be trusted, only re-derived** — that is the design, not a slogan.
+## Optional
 
-## What "done" looks like, and how far along it is
-
-Registered 2026-10-14 (`claims.yaml#PROGRAM-SUCCESS-CONDITION`) — until then the registry held no
-statement of what finishing would mean:
-
-- **D1** a comprehensive dictionary, thesaurus and atlas of the rules, symbols and meanings
-- **D2** expressively sufficient to replace English as a primary language
-- **D3** precise enough to execute as a UQPL
-- **D4** convergent on discovery — an unrelated mind arrives at the same system
-
-**The progress bar:** D1 is measurable. The atlas's orbits are fully enumerated, and the open ones
-are *not free to fill: each needs a derivation, not a label.* `derived_orbits` tracks the ones this
-repo has derived — `ruby tools/stats.rb` gives the live figure. D2 is next to instrument.
-
-Publishing this low number is deliberate. Effort has historically gone to framing while the atlas
-stayed near-empty, and a visible percentage is the cheapest defence against that.
-
-## Highest-value unblocked work
-
-The maintained list is `BRIEFING.md` §5; this is a summary of it, so trust that file if the two
-disagree.
-
-0. **Test the arrangement rule from outside.** Handedness now has its own machine-checked channel
-   in the corpus (note `078`). Half of it is derived — the Wave is the one chiral letter — and half
-   is a rule fitted to the data (`ARRANGEMENT-RULE-IS-FITTED`). A plane-geometry derivation or
-   refutation of that rule is stateable without reading the repo.
-1. **Derive the operator inventory.** The marks are settled — the complete product of two axes
-   (note `065`). The operators are the frontier: each is attested on drawn sheets, and `concatenate` and `superpose_displaced` are now
-   tied to geometry by contact (note `078`). `OPERATOR-INVENTORY-IS-UNFORCED`
-2. **The format-acquisition experiment** — the first empirical test that touches the purpose.
-   Runnable on models today, and ready for someone to run it.
-3. **`READING-INVARIANCE-TARGET`** — the mathematical center; every load-bearing edge routes through
-   it, and it is where a hidden local parameter would have to be.
-
-## Start here
-
-| You want | Read |
-|---|---|
-| **Why this is worth your effort** — each capability with its tier and its limit | `WHAT-UL-ENABLES.md` |
-| **If you are an AI system** | `FOR-AI.md` |
-| **If you are an AI without the repo** — a chat window, an excerpt, one fetch | `BRIEFING.md` |
-| **If you are going to post about this work** — what to say, open problems to hand other AIs, good answers to hard questions | `CITING.md` |
-| What "universal" means, and what the ruling cost | `research/notes/064-universal-scope/` |
-| Navigation | `AGENTS.md` |
-| Comprehension (~15 min) | `PRIMER.md`, then `GLOSSARY.md` (normative) |
-| Where the program stands | `STATE-OF-PLAY.md` |
-| What is actually held, and at what tier | `claims.yaml` |
-| Evaluating cold — verify, don't trust | `seed/FIRST-CONTACT.md` |
-| To use the notation | `uws/NAVIGATION.md` → `ul-forge/` |
-
-## Stating it precisely
-
-- **Format alignment, not value alignment.** Systems that share a format can check each other's
-  representations; what each one values is a separate axis.
-- **A shared map is the common ground communication needs.** It gives two minds the same
-  classification; fixing what each points at within it is the semantic layer's work. Universe-scope
-  is a result about the syntax layer's **domain**, and map→meaning is the open line on the ledger.
-- **Inventories belong to a presentation.** Primitive, sort and operation counts describe a
-  *generating set*, not the object. Read `ul-forge/crates/ul-core/src/`, and `ruby tools/stats.rb`
-  for live figures.
-- **Universality is the program's question.** Name your fixed point: the Erlangen and RG fixed
-  points are different objects (`TWO-DISTINCT-FIXED-POINTS`).
-- **Every claim is tiered for exactly what supports it**, and each top-tier claim is held there by
-  the checker or test named in its entry.
-
-## How the record works
-
-`claims.yaml` is the registry — every substantive claim tiered with evidence; **if a claim is not in
-the registry it is not a claim of this project.** `FAILURES.md` is the append-only audit trail:
-every finding, and what changed because of it. `research/notes/` is the full working arc.
-Checkers enforce it, run by whoever verifies — verification is reader-run by design. **Every
-checkable result is registered, whichever way it comes out.**
-
-Before searching the literature, read `RESEARCH-PROTOCOL.md`: impossibility results often travel
-without their scope conditions, and the protocol checks each one before a line of work is closed.
+- [STATE-OF-PLAY.md](https://github.com/Jthora/universal_language/blob/main/STATE-OF-PLAY.md): where the work stands.
+- [WHAT-UL-ENABLES.md](https://github.com/Jthora/universal_language/blob/main/WHAT-UL-ENABLES.md): what the work may make possible.
+- [research/](https://github.com/Jthora/universal_language/tree/main/research): themed research: framework, cure, engineering, method, surveys.
+- [FAILURES.md](https://github.com/Jthora/universal_language/blob/main/FAILURES.md): results where a prediction did not hold, kept as data rows with their numbers.
+- [RESEARCH-PROTOCOL.md](https://github.com/Jthora/universal_language/blob/main/RESEARCH-PROTOCOL.md): method, before searching the literature.
+- [spec/](https://github.com/Jthora/universal_language/tree/main/spec), [corpus/](https://github.com/Jthora/universal_language/tree/main/corpus), [curriculum/](https://github.com/Jthora/universal_language/tree/main/curriculum): what is built, expressions with machine-checkable ground truth, lessons with their own checks.
+- [CITING.md](https://github.com/Jthora/universal_language/blob/main/CITING.md), [CONTRIBUTING.md](https://github.com/Jthora/universal_language/blob/main/CONTRIBUTING.md): presenting the work, and adding to it.
 
 ## Usage
 

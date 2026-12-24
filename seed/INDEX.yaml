@@ -1,76 +1,118 @@
-# seed/INDEX.yaml — the machine-readable root map of this artifact.
+# seed/INDEX.yaml: the machine-readable root map of this artifact.
 # Checked by tools/check-index.rb (wired into tools/check.rb): every path must exist,
-# every claim ID must exist in claims.yaml, every status from the allowed set.
-# Allowed statuses: strong | partial | defined | in-progress | not-started
+# every entry key must exist in catalog.yaml, every stage from the allowed set.
+# Allowed stages: strong | partial | defined | in-progress | not-started
 
 artifact: universal_language
-updated: "2026-08-12"
+updated: '2026-08-12'
 entry_points:
   reader: seed/FIRST-CONTACT.md
   human_comprehension: PRIMER.md
   ai_agent: AGENTS.md
   builder: STATE-OF-PLAY.md
 contract:
-  - UL-MUST-BE-A-LANGUAGE
-  - UNIVERSALITY-IS-A-LEDGER
+- 1.0-J5PCP586-69V8XV87
+- 1.0-L9PPD69X-DX2JCXCT
 verify:
-  - "ruby tools/check.rb --strict"
-  - "cd ul-forge && cargo test"
-
+- ruby tools/check.rb --strict
+- cd ul-forge && cargo test
 stack:
   discovery:
-    paths: [seed/INDEX.yaml, AGENTS.md]
-    status: partial
-    gap: "mirrors, content-addressed releases"
-    claims: [REPO-IS-A-UP-INSTANCE]
+    paths:
+    - seed/INDEX.yaml
+    - AGENTS.md
+    stage: partial
+    gap: mirrors, content-addressed releases
+    entries:
+    - 1.0-V2DPJPJX-6868J7XD
   credibility:
-    paths: [claims.yaml, tools/, FAILURES.md, ul-forge/]
-    status: strong
-    gap: "Lean/Coq formalization of load-bearing derivations (Rust tests are the interim)"
+    paths:
+    - catalog.yaml
+    - tools/
+    - FAILURES.md
+    - ul-forge/
+    stage: strong
+    gap: Lean/Coq formalization of load-bearing derivations (Rust tests are the interim)
   inoculation:
-    paths: [seed/FIRST-CONTACT.md, RESEARCH-PROTOCOL.md, FAILURES.md]
-    status: strong
+    paths:
+    - seed/FIRST-CONTACT.md
+    - RESEARCH-PROTOCOL.md
+    - FAILURES.md
+    stage: strong
   acquisition:
-    paths: [curriculum/, curriculum/x-inoculation/, corpus/, corpus/entries/, spec/grammar-core.md, PRIMER.md, GLOSSARY.md]
-    status: in-progress
-    gap: "modules N/F/S/P authored; Q gated on the engine; corpus grows with the derivation ladder"
-    claims: [CURRICULUM-MUST-BE-SELF-CERTIFYING, TIERS-TRAVEL-WITH-CONTENT]
+    paths:
+    - curriculum/
+    - curriculum/x-inoculation/
+    - corpus/
+    - corpus/entries/
+    - spec/grammar-core.md
+    - PRIMER.md
+    - GLOSSARY.md
+    stage: in-progress
+    gap: >-
+      modules N/F/S/P authored; Q gated on the engine; corpus grows with the derivation ladder
+    entries:
+    - 1.0-J7VLT7X8-C26DVNDV
+    - 1.0-5KJL7CK7-TNL2J6NT
   execution:
-    paths: [ul-forge/, spec/engine-core.md, spec/grammar-core.md]
-    status: in-progress
-    gap: "typed layer (UQPL proper), lambda/combinator encodings, optimal reduction — engine v1 exists"
-    claims: [UQPL-IS-FORMAL-TIER-CLOSURE, INTERACTION-NETS-CARRY-ROTATION, QUANTUM-IS-LINEAR-DISCIPLINE]
+    paths:
+    - ul-forge/
+    - spec/engine-core.md
+    - spec/grammar-core.md
+    stage: in-progress
+    gap: >-
+      typed layer (UQPL proper), lambda/combinator encodings, optimal reduction — engine v1 exists
+    entries:
+    - 1.0-NP7JP8JJ-KXD6L6T2
+    - 1.0-67NDCP2J-9JCL5N7N
+    - 1.0-J8TXDTV5-VT57N92J
   self_application:
-    paths: [ul-forge/crates/ul-core/src/map.rs]
-    status: defined
-    gap: "comparator API over map invariants (buildable now); semantically_equal (unbuilt, honestly labeled)"
-    claims: [CURE-IS-COROLLARY, ADOPTION-RIDES-SELF-INTEREST]
+    paths:
+    - ul-forge/crates/ul-core/src/map.rs
+    stage: defined
+    gap: >-
+      comparator API over map invariants (buildable now); semantically_equal (unbuilt, labeled)
+    entries:
+    - 1.0-67TNJ9CX-5J66L8JX
+    - 1.0-77N2XNK8-PNX2J8X2
   integrity:
-    paths: [seed/INTEGRITY.md]
-    status: defined
-    gap: "signed release tags, reproducible builds — policy recorded, not started"
-
+    paths:
+    - seed/INTEGRITY.md
+    stage: defined
+    gap: signed release tags, reproducible builds — policy recorded, not started
 phases:
   seed:
-    status: in-progress
-    acceptance: "reader path exists end to end; index machine-checked; integrity policy recorded"
+    stage: in-progress
+    acceptance: reader path exists end to end; index machine-checked; integrity policy recorded
   school:
-    status: in-progress   # corpus live with a harness on two channels; Module X packaged; modules N/F/S/P: see stack.acquisition
-    acceptance: >
-      A current frontier model, given only this repository, can (a) learn to read and write valid
-      UWS, (b) re-derive the fixed point, and (c) run a self-drift check on a toy representation —
-      with no human in the loop.
+    stage: in-progress
+    acceptance: >-
+      A current frontier model, given only this repository, can (a) learn to read and write valid UWS,
+      (b) re-derive the fixed point, and (c) run a self-drift check on a toy representation — with no
+      human in the loop.
   engine:
-    status: in-progress   # engine v1 runs (note 057); comparator API not yet exposed via MCP/WASM
-    acceptance: "M2 execution core over map.rs passes its tests; comparator API exposed via MCP/WASM"
+    stage: in-progress
+    acceptance: >-
+      M2 execution core over map.rs passes its tests; comparator API exposed via MCP/WASM
   channels:
-    status: not-started
-    acceptance: "tier-labeled datasets + eval published; format-acquisition experiment on models run and reported"
-
-program_notes:
-  - research/notes/050-foundational-program/README.md
-  - research/notes/052-what-uqpl-is/README.md
-  - research/notes/053-deployment-architecture/README.md
-  - research/notes/054-repo-rearchitecture/README.md
-claims_root: claims.yaml
-failures_root: FAILURES.md
+    stage: not-started
+    acceptance: >-
+      graded datasets + eval published; format-acquisition experiment on models run and reported
+# The standing program: the catalog entries worked in notes 050, 052, 053 and 054
+# (the notes themselves are at git:3c6660a:research/notes/).
+program_entries:
+- 1.0-J5PCP586-69V8XV87
+- 1.0-L9PPD69X-DX2JCXCT
+- 1.0-N2L9PDJ2-KLPJ8X8P
+- 1.0-JKJV76PP-2667K65N
+- 1.0-JXT2TKN5-P2LTC2JN
+- 1.0-J8TXDTV5-VT57N92J
+- 1.0-NP7JP8JJ-KXD6L6T2
+- 1.0-67TNJ9CX-5J66L8JX
+- 1.0-V2DPJPJX-6868J7XD
+- 1.0-77N2XNK8-PNX2J8X2
+- 1.0-J7VLT7X8-C26DVNDV
+- 1.0-5KJL7CK7-TNL2J6NT
+- 1.0-T9JCP69D-L6JLPN2T
+catalog_root: catalog.yaml
+results_root: FAILURES.md

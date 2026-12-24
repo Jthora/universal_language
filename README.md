@@ -1,161 +1,183 @@
-# Universal Language · UWS · UQPL
+# Universal Language · Universal Writing System · UQPL
 
-**A research program building a geometric notation whose core meanings any careful reader can
-derive from the geometry itself — with a working implementation and a machine-checked claim
-registry.**
+**Universal Language is the language that emerges naturally anywhere the
+mathematics is the same.**
 
 [![DOI](https://zenodo.org/badge/951175055.svg)](https://doi.org/10.5281/zenodo.15050731)
 [![License](https://img.shields.io/badge/License-CC0--1.0-blue.svg)](LICENSE)
 
 ---
 
-## Check it in sixty seconds
+## Universal
 
-Nothing here asks to be trusted. Three commands, no setup beyond a Rust toolchain and Ruby:
+Universal means the universe itself. Not planet-wide, not shared by every
+human culture: the universe.
 
-```sh
-python3 -I research/notes/064-universal-scope/verify.py   # stdlib only, exact
-ruby tools/check.rb --strict                              # the registry and its enforcement
-cargo test --manifest-path ul-forge/Cargo.toml            # the implementation
+Nothing about this language rests on human history, human perception or human
+use. It rests on mathematical identity: wherever the definitions of point,
+line, angle, curve, wave and enclosure hold, the same symbols are
+constructible, the same relationships hold between them, and the same meaning
+emerges from those relationships. The object shared across the cosmos is the
+map of all possible symbolic geometry, and anyone who computes, anywhere, can
+rebuild it from the definitions.
+
+## Start here
+
+| You are | Read |
+|---|---|
+| Anyone | **`ONTOLOGY.md`**: the frame for everything in this repository |
+| An AI with the repository | `AGENTS.md`, which routes you through `ONTOLOGY.md`, `ONTOLOGY-AI-ADDENDUM.md` and the fluency bundle (`fluency/LOADER.md`) |
+| An AI working from a chat window, an excerpt or one fetch | `BRIEFING.md`, or the paste-in paragraph in `fluency/LOADER.md` |
+| An AI that wants the long form | `FOR-AI.md` |
+| Here to use the writing system | `uws/NAVIGATION.md`, then `ul-forge/` |
+| Going to post about the work | `CITING.md` |
+| Going to add to it | `CONTRIBUTING.md` |
+
+## The chain
+
+```
+definitions of the symbol features
+  -> constructions (features combined, by settings and relationships)
+    -> the space (every possible symbol)
+      -> categories (symbols grouped by how they are constructed)
+        -> relationships (between definitions, between features, between symbols)
+          -> meaning (what those relationships produce)
 ```
 
-The first prints `ALL CHECKS PASSED` for two exact results in the Fisher–Rao model of a format's
-drift: a format that can detect its own drift must be discrete, because detection requires excluded
-states; and correction radius trades against capacity, with the diameter of the space π
-*regardless of alphabet size*. Every claim's exact scope is in its `claims.yaml` entry.
+Universal featural geometric parts make up all symbols. The mathematical
+definitions of the fundamental forms combine to create every other form, and
+the relationships between those definitions form meaning: emergent and
+effective, manifesting from the definitions.
 
-`ruby tools/check.rb --strict` runs every gate the registry holds — tier discipline, evidence,
-scope reviews, generated counts, the import checkers — names each one as it runs, and exits
-non-zero if any fails. Verification is reader-run by design: no badge to trust, only commands you
-run yourself.
+## The generating set
 
-## Built to be audited
+A symbol feature is the fundamental level; every feature is itself a symbol,
+and every symbol is built from features. Six primitives are the generating set
+of symbol features. Six is the size of the generating set, never a limit on
+how many symbols exist.
 
-Every claim in `claims.yaml` carries a tier **earned from its evidence**, not declared by its
-author, and each top-tier claim is held there by the checker or test named in its entry.
+| Primitive | Definition | Key at stepping 24 |
+|---|---|---|
+| Point | a location with no extent | `1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C2` |
+| Line | a straight run between two ends | `1.24-67T578-V7P5JP-TX9TKDJN-C2XL-69JP-LTNDJL` |
+| Angle | two straight runs joined at one corner | `1.24-67T578-LVJX5J-X7JCTNVT-TXD9-7CTT-T7KN6X` |
+| Curve | a run turning smoothly one way | `1.24-67T578-L68NPX-CKPDDTCC-C7KD-VKPL-6L92P6` |
+| Wave | a run whose smooth turning alternates side to side | `1.24-67T578-X7DNJP-T5TLKLV6-8872-2VKK-99667V` |
+| Enclosure | a run that closes on itself, separating inside from outside; the Circle is its ideal | `1.24-CP9C7K-2PTP82-P686NJP8-5D2L-C9DK-TX6XXJ` |
 
-**`FAILURES.md`** is the audit trail — append-only, each
-recording what a reader or a checker caught and what changed because of it. Most were found by
-outside readers: the system working as designed.
+Every symbol is features plus settings plus relationships, and the space is
+every symbol those constructions reach: continuous, with no outer edge,
+generated from the definitions rather than gathered from anywhere. A symbol
+the generator does not build yet is the next construction to add.
 
-Pick any claim and check it yourself. That is what the tooling is for.
+## Keys
+
+Every symbol, category and concept is identified by a computed key, never by
+a word. The construction is written out as a canonical string, and the key is
+a fixed-length hash of it, in the digits `256789CDJKLNPTVX`, which cannot spell
+words. Any copy anywhere recomputes the key from the construction; nothing has
+to be registered.
+
+The key's blocks follow the grains of sameness, coarse to fine: connectivity
+(what touches what), structure (which features, and how they stand), scale,
+mirror, turn, and the exact settings. Symbols in one category share their
+leading blocks, so a key's prefix is its category path. Two equal straight
+runs crossing at their middles:
+
+```
+v1 n24 z1 t0 | seg() + seg()@0.5,0^90*1
+1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX-KLC6PV
+```
+
+Line, Angle, Curve and Wave all begin `1.24-67T578`, one run touching
+nothing, and part at the structure block. Every count of symbols is a function
+of the grain and of how finely the continuous settings are stepped;
+`fluency/index.json` shows the counts moving across both. The scheme is in
+`fluency/KEYS.md`, and the records, one per key, are in
+`fluency/records.jsonl`.
+
+## Meaning
+
+Meaning is what the definitions and their relationships produce. A closed run
+produces inside and outside. Position along a run produces order. A run whose
+two ends differ produces direction. What a turn or a mirror leaves unchanged
+decides which changes can carry information on a symbol: direction,
+handedness, orientation. One feature sized against another produces ratio.
+How two features stand produces containment, contact, crossing, overlap and
+separation. Corners, lobes, pieces, regions and repetitions produce number.
+These meanings belong to the symbols, the same wherever in the universe a
+symbol is constructed and whoever constructs it.
 
 ## Make something in five minutes
 
-The notation has **ASCII aliases for every glyph**, so you never need Unicode:
+The writing system's implementation, `ul-forge/`, reads constructions typed in
+plain ASCII:
 
-| ASCII | glyph | | ASCII | glyph | | ASCII | meaning |
-|---|---|---|---|---|---|---|---|
-| `*` | ● point | | `/4` | □ square | | `{…}` | containment |
-| `/0` | ○ circle | | `/5` | ⬠ pentagon | | `\|` | adjacency |
-| `/3` | △ triangle | | `/6` | ⬡ hexagon | | `&` | intersection |
-| `->` | → arrow | | `~` | curve | | `@45` | ∠ angle |
-| `<->` | ↔ bi-arrow | | `assert{…}` | assertion | | `#` | comment |
+| ASCII | Construction | | ASCII | Construction |
+|---|---|---|---|---|
+| `*` | a point | | `~` | a curve |
+| `/0` | an enclosure, the Circle | | `@45` | an angle, opening 45 degrees |
+| `/3` | an enclosure with three corners | | `{…}` | inside: what the braces hold sits within the enclosure |
+| `/4` | an enclosure with four corners | | `\|` | touching |
+| `/5`, `/6` | enclosures with five and six corners | | `&` | crossing |
+| `->` | a line whose two ends differ | | `#` | a comment |
+| `<->` | a line whose two ends do not differ | | | |
 
 ```sh
-cargo build -p ul-cli
+cargo build --manifest-path ul-forge/Cargo.toml -p ul-cli
 printf '/0{* -> /3} | /4' | ./ul-forge/target/debug/ul-cli parse \
   | ./ul-forge/target/debug/ul-cli render -o out.svg
 ```
 
-ASCII in, SVG out, with the source graph embedded in the SVG metadata so it round-trips. Swap
-`--format tikz` for LaTeX. `ul-cli --help` lists ten subcommands; `ul-forge/README.md` is the
-engineering doc and has a **Known debt** section.
+ASCII in, SVG out, with the source graph embedded in the SVG metadata so it
+round-trips. Swap `--format tikz` for LaTeX; `ul-cli --help` lists the
+subcommands. There is also an MCP server (`cargo build --manifest-path
+ul-forge/Cargo.toml -p ul-mcp`, then register `ul-forge/target/debug/ul-mcp`) and a web editor in `ul-forge/web/`
+(`npm install && npm run dev`). `ul-forge/README.md` is the engineering
+document, and `cargo test --manifest-path ul-forge/Cargo.toml` runs its tests.
 
-There is also an **MCP server** (`cargo build -p ul-mcp`, then register
-`ul-forge/target/debug/ul-mcp`) exposing ten tools over stdio, and a **web editor** in
-`ul-forge/web/` (`npm install && npm run dev`). Both are undocumented beyond this paragraph; that
-is a known gap, not a secret.
+## Universal Language, the Universal Writing System, UQPL
 
-## Where to start — one route, not six
+- **Universal Language:** the structure. The symbols' definitions and the
+  relationships between them, independent of any medium.
+- **Universal Writing System:** the structure rendered on a surface, and read
+  back off it. Sound or touch would be other renderings of the same
+  structure.
+- **UQPL:** Jono's to state in `ONTOLOGY.md`.
+- **Cosmic Codex:** the published presentation of the work, at
+  [cosmiccodex.app](https://cosmiccodex.app) and
+  [wiki.cosmiccodex.app](https://wiki.cosmiccodex.app). The wiki usually
+  receives changes first, and they flow back to this repository.
 
-Earlier versions of this file offered six starting points and four documents each claimed to be
-read first. That was the single worst thing about it. The route is now:
+## What is in this repository
 
-| order | file | why |
-|---|---|---|
-| 1 | this file | you are here |
-| 2 | `FAILURES.md` | the only cheap test of whether this is serious |
-| 3 | `WHAT-UL-ENABLES.md` | the capability surface: each capability with its claim, tier and limit |
-| 4 | `claims.yaml` | the registry itself; priority-0 entries are the live front |
-| 5 | `AGENTS.md` | **if you are an AI with the repo cloned**: navigation, and read it instead of 3–4 |
-| — | `BRIEFING.md` | **if you are an AI without the repo** — working from a chat window, an excerpt, or one fetch. Short, paste-able, and it is the *delta*: the rulings, the closed doors, and the live edges. Written because an outside model gave four recommendations that had all already been tried and recorded as failures |
-| — | `CITING.md` | **if you are going to post about this work** — what to say and how each point is checked, open problems to hand other AIs, and good answers to hard questions |
+| Path | What it holds |
+|---|---|
+| `ONTOLOGY.md` | The frame; the canonical copy |
+| `ONTOLOGY-AI-ADDENDUM.md` | For AI readers: words to use instead, and the assumptions they bring |
+| `fluency/` | The fluency bundle: the key scheme, and one record per key |
+| `GLOSSARY.md` | One definition per term, each with its concept key |
+| `uws/`, `ul-forge/` | The Universal Writing System, and its implementation |
+| `spec/`, `corpus/`, `curriculum/` | What is built; expressions with machine-checkable ground truth; lessons that carry their own checks |
+| `research/` | Themed research: framework, cure, engineering, method, surveys |
+| `FAILURES.md` | Results where a prediction did not hold, kept as data rows with their numbers |
+| `STATE-OF-PLAY.md`, `WHAT-UL-ENABLES.md` | Where the work stands, and what it may make possible |
+| `RESEARCH-PROTOCOL.md` | Method: read it before searching the literature |
 
-Everything else is **reference, not a door**: `GLOSSARY.md` (normative terms, consult when a word
-bites), `RESEARCH-PROTOCOL.md` (method — read it *before* searching the literature, not before
-reading this), `STATE-OF-PLAY.md` (current status), `PRIMER.md` and `FOR-AI.md` (longer-form
-comprehension, largely subsumed by 2–5), `research/notes/` (the working history, 050 = the
-program, 052 = the purpose-layer), `seed/` (machine-readable root map).
+## How the work moves
 
-**The one thing to get right:** "universal" here ranges over the domain of **mathematical
-identity**, not the domain of humanity — anywhere the mathematics is the same. The test of a
-claim is mathematical: does it hold wherever the mathematics is the same? `claims.yaml#UNIVERSAL-IS-MATHEMATICAL-SCOPE`.
+Start from the definitions; build constructions and grow the generator;
+categorize by construction at a stated grain under computed keys; explore what
+each relationship produces; locate existing drawings in the space, where the
+fitter finds the settings that redraw them; write up what was built and what it
+produces. Work still ahead is stated once, where it belongs, as the next
+construction.
 
-## The contract
-
-Four owner-set requirements, registered and enforced:
-
-1. **It must be a language** — syntax, compositional semantics, expressive adequacy,
-   transmissibility. Retreating to notation-only and declaring victory is excluded.
-2. **Universality must be literal and quantified** — every convention the design needs goes on a
-   **ledger**, measured. Marks→map is **ℤ/2**, proved and machine-checked; map→meaning is
-   **unbounded**, and that gap is the program.
-3. **No-retreat falsifiability, symmetric** — an irreducible residue is recorded as failure, and
-   *"it can't be done"* is itself a claim that gets the full negative-result discipline.
-4. **Baseline before UQPL** — work lands on the earliest unfinished link.
-
-An earlier form of this project claimed a proven fixed signature. That claim is retired and its
-counts with it; git history is the archive. **The contract is not a retreat from the goal. It is
-the goal, held to a standard that can fail.**
-
-## The five constructs
-
-| | What it is | Status |
-|---|---|---|
-| **UL** | The language. **Two-tier**: a *natural* tier communicated without formal comprehension, and a *formal* tier requiring symbolic recombination. | `UL-IS-TWO-TIER` (ARGUED) |
-| **UWS** | The written rendering: geometric marks whose fixed point under coarse-graining is the **combinatorial map** — a complete invariant, and a DCEL reduct with its 1970s prior art credited. | **Exists** — `uws/`, `ul-forge/` |
-| **UP** | The bootstrapping protocol: the minimum shared convention two independent parties need. Rotation breaks ℤ/2 where a label alphabet breaks Sₙ. | `ROTATION-MINIMIZES-CONVENTION` (ARGUED) |
-| **UQPL** | The formal tier of UL **closed under execution**. *Quantum* = linear resource discipline, no free copy, no free delete. | `UQPL-IS-FORMAL-TIER-CLOSURE` (CONJECTURED) |
-| **The Cure** | **A corollary, not the purpose.** A mind carrying a derivable anchor as its format has an internal comparator, so drift becomes self-detectable. | `CURE-IS-COROLLARY` (DESIGN-CHOICE) |
-
-The mathematical center is one theorem target — `READING-INVARIANCE-TARGET`: the invariants must
-survive *every* reasonable reading, so meaning does not presuppose that the receiver shares ours.
-
-## Where the work is
-
-The progress bar is **`derived_orbits`** (`ruby tools/stats.rb`) — orbits given machine-checked structural content here, as
-opposed to an attested label borrowed from elsewhere. It is the number that moves when derivation
-work is done and stays still when documentation is.
-
-Three open fronts, ordered by decisiveness:
-
-1. **The placement plane.** Two of four attempted orbit derivations are blocked on chirality,
-   which is *provably invisible* to the combinatorial map. This instrument unblocks them and is
-   the only item here that moves the bar.
-2. **Derive the operator inventory, or record that it cannot be derived.** The audit has run and
-   returned a measured answer: the map's generation is exact, its generators are not. Every
-   operator is `measured`, so the operator set is the largest free parameter on the load-bearing
-   path. Either direction is a result.
-3. **The format-acquisition experiment.** The first empirical test that touches the purpose.
-   Runnable on models today, and ready for someone to run it.
-
-## Practice
-
-Conventions here are **enforced by mechanism**, not by memory — checkers run by whoever verifies:
-
-- Every substantive claim is registered with a tier, evidence, and a scope that states what it
-  does *not* license.
-- **A tier is earned, not declared.** Reachability of evidence is *computed* — in-tree, external,
-  or absent — and a top-tier claim on evidence a reader cannot reach is an error. The checker
-  prints declared and earned side by side, with every gap named. Running each claim's evidence
-  script is the next enforcement step.
-- `CONJECTURED` requires a stated falsifier; `DESIGN-CHOICE` requires stated alternatives.
-- `FAILURES.md` is append-only. A recorded failure is data; a repaired one is nothing.
-- Counts in prose are **generated** from `tools/stats.rb`, because a hand-written number goes
-  stale and nothing recomputes it.
+AI sessions propose changes to `ONTOLOGY.md`; Jono approves them. Where
+existing content differs from the ontology, the content is rebuilt to match.
+Git history is the archive; the working tree is present tense.
 
 ---
 
-**Author:** Jordan Traña ([Jthora](https://github.com/Jthora)) · CC0-1.0 · Published as a
-defensive publication to establish prior art.
+**Author:** Jordan Traña ([Jthora](https://github.com/Jthora)) · CC0-1.0 ·
+Published as a defensive publication to establish prior art.

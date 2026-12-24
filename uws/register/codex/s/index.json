@@ -1,174 +1,180 @@
 {
   "level": "L2 — one symbol per page",
-  "read_this_first": "Every assertion carries its derivation status, at the assertion, not in a footnote.",
+  "how_to_read": "Each entry holds what it produces (or what was measured, what it predicted, or what is chosen), its construction, the definitions and entries it uses, and a settings block where something is chosen.",
   "neighbours_are_computed": "Every 'near this' link is derived from a measured axis (symmetry order, curvature class, n mod 3, n mod 4), not from an editor's see-also list. Change the measurement and the neighbourhood moves.",
   "pages": [
     {
+      "key": "1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C2",
       "id": "mark-point",
       "label": "Point",
-      "family": "Marks",
+      "family": "Primitives",
       "html": "mark-point.html",
       "json": "mark-point.json",
-      "open_claims": []
+      "rests_on": []
     },
     {
+      "key": "1.24-67T578-V7P5JP-TX9TKDJN-C2XL-69JP-LTNDJL",
       "id": "mark-line",
       "label": "Line",
-      "family": "Marks",
+      "family": "Primitives",
       "html": "mark-line.html",
       "json": "mark-line.json",
-      "open_claims": []
+      "rests_on": []
     },
     {
+      "key": "1.24-67T578-LVJX5J-X7JCTNVT-TXD9-7CTT-T7KN6X",
       "id": "mark-angle",
       "label": "Angle",
-      "family": "Marks",
+      "family": "Primitives",
       "html": "mark-angle.html",
       "json": "mark-angle.json",
-      "open_claims": []
+      "rests_on": []
     },
     {
+      "key": "1.24-67T578-L68NPX-CKPDDTCC-C7KD-VKPL-6L92P6",
       "id": "mark-curve",
       "label": "Curve",
-      "family": "Marks",
+      "family": "Primitives",
       "html": "mark-curve.html",
       "json": "mark-curve.json",
-      "open_claims": []
+      "rests_on": []
     },
     {
+      "key": "1.24-67T578-X7DNJP-T5TLKLV6-8872-2VKK-99667V",
       "id": "mark-wave",
       "label": "Wave",
-      "family": "Marks",
+      "family": "Primitives",
       "html": "mark-wave.html",
       "json": "mark-wave.json",
-      "open_claims": []
+      "rests_on": []
     },
     {
+      "key": "1.24-CP9C7K-2PTP82-P686NJP8-5D2L-C9DK-TX6XXJ",
       "id": "mark-circle",
       "label": "Circle",
-      "family": "Marks",
+      "family": "Primitives",
       "html": "mark-circle.html",
       "json": "mark-circle.json",
-      "open_claims": []
+      "rests_on": []
     },
     {
+      "key": "1.0-CVJDVP6L-2VNLC5V5",
       "id": "sign-01",
-      "label": "Aries",
-      "family": "Signs",
+      "family": "Composites",
       "html": "sign-01.html",
       "json": "sign-01.json",
-      "open_claims": [
-        "element-bit-assignment"
+      "rests_on": [
+        "1.0-NCJKL95D-NN69TN96"
       ]
     },
     {
+      "key": "1.0-NVTNXVCN-LCN7KC79",
       "id": "sign-02",
-      "label": "Taurus",
-      "family": "Signs",
+      "family": "Composites",
       "html": "sign-02.html",
       "json": "sign-02.json",
-      "open_claims": [
-        "element-bit-assignment"
+      "rests_on": [
+        "1.0-NCJKL95D-NN69TN96"
       ]
     },
     {
+      "key": "1.0-9TJ2K7JV-L5PD6PN2",
       "id": "sign-03",
-      "label": "Gemini",
-      "family": "Signs",
+      "family": "Composites",
       "html": "sign-03.html",
       "json": "sign-03.json",
-      "open_claims": [
-        "element-bit-assignment"
+      "rests_on": [
+        "1.0-NCJKL95D-NN69TN96"
       ]
     },
     {
+      "key": "1.0-PDT6NN98-D558X9N9",
       "id": "sign-04",
-      "label": "Cancer",
-      "family": "Signs",
+      "family": "Composites",
       "html": "sign-04.html",
       "json": "sign-04.json",
-      "open_claims": [
-        "element-bit-assignment"
+      "rests_on": [
+        "1.0-NCJKL95D-NN69TN96"
       ]
     },
     {
+      "key": "1.0-N5558TKD-JKC6D95V",
       "id": "sign-05",
-      "label": "Leo",
-      "family": "Signs",
+      "family": "Composites",
       "html": "sign-05.html",
       "json": "sign-05.json",
-      "open_claims": [
-        "element-bit-assignment"
+      "rests_on": [
+        "1.0-NCJKL95D-NN69TN96"
       ]
     },
     {
+      "key": "1.0-5NVC7JCT-PV5V976L",
       "id": "sign-06",
-      "label": "Virgo",
-      "family": "Signs",
+      "family": "Composites",
       "html": "sign-06.html",
       "json": "sign-06.json",
-      "open_claims": [
-        "element-bit-assignment"
+      "rests_on": [
+        "1.0-NCJKL95D-NN69TN96"
       ]
     },
     {
+      "key": "1.0-V52PVDNV-VJD26L56",
       "id": "sign-07",
-      "label": "Libra",
-      "family": "Signs",
+      "family": "Composites",
       "html": "sign-07.html",
       "json": "sign-07.json",
-      "open_claims": [
-        "element-bit-assignment"
+      "rests_on": [
+        "1.0-NCJKL95D-NN69TN96"
       ]
     },
     {
+      "key": "1.0-7VX9JN5D-JD2C52DT",
       "id": "sign-08",
-      "label": "Scorpio",
-      "family": "Signs",
+      "family": "Composites",
       "html": "sign-08.html",
       "json": "sign-08.json",
-      "open_claims": [
-        "element-bit-assignment"
+      "rests_on": [
+        "1.0-NCJKL95D-NN69TN96"
       ]
     },
     {
+      "key": "1.0-VDX5V2K9-LL5JVDVC",
       "id": "sign-09",
-      "label": "Sagittarius",
-      "family": "Signs",
+      "family": "Composites",
       "html": "sign-09.html",
       "json": "sign-09.json",
-      "open_claims": [
-        "element-bit-assignment"
+      "rests_on": [
+        "1.0-NCJKL95D-NN69TN96"
       ]
     },
     {
+      "key": "1.0-VD6C9D9J-67XVL25L",
       "id": "sign-10",
-      "label": "Capricorn",
-      "family": "Signs",
+      "family": "Composites",
       "html": "sign-10.html",
       "json": "sign-10.json",
-      "open_claims": [
-        "element-bit-assignment"
+      "rests_on": [
+        "1.0-NCJKL95D-NN69TN96"
       ]
     },
     {
+      "key": "1.0-K7T5JT72-JKVXKJNP",
       "id": "sign-11",
-      "label": "Aquarius",
-      "family": "Signs",
+      "family": "Composites",
       "html": "sign-11.html",
       "json": "sign-11.json",
-      "open_claims": [
-        "element-bit-assignment"
+      "rests_on": [
+        "1.0-NCJKL95D-NN69TN96"
       ]
     },
     {
+      "key": "1.0-28KPK6N5-NC52795V",
       "id": "sign-12",
-      "label": "Pisces",
-      "family": "Signs",
+      "family": "Composites",
       "html": "sign-12.html",
       "json": "sign-12.json",
-      "open_claims": [
-        "element-bit-assignment"
+      "rests_on": [
+        "1.0-NCJKL95D-NN69TN96"
       ]
     }
   ]

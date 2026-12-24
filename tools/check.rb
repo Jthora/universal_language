@@ -6,12 +6,11 @@
 
 strict = ARGV.include?('--strict')
 checks = [
-  ['claim registry tier discipline', 'check-claims.rb'],
+  ['catalog keys and references',    'check-catalog.rb'],
   ['internal references resolve',    'check-links.rb'],
   ['no retired counts in the tree',  'check-retired-content.rb'],
   ['caveats travel with citations',  'check-caveats.rb'],
   ['scope corrections propagate',    'check-propagation.rb'],
-  ['notes convention holds',         'check-notes.rb'],
   ['seed index matches the tree',    'check-index.rb'],
   ['derivation premises propagate', 'check-derivation-premises.rb'],
   ['stated counts are generated', 'check-counts.rb'],

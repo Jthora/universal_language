@@ -1,102 +1,100 @@
 {
+  "key": "1.0-9TJ2K7JV-L5PD6PN2",
   "id": "sign-03",
-  "label": "Gemini",
-  "family": "Signs",
-  "summary": "n = 3 · Mutable Air — the cell, derived; the label on it, not",
+  "family": "Composites",
   "identity": [
     [
       "n",
-      3,
-      null
+      3
     ],
     [
       "geometry",
-      "arc  (n mod 3 = 0)",
-      "derived"
-    ],
-    [
-      "modality",
-      "Mutable",
-      "derived"
+      "arc  (n mod 3 = 0)"
     ],
     [
       "apex",
-      "up",
-      "derived_given"
+      "up"
     ],
     [
       "crossbar",
-      "True",
-      "derived"
+      "True"
     ],
     [
-      "element",
-      "Air  (n mod 4 = 3)",
-      "undetermined"
+      "n mod 4",
+      "3"
     ]
   ],
-  "asserts": [
+  "entries": [
     {
-      "claim": "z12-factors",
-      "status": "derived",
-      "statement": "Z/12 = Z/3 x Z/4, so 3 modalities x 4 elements covers twelve cells with no repeat and no gap.",
-      "derivation": "gcd(3,4)=1, Chinese Remainder Theorem. This is why there are twelve, not an observation that there happen to be.",
-      "finding": "F48"
+      "key": "1.0-DNPJ79XC-NT2DN6DJ",
+      "produces": "Z/12 = Z/3 x Z/4, so three run geometries (the Angle's one corner, the Staple's two, the Curve's none) and four direction-and-crossbar classes (apex up or down, a crossbar drawn or not) cover twelve cells with no repeat and no gap.",
+      "construction": "gcd(3,4)=1, so by the Chinese Remainder Theorem n -> (n mod 3, n mod 4) is a bijection from Z/12 onto Z/3 x Z/4: the geometry is n mod 3, the direction n mod 2, and the crossbar is drawn when n mod 4 is 2 or 3. The Staple is a Line with an upright at each end. This is why there are twelve, not an observation that there happen to be.",
+      "definitions": [
+        "1.0-9LNV699V-7T55DDVX",
+        "1.0-V8KCK262-7X5265X8",
+        "1.0-VV88KNX5-VJXXDP7K",
+        "1.0-57XN9JP9-7CVJLDC5",
+        "1.0-XVP7LTP2-XCJNLP8L"
+      ],
+      "reading_notes": "F48"
     }
   ],
-  "carries_undetermined": [
+  "rests_on": [
     {
-      "claim": "element-bit-assignment",
-      "status": "derived_given",
-      "statement": "up+unbarred is Fire, up+barred is Air, down+unbarred is Water, down+barred is Earth.",
-      "derivation": "THE DIRECTION BIT IS DENSITY. F19 records, and F70 confirms on a second artifact, that the elements ARE the states of matter: Fire = Plasma, Air = Gas, Water = Liquid, Earth = Solid. Split the four phases by density and plasma and gas are the rarefied pair, liquid and solid the dense pair; buoyancy lifts the first and sinks the second. That is the direction bit, four for four, one property throughout -- not 'fire rises' about one element but a single threshold on a single quantity sorting all four. And it derives exactly the half that needed deriving: the PARTITION, not which side of the page each lands on, which `direction-is-read-as-contrast` says the notation never reads anyway.",
-      "given": "the states-of-matter identification (F19/F70), and ordinary conditions, under which the density ordering of the four phases holds.",
-      "success_condition": "THE DIRECTION BIT IS REACHED (F148). What remains is the CROSSBAR bit, which partitions {Air, Earth} against {Fire, Water} -- in phases, {Gas, Solid} against {Plasma, Liquid}. F140 gave the bit a reading, open end versus bounded level, which the corpus itself names Destiny and Reality. What is missing is a property of the four phases that groups gas with solid against plasma with liquid. Density does not: solid and gas are the extremes of that ordering, not a pair. A pattern that fits and is NOT evidence: along the transition chain Solid-Liquid-Gas-Plasma the bit is the parity of the position, with positions 1 and 3 barred. With four items and two bits any assignment can be so described, and parity names no physical property. Recorded as F47 recorded the opponent-colour coincidence.",
-      "scope": "The direction bit only. The crossbar bit has a reading (F140) and no derivation. And the derivation runs through a physical identification, so it grounds the notation in matter rather than in geometry -- which is what the original success condition warned about, met by making the import explicit and total rather than anecdotal.",
-      "finding": "F51 -> F140 -> F148"
+      "key": "1.0-NCJKL95D-NN69TN96",
+      "produces": "Direction and crossbar are two binary settings of a composite: the apex points up or down, and a crossbar, a horizontal Line, is drawn or not. Their four cells -- up and unbarred, down and barred, up and barred, down and unbarred -- are the composites with n mod 4 = 1, 2, 3 and 0.",
+      "construction": "The apex is the one corner of the figure that offers a direction, so the figure reads up or down; the crossbar is a Line drawn with the figure or not. The two settings are independent, so together they make four cells, and n mod 4 reaches each once (1.0-DNPJ79XC-NT2DN6DJ): the direction bit is n mod 2, and the crossbar bit is n mod 4 in {2, 3}. The notation reads the direction bit as a contrast between figures on one canvas, never as which side of the page each lands on (1.0-XTPLXPT8-8LJ8CTCN).",
+      "definitions": [
+        "1.0-VV88KNX5-VJXXDP7K",
+        "1.0-57XN9JP9-7CVJLDC5",
+        "1.0-VJXKDDT8-V5JDKJLD"
+      ],
+      "settings": {
+        "chosen": "which way is up on the page, and so which of the two directions is called up; the notation reads only their contrast."
+      },
+      "holds_for": "The twelve composites the rule generates, as drawn on the sheets.",
+      "reading_notes": "F51 -> F140 -> F148"
     }
   ],
   "near": [
     {
-      "axis": "same geometry — Mutable",
+      "axis": "same geometry",
       "because": "n mod 3 is equal",
-      "status": "derived",
       "items": [
         {
+          "key": "1.0-5NVC7JCT-PV5V976L",
           "id": "sign-06",
-          "label": "Virgo",
-          "kind": "sign",
+          "kind": "composite",
           "arg": 6
         },
         {
+          "key": "1.0-VDX5V2K9-LL5JVDVC",
           "id": "sign-09",
-          "label": "Sagittarius",
-          "kind": "sign",
+          "kind": "composite",
           "arg": 9
         },
         {
+          "key": "1.0-28KPK6N5-NC52795V",
           "id": "sign-12",
-          "label": "Pisces",
-          "kind": "sign",
+          "kind": "composite",
           "arg": 12
         }
       ]
     },
     {
-      "axis": "same element — Air",
+      "axis": "same element",
       "because": "n mod 4 is equal",
-      "status": "derived",
       "items": [
         {
+          "key": "1.0-V52PVDNV-VJD26L56",
           "id": "sign-07",
-          "label": "Libra",
-          "kind": "sign",
+          "kind": "composite",
           "arg": 7
         },
         {
+          "key": "1.0-K7T5JT72-JKVXKJNP",
           "id": "sign-11",
-          "label": "Aquarius",
-          "kind": "sign",
+          "kind": "composite",
           "arg": 11
         }
       ]
@@ -104,32 +102,24 @@
     {
       "axis": "opposite",
       "because": "n + 6; the antipode of the twelve-cycle",
-      "status": "conventional",
       "items": [
         {
+          "key": "1.0-VDX5V2K9-LL5JVDVC",
           "id": "sign-09",
-          "label": "Sagittarius",
-          "kind": "sign",
+          "kind": "composite",
           "arg": 9
         }
-      ]
+      ],
+      "settings": {
+        "chosen": "this neighbour relation is a chosen setting"
+      }
     }
   ],
   "prev": [
-    "sign-02",
-    "Taurus"
+    "sign-02"
   ],
   "next": [
-    "sign-04",
-    "Cancer"
+    "sign-04"
   ],
-  "status_vocabulary": {
-    "derived": "assert freely; the derivation is in `derivation`",
-    "derived_given": "assert only together with its `given` premise",
-    "measured": "assert as a fact about these artifacts, not as necessity",
-    "undetermined": "use, do not assert; `success_condition` says what would settle it",
-    "conventional": "assert as a choice, never as a result",
-    "withdrawn": "do not assert; retained so citations resolve to the retraction"
-  },
-  "read_this_first": "Every assertion carries its derivation status, at the assertion, not in a footnote."
+  "how_to_read": "Each entry holds what it produces (or what was measured, what it predicted, or what is chosen), its construction, the definitions and entries it uses, and a settings block where something is chosen."
 }

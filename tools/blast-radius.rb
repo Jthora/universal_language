@@ -27,7 +27,9 @@ require 'yaml'
 require 'json'
 require 'set'
 
-claims = YAML.load_file('claims.yaml')['claims']
+require_relative 'catalog'
+
+claims = Catalog.entries.map { |c| c.merge('id' => c['key'], 'first' => Catalog.first_field(c)) }
 by_id  = claims.to_h { |c| [c['id'].to_s, c] }
 
 # Edge direction: a claim recording `scope_reviewed: [HUB]` has READ the hub's scope and tied its
@@ -43,7 +45,7 @@ by_id  = claims.to_h { |c| [c['id'].to_s, c] }
 #   valid — which is how a collapsed anchor goes on doing damage through people who feel fine.
 dependents = Hash.new { |h, k| h[k] = [] }
 claims.each do |c|
-  Array(c['scope_reviewed']).each { |hub| dependents[hub.to_s] << c['id'].to_s }
+  Array(c['holds_for_checked_against']).each { |hub| dependents[hub.to_s] << c['id'].to_s }
 end
 
 def fallout(root, dependents)
@@ -65,7 +67,7 @@ end
 if ARGV.include?('--census')
   rows = by_id.keys.map do |id|
     set, = fallout(id, dependents)
-    { 'id' => id, 'tier' => by_id[id]['tier'], 'blast' => set.size }
+    { 'id' => id, 'first' => by_id[id]['first'], 'blast' => set.size }
   end.sort_by { |r| [-r['blast'], r['id']] }
 
   carriers = rows.count { |r| r['blast'].positive? }
@@ -79,7 +81,7 @@ if ARGV.include?('--census')
   puts
   top = rows.select { |r| r['blast'].positive? }.first(15)
   puts 'MOST LOAD-BEARING:'
-  top.each { |r| puts format('  %-3d  %-9s %s', r['blast'], r['tier'], r['id']) }
+  top.each { |r| puts format('  %-3d  %-9s %s', r['blast'], r['first'], r['id']) }
   puts
   puts 'CAVEAT — this walks `scope_reviewed` edges only. A claim used in prose but never recorded'
   puts 'as a scope dependency is INVISIBLE here, so these numbers are lower bounds, not totals.'
@@ -87,8 +89,9 @@ if ARGV.include?('--census')
 end
 
 root = ARGV.find { |a| !a.start_with?('--') }
-abort "usage: ruby tools/blast-radius.rb CLAIM-ID [--json] | --census" unless root
-abort "no such claim: #{root}" unless by_id.key?(root)
+abort "usage: ruby tools/blast-radius.rb ENTRY-KEY [--json] | --census" unless root
+root = Catalog.aliases.fetch(root, root)
+abort "no such entry: #{root}" unless by_id.key?(root)
 
 set, depth = fallout(root, dependents)
 ordered = set.to_a.sort_by { |d| [depth[d], d] }
@@ -96,13 +99,13 @@ ordered = set.to_a.sort_by { |d| [depth[d], d] }
 if ARGV.include?('--json')
   puts JSON.pretty_generate('root' => root, 'blast_radius' => set.size,
                             'falls' => ordered.map { |d| { 'id' => d, 'hops' => depth[d],
-                                                           'tier' => by_id[d]['tier'] } })
+                                                           'first' => by_id[d]['first'] } })
   exit 0
 end
 
 c = by_id[root]
 puts "=== if #{root} falls ============================"
-puts "tier: #{c['tier']}"
+puts "first field: #{c['first']}"
 puts
 if set.empty?
   puts 'BLAST RADIUS: 0 — nothing recorded depends on it.'
@@ -110,7 +113,7 @@ if set.empty?
   puts 'either genuinely independent or never wired in.'
 else
   puts "BLAST RADIUS: #{set.size} claim(s) lose a scope they acknowledged, by hops:"
-  ordered.each { |d| puts format('  %d hop%s  %-9s %s', depth[d], depth[d] == 1 ? ' ' : 's', by_id[d]['tier'], d) }
+  ordered.each { |d| puts format('  %d hop%s  %-9s %s', depth[d], depth[d] == 1 ? ' ' : 's', by_id[d]['first'], d) }
   puts
   puts "SURVIVES: #{claims.length - set.size - 1} of #{claims.length - 1} other claims are untouched."
   puts 'That subtraction is the point. A reader who can compute this set loses exactly it and'

@@ -1,12 +1,17 @@
 {
   "orbit": 77,
+  "key": "1.0-226XNP57-2TXTXCJN",
   "members": [
     "superpose_displaced(Wave,Curve)"
   ],
+  "member_keys": {
+    "superpose_displaced(Wave,Curve)": "1.24-NNNK8T-679LVX-P8V7DDPN-K8PD-9C7V-2K9N7T"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-NNNK8T-679LVX-P8V7DDPN-K8PD"
+  ],
   "symmetry": "1",
   "curvature": "smooth",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "0",

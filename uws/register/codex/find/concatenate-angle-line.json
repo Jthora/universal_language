@@ -1,13 +1,19 @@
 {
   "orbit": 50,
+  "key": "1.0-DT95K6N9-DD9CNDJT",
   "members": [
     "concatenate(Line,Angle)",
     "concatenate(Angle,Line)"
   ],
+  "member_keys": {
+    "concatenate(Line,Angle)": "1.24-NNNK8T-2JNVV7-D66C87J2-J8PN-J96X-579V56",
+    "concatenate(Angle,Line)": "1.24-NNNK8T-2JNVV7-D66C87J2-J8PN-K2TD-KKDLXJ"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-NNNK8T-2JNVV7-D66C87J2-J8PN"
+  ],
   "symmetry": "1",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "0",

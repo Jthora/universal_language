@@ -42,39 +42,39 @@ seen.each do |scope, keys|
   end
 end
 
-claim_ids = File.read('claims.yaml', encoding: 'UTF-8')
-                .scan(/^\s+- id:\s*([A-Z0-9-]+)\s*$/).flatten
+claim_ids = File.read('catalog.yaml', encoding: 'UTF-8')
+                .scan(/^\s+- key:\s*(1\.0-[256789CDJKLNPTVX-]+)\s*$/).flatten
 
 check_path = lambda do |p, ctx|
   errors << "#{ctx}: path does not exist: #{p}" unless File.exist?(p)
 end
 check_claims = lambda do |ids, ctx|
   Array(ids).each do |cid|
-    errors << "#{ctx}: claim not in registry: #{cid}" unless claim_ids.include?(cid)
+    errors << "#{ctx}: entry not in catalog.yaml: #{cid}" unless claim_ids.include?(cid)
   end
 end
 
 # entry points + roots
 (index['entry_points'] || {}).each { |k, p| check_path.call(p, "entry_points.#{k}") }
-%w[claims_root failures_root].each { |k| check_path.call(index[k], k) if index[k] }
-(index['program_notes'] || []).each { |p| check_path.call(p, 'program_notes') }
+%w[catalog_root results_root].each { |k| check_path.call(index[k], k) if index[k] }
+check_claims.call(index['program_entries'], 'program_entries')
 check_claims.call(index['contract'], 'contract')
 
 # the stack
 (index['stack'] || {}).each do |layer, spec|
   (spec['paths'] || []).each { |p| check_path.call(p, "stack.#{layer}") }
-  st = spec['status']
+  st = spec['stage']
   unless ALLOWED_STATUS.include?(st)
-    errors << "stack.#{layer}: status #{st.inspect} not in #{ALLOWED_STATUS.join('|')}"
+    errors << "stack.#{layer}: stage #{st.inspect} not in #{ALLOWED_STATUS.join('|')}"
   end
-  check_claims.call(spec['claims'], "stack.#{layer}")
+  check_claims.call(spec['entries'], "stack.#{layer}")
 end
 
 # the phases
 (index['phases'] || {}).each do |phase, spec|
-  st = spec['status']
+  st = spec['stage']
   unless ALLOWED_STATUS.include?(st)
-    errors << "phases.#{phase}: status #{st.inspect} not in #{ALLOWED_STATUS.join('|')}"
+    errors << "phases.#{phase}: stage #{st.inspect} not in #{ALLOWED_STATUS.join('|')}"
   end
   if spec['acceptance'].to_s.strip.empty?
     errors << "phases.#{phase}: no acceptance criterion — a phase without one cannot close"
@@ -84,7 +84,7 @@ end
 layers = (index['stack'] || {}).size
 phases = (index['phases'] || {}).size
 if errors.empty?
-  puts "index: #{layers} layers, #{phases} phases, #{claim_ids.size} registry claims visible"
+  puts "index: #{layers} layers, #{phases} phases, #{claim_ids.size} catalog entries visible"
   puts 'OK — the index matches the tree and the registry.'
   exit 0
 else

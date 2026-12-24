@@ -15,68 +15,62 @@
     {
       "row": 0,
       "col": 0,
-      "kind": "mark",
+      "kind": "primitive",
       "id": "Point",
       "symmetry-order": "inf",
       "curvature-class": "singular",
       "rotation-class": "invariant",
-      "status": "derived",
-      "derived-by": "rotation-class-is-symmetry-order; mark-polarity"
+      "derived-by": "1.0-6DPV992P-7TXK829L; 1.0-KJDK22D8-TV9XV8PT"
     },
     {
       "row": 0,
       "col": 1,
-      "kind": "mark",
+      "kind": "primitive",
       "id": "Circle",
       "symmetry-order": "inf",
       "curvature-class": "smooth",
       "rotation-class": "invariant",
-      "status": "derived",
-      "derived-by": "rotation-class-is-symmetry-order; mark-polarity"
+      "derived-by": "1.0-6DPV992P-7TXK829L; 1.0-KJDK22D8-TV9XV8PT"
     },
     {
       "row": 1,
       "col": 0,
-      "kind": "mark",
+      "kind": "primitive",
       "id": "Line",
       "symmetry-order": "2",
       "curvature-class": "singular",
       "rotation-class": "orientation-bearing",
-      "status": "derived",
-      "derived-by": "rotation-class-is-symmetry-order; mark-polarity"
+      "derived-by": "1.0-6DPV992P-7TXK829L; 1.0-KJDK22D8-TV9XV8PT"
     },
     {
       "row": 1,
       "col": 1,
-      "kind": "mark",
+      "kind": "primitive",
       "id": "Wave",
       "symmetry-order": "2",
       "curvature-class": "smooth",
       "rotation-class": "orientation-bearing",
-      "status": "derived",
-      "derived-by": "rotation-class-is-symmetry-order; mark-polarity"
+      "derived-by": "1.0-6DPV992P-7TXK829L; 1.0-KJDK22D8-TV9XV8PT"
     },
     {
       "row": 2,
       "col": 0,
-      "kind": "mark",
+      "kind": "primitive",
       "id": "Angle",
       "symmetry-order": "1",
       "curvature-class": "singular",
       "rotation-class": "modulating",
-      "status": "derived",
-      "derived-by": "rotation-class-is-symmetry-order; mark-polarity"
+      "derived-by": "1.0-6DPV992P-7TXK829L; 1.0-KJDK22D8-TV9XV8PT"
     },
     {
       "row": 2,
       "col": 1,
-      "kind": "mark",
+      "kind": "primitive",
       "id": "Curve",
       "symmetry-order": "1",
       "curvature-class": "smooth",
       "rotation-class": "modulating",
-      "status": "derived",
-      "derived-by": "rotation-class-is-symmetry-order; mark-polarity"
+      "derived-by": "1.0-6DPV992P-7TXK829L; 1.0-KJDK22D8-TV9XV8PT"
     }
   ],
   "machine_readable": "each <g class='cell'> carries title, desc and data-* attributes; no rendering required",
@@ -84,7 +78,7 @@
     "how": "Re-derive this bundle from source.",
     "commands": [
       "python3 tools/verify_symbology_grammar.py    # 12/12 off the sheets",
-      "python3 tools/symbology_glyph.py --check     # glyphs read back as their rule",
+      "python3 tools/symbology_glyph.py --check # figures read back as their rule",
       "python3 tools/symbol_combinations.py --closure"
     ]
   }

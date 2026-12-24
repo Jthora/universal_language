@@ -1,6 +1,6 @@
 {
   "sheet": "incidence",
-  "title": "Mark incidence across the corpus",
+  "title": "Mark incidence across the sheet set",
   "per_mark": {
     "Point": 15,
     "Line": 23,

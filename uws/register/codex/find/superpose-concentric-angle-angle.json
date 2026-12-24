@@ -1,12 +1,17 @@
 {
   "orbit": 29,
+  "key": "1.0-6PJ5JLVT-L5LLTNPD",
   "members": [
     "superpose_concentric(Angle,Angle)"
   ],
+  "member_keys": {
+    "superpose_concentric(Angle,Angle)": "1.24-67T578-LVJX5J-X7JCTNVT-TXD9-7CTT-T7KN6X"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-67T578-LVJX5J-X7JCTNVT-TXD9"
+  ],
   "symmetry": "1",
   "curvature": "singular",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "1",

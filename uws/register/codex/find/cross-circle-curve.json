@@ -1,15 +1,23 @@
 {
   "orbit": 70,
+  "key": "1.0-N6CNVJKL-KK8TD9CK",
   "members": [
     "superpose_concentric(Curve,Circle)",
     "superpose_concentric(Circle,Curve)",
     "cross(Curve,Circle)",
     "cross(Circle,Curve)"
   ],
+  "member_keys": {
+    "superpose_concentric(Curve,Circle)": "1.24-TXJJKP-JTLDKL-XDLPP2NT-DT79-8C96-XLTL6L",
+    "superpose_concentric(Circle,Curve)": "1.24-TXJJKP-JTLDKL-XDLPP2NT-DT79-8C96-XLTL6L",
+    "cross(Curve,Circle)": "1.24-TXJJKP-JTLDKL-XDLPP2NT-DT79-8C96-XLTL6L",
+    "cross(Circle,Curve)": "1.24-TXJJKP-JTLDKL-XDLPP2NT-DT79-8C96-8T2K92"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-TXJJKP-JTLDKL-XDLPP2NT-DT79"
+  ],
   "symmetry": "1",
   "curvature": "smooth",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "1",

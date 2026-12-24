@@ -1,63 +1,68 @@
 {
   "section": "scripts",
-  "title": "Writing systems compared",
-  "is_a_ul_comparison": false,
-  "why_not": "UL is not phonetic; the vocalization bridge does not exist yet. See claim ul-is-not-phonetic.",
+  "title": "Existing drawings from typefaces, measured",
+  "about": "Drawings from typefaces, located as instances by their provenance (font file and code point). Each set is keyed from its provenance. These are located instances; the measures below are read off a filled region, and no human name or category is used.",
   "measures": [
     "contours",
     "holes",
     "aspect",
     "ink"
   ],
-  "deliberately_absent": [
+  "not_measured": [
     "symmetry_order",
     "curvature_class"
   ],
-  "absent_because": "both assume a stroke; a glyph in a font is a filled region",
-  "scope": "facts about one typeface drawing one character, not about the script in the abstract",
-  "scripts": [
+  "not_measured_because": "both assume a run; a drawing in a font is a filled region",
+  "holds_for": "one typeface drawing one code point",
+  "next_construction": "fit each drawing with tools/symbol_dials.py and give it a construction key, so these instances are placed in the space by construction",
+  "drawing_sets": [
     {
-      "script": "Latin",
-      "lang": "en",
+      "key": "1.0-6XVKJNXL-N72V7K77",
       "font": "DejaVuSans.ttf",
-      "glyphs": [
+      "drawings": [
         {
-          "char": "O",
+          "codepoint": "U+004F",
+          "key": "1.0-TDPJV6PV-9DDD6X96",
           "contours": 2,
           "holes": 1,
           "aspect": 0.89,
           "ink": 0.37
         },
         {
-          "char": "I",
+          "codepoint": "U+0049",
+          "key": "1.0-J6JT7XN8-VNPXCKL6",
           "contours": 1,
           "holes": 0,
           "aspect": 0.14,
           "ink": 1.0
         },
         {
-          "char": "B",
+          "codepoint": "U+0042",
+          "key": "1.0-LV68KKNV-DTP75XV5",
           "contours": 3,
           "holes": 2,
           "aspect": 0.71,
           "ink": 0.54
         },
         {
-          "char": "S",
+          "codepoint": "U+0053",
+          "key": "1.0-LNLLL7TK-6C5K2P7P",
           "contours": 1,
           "holes": 0,
           "aspect": 0.68,
           "ink": 0.4
         },
         {
-          "char": "A",
+          "codepoint": "U+0041",
+          "key": "1.0-8TP7PDC8-7J7CL89K",
           "contours": 2,
           "holes": 1,
           "aspect": 0.92,
           "ink": 0.33
         },
         {
-          "char": "W",
+          "codepoint": "U+0057",
+          "key": "1.0-D9562JKK-KD56762D",
           "contours": 1,
           "holes": 0,
           "aspect": 1.27,
@@ -66,47 +71,52 @@
       ]
     },
     {
-      "script": "Ge'ez",
-      "lang": "am",
+      "key": "1.0-D78PKNT6-P8NL527L",
       "font": "FreeSerif.ttf",
-      "glyphs": [
+      "drawings": [
         {
-          "char": "ሀ",
+          "codepoint": "U+1200",
+          "key": "1.0-6775VC6J-87LPDXXC",
           "contours": 1,
           "holes": 0,
           "aspect": 0.8,
           "ink": 0.43
         },
         {
-          "char": "ለ",
+          "codepoint": "U+1208",
+          "key": "1.0-275DT5LK-JKJD8CD5",
           "contours": 1,
           "holes": 0,
           "aspect": 0.82,
           "ink": 0.39
         },
         {
-          "char": "ሐ",
+          "codepoint": "U+1210",
+          "key": "1.0-NTCCL8X2-7P9JN5CJ",
           "contours": 1,
           "holes": 0,
           "aspect": 1.27,
           "ink": 0.31
         },
         {
-          "char": "መ",
+          "codepoint": "U+1218",
+          "key": "1.0-VL98KT6K-LKT27X65",
           "contours": 3,
           "holes": 2,
           "aspect": 2.44,
           "ink": 0.49
         },
         {
-          "char": "ሠ",
+          "codepoint": "U+1220",
+          "key": "1.0-K9CDCK26-CXKC8878",
           "contours": 1,
           "holes": 0,
           "aspect": 1.88,
           "ink": 0.41
         },
         {
-          "char": "ረ",
+          "codepoint": "U+1228",
+          "key": "1.0-6KNXP8JD-CK7TV6X2",
           "contours": 1,
           "holes": 0,
           "aspect": 0.87,
@@ -115,47 +125,52 @@
       ]
     },
     {
-      "script": "Devanagari",
-      "lang": "hi",
+      "key": "1.0-KXXJNXK2-XJ8PKJVX",
       "font": "Lohit-Devanagari.ttf",
-      "glyphs": [
+      "drawings": [
         {
-          "char": "क",
+          "codepoint": "U+0915",
+          "key": "1.0-XP56V2KP-XKPT22N5",
           "contours": 1,
           "holes": 0,
           "aspect": 1.17,
           "ink": 0.34
         },
         {
-          "char": "ख",
+          "codepoint": "U+0916",
+          "key": "1.0-D2TT88D8-CD592K9N",
           "contours": 2,
           "holes": 1,
           "aspect": 1.28,
           "ink": 0.36
         },
         {
-          "char": "ग",
+          "codepoint": "U+0917",
+          "key": "1.0-TKJ97T58-LCNK6595",
           "contours": 1,
           "holes": 0,
           "aspect": 0.82,
           "ink": 0.3
         },
         {
-          "char": "घ",
+          "codepoint": "U+0918",
+          "key": "1.0-JKD2P5NT-2CXP5522",
           "contours": 2,
           "holes": 1,
           "aspect": 1.0,
           "ink": 0.33
         },
         {
-          "char": "ङ",
+          "codepoint": "U+0919",
+          "key": "1.0-NXDKKD8L-NVTCLPKV",
           "contours": 2,
           "holes": 0,
           "aspect": 1.14,
           "ink": 0.32
         },
         {
-          "char": "च",
+          "codepoint": "U+091A",
+          "key": "1.0-PX7TVCPL-XDDDL282",
           "contours": 1,
           "holes": 0,
           "aspect": 1.0,
@@ -164,47 +179,52 @@
       ]
     },
     {
-      "script": "Bengali",
-      "lang": "bn",
+      "key": "1.0-9X9557TC-TLDJV78P",
       "font": "Lohit-Bengali.ttf",
-      "glyphs": [
+      "drawings": [
         {
-          "char": "ক",
+          "codepoint": "U+0995",
+          "key": "1.0-NLK5J285-VXVKJ52K",
           "contours": 2,
           "holes": 1,
           "aspect": 1.12,
           "ink": 0.29
         },
         {
-          "char": "খ",
+          "codepoint": "U+0996",
+          "key": "1.0-J2C95CKC-LJP6T275",
           "contours": 1,
           "holes": 0,
           "aspect": 0.91,
           "ink": 0.24
         },
         {
-          "char": "গ",
+          "codepoint": "U+0997",
+          "key": "1.0-L58LNTT6-DJ6V6J6L",
           "contours": 1,
           "holes": 0,
           "aspect": 0.87,
           "ink": 0.23
         },
         {
-          "char": "ঘ",
+          "codepoint": "U+0998",
+          "key": "1.0-2LK595N7-29CNKJL6",
           "contours": 2,
           "holes": 1,
           "aspect": 0.99,
           "ink": 0.27
         },
         {
-          "char": "ঙ",
+          "codepoint": "U+0999",
+          "key": "1.0-VJV62X65-2KVK6NC6",
           "contours": 2,
           "holes": 1,
           "aspect": 0.91,
           "ink": 0.31
         },
         {
-          "char": "চ",
+          "codepoint": "U+099A",
+          "key": "1.0-8DX9CJTT-9XT2P7XX",
           "contours": 2,
           "holes": 1,
           "aspect": 0.9,
@@ -213,47 +233,52 @@
       ]
     },
     {
-      "script": "Thai",
-      "lang": "th",
+      "key": "1.0-J8KXVCP6-L9V79LX9",
       "font": "Loma.ttf",
-      "glyphs": [
+      "drawings": [
         {
-          "char": "ก",
+          "codepoint": "U+0E01",
+          "key": "1.0-D7TDPPPT-N6CT5CJT",
           "contours": 1,
           "holes": 0,
           "aspect": 0.84,
           "ink": 0.38
         },
         {
-          "char": "ข",
+          "codepoint": "U+0E02",
+          "key": "1.0-TNPL22LL-L5D5TXDT",
           "contours": 2,
           "holes": 1,
           "aspect": 0.98,
           "ink": 0.46
         },
         {
-          "char": "ค",
+          "codepoint": "U+0E04",
+          "key": "1.0-X92JJJPL-XD7VLVJL",
           "contours": 2,
           "holes": 1,
           "aspect": 0.9,
           "ink": 0.5
         },
         {
-          "char": "ฆ",
+          "codepoint": "U+0E06",
+          "key": "1.0-K57KJ6VV-VXP99LV7",
           "contours": 3,
           "holes": 2,
           "aspect": 1.08,
           "ink": 0.47
         },
         {
-          "char": "ง",
+          "codepoint": "U+0E07",
+          "key": "1.0-C8PCT7V9-NTVJPK5P",
           "contours": 2,
           "holes": 1,
           "aspect": 0.61,
           "ink": 0.45
         },
         {
-          "char": "จ",
+          "codepoint": "U+0E08",
+          "key": "1.0-82CXKK5J-NLCCJLKJ",
           "contours": 2,
           "holes": 1,
           "aspect": 0.8,
@@ -262,47 +287,52 @@
       ]
     },
     {
-      "script": "Khmer",
-      "lang": "km",
+      "key": "1.0-8JNCTKL5-K5LD2L68",
       "font": "KhmerOS.ttf",
-      "glyphs": [
+      "drawings": [
         {
-          "char": "ក",
+          "codepoint": "U+1780",
+          "key": "1.0-L72TLX6X-L59XK8KK",
           "contours": 2,
           "holes": 0,
           "aspect": 0.82,
           "ink": 0.36
         },
         {
-          "char": "ខ",
+          "codepoint": "U+1781",
+          "key": "1.0-7T55DT6L-JLT8792X",
           "contours": 2,
           "holes": 1,
           "aspect": 0.68,
           "ink": 0.42
         },
         {
-          "char": "គ",
+          "codepoint": "U+1782",
+          "key": "1.0-VPL8XJ9V-5VTP8C55",
           "contours": 2,
           "holes": 0,
           "aspect": 0.82,
           "ink": 0.4
         },
         {
-          "char": "ឃ",
+          "codepoint": "U+1783",
+          "key": "1.0-KTKNTDLJ-CC757DT8",
           "contours": 2,
           "holes": 1,
           "aspect": 1.5,
           "ink": 0.32
         },
         {
-          "char": "ង",
+          "codepoint": "U+1784",
+          "key": "1.0-682T6TPP-5X87KKNP",
           "contours": 3,
           "holes": 2,
           "aspect": 0.7,
           "ink": 0.38
         },
         {
-          "char": "ច",
+          "codepoint": "U+1785",
+          "key": "1.0-VD8KNJXJ-CT6P2PN5",
           "contours": 2,
           "holes": 1,
           "aspect": 0.82,
@@ -311,47 +341,52 @@
       ]
     },
     {
-      "script": "Myanmar",
-      "lang": "my",
+      "key": "1.0-NJCC2J55-2V8LPK2L",
       "font": "Padauk-Regular.ttf",
-      "glyphs": [
+      "drawings": [
         {
-          "char": "က",
+          "codepoint": "U+1000",
+          "key": "1.0-LXJDNVCN-5JCK92XD",
           "contours": 2,
           "holes": 0,
           "aspect": 1.9,
           "ink": 0.26
         },
         {
-          "char": "ခ",
+          "codepoint": "U+1001",
+          "key": "1.0-7TJ7779L-9JX27VVL",
           "contours": 1,
           "holes": 0,
           "aspect": 0.97,
           "ink": 0.36
         },
         {
-          "char": "ဂ",
+          "codepoint": "U+1002",
+          "key": "1.0-78X6CCKK-VKD8PKXV",
           "contours": 1,
           "holes": 0,
           "aspect": 1.0,
           "ink": 0.26
         },
         {
-          "char": "ဃ",
+          "codepoint": "U+1003",
+          "key": "1.0-LXJ2DN76-V6885V59",
           "contours": 2,
           "holes": 0,
           "aspect": 1.89,
           "ink": 0.27
         },
         {
-          "char": "င",
+          "codepoint": "U+1004",
+          "key": "1.0-NXN97TJL-XTJD8JV5",
           "contours": 1,
           "holes": 0,
           "aspect": 0.97,
           "ink": 0.28
         },
         {
-          "char": "စ",
+          "codepoint": "U+1005",
+          "key": "1.0-8DVCD7N2-DPT9N79P",
           "contours": 3,
           "holes": 1,
           "aspect": 1.0,
@@ -360,47 +395,52 @@
       ]
     },
     {
-      "script": "Hangul",
-      "lang": "ko",
+      "key": "1.0-DV9TCPVD-LTPX887C",
       "font": "NotoSansCJK-Regular.ttc",
-      "glyphs": [
+      "drawings": [
         {
-          "char": "ㅇ",
+          "codepoint": "U+3147",
+          "key": "1.0-LP5K6DV8-T7PXC2V6",
           "contours": 2,
           "holes": 1,
           "aspect": 1.13,
           "ink": 0.39
         },
         {
-          "char": "ㅁ",
+          "codepoint": "U+3141",
+          "key": "1.0-695P966C-8JJ77X58",
           "contours": 2,
           "holes": 1,
           "aspect": 1.19,
           "ink": 0.5
         },
         {
-          "char": "ㄱ",
+          "codepoint": "U+3131",
+          "key": "1.0-T2L62N98-J52JN7K9",
           "contours": 1,
           "holes": 0,
           "aspect": 1.19,
           "ink": 0.27
         },
         {
-          "char": "ㅅ",
+          "codepoint": "U+3145",
+          "key": "1.0-5D25TLKV-XN52TK9V",
           "contours": 1,
           "holes": 0,
           "aspect": 1.27,
           "ink": 0.24
         },
         {
-          "char": "ㄴ",
+          "codepoint": "U+3134",
+          "key": "1.0-259J2JKC-DDVCX755",
           "contours": 1,
           "holes": 0,
           "aspect": 1.23,
           "ink": 0.27
         },
         {
-          "char": "ㅂ",
+          "codepoint": "U+3142",
+          "key": "1.0-8KTJLXP2-56N58V7K",
           "contours": 2,
           "holes": 1,
           "aspect": 1.15,
@@ -409,47 +449,52 @@
       ]
     },
     {
-      "script": "Arabic",
-      "lang": "ar",
+      "key": "1.0-PV297DDD-6XN6LKJN",
       "font": "DejaVuSans.ttf",
-      "glyphs": [
+      "drawings": [
         {
-          "char": "ا",
+          "codepoint": "U+0627",
+          "key": "1.0-7VXL7X87-5L577776",
           "contours": 1,
           "holes": 0,
           "aspect": 0.12,
           "ink": 1.0
         },
         {
-          "char": "و",
+          "codepoint": "U+0648",
+          "key": "1.0-LPJ829L2-8LJ9KK8X",
           "contours": 2,
           "holes": 1,
           "aspect": 0.8,
           "ink": 0.45
         },
         {
-          "char": "ن",
+          "codepoint": "U+0646",
+          "key": "1.0-KXCTT6LD-N9V8L8KC",
           "contours": 1,
           "holes": 0,
           "aspect": 0.94,
           "ink": 0.29
         },
         {
-          "char": "م",
+          "codepoint": "U+0645",
+          "key": "1.0-28T6D6D5-V7X9L57X",
           "contours": 2,
           "holes": 1,
           "aspect": 0.78,
           "ink": 0.39
         },
         {
-          "char": "ل",
+          "codepoint": "U+0644",
+          "key": "1.0-P6PP9NVP-DK5JLJ8X",
           "contours": 1,
           "holes": 0,
           "aspect": 0.62,
           "ink": 0.25
         },
         {
-          "char": "ب",
+          "codepoint": "U+0628",
+          "key": "1.0-59T7668D-CXVVP268",
           "contours": 1,
           "holes": 0,
           "aspect": 1.61,
@@ -458,47 +503,52 @@
       ]
     },
     {
-      "script": "Georgian",
-      "lang": "ka",
+      "key": "1.0-DJ92TL9D-T8DLPP2P",
       "font": "DejaVuSans.ttf",
-      "glyphs": [
+      "drawings": [
         {
-          "char": "ა",
+          "codepoint": "U+10D0",
+          "key": "1.0-97CL7LTK-VDCNXP72",
           "contours": 1,
           "holes": 0,
           "aspect": 0.68,
           "ink": 0.37
         },
         {
-          "char": "ბ",
+          "codepoint": "U+10D1",
+          "key": "1.0-5DTT997D-6J2KCVD7",
           "contours": 2,
           "holes": 1,
           "aspect": 0.49,
           "ink": 0.37
         },
         {
-          "char": "გ",
+          "codepoint": "U+10D2",
+          "key": "1.0-TTNL6TJC-T5KCN8PJ",
           "contours": 2,
           "holes": 1,
           "aspect": 0.63,
           "ink": 0.38
         },
         {
-          "char": "დ",
+          "codepoint": "U+10D3",
+          "key": "1.0-C86P5XVX-72T87VX8",
           "contours": 2,
           "holes": 1,
           "aspect": 0.91,
           "ink": 0.37
         },
         {
-          "char": "ე",
+          "codepoint": "U+10D4",
+          "key": "1.0-JV2X5XKV-62L67KTX",
           "contours": 1,
           "holes": 0,
           "aspect": 0.51,
           "ink": 0.42
         },
         {
-          "char": "ვ",
+          "codepoint": "U+10D5",
+          "key": "1.0-9L95NNV8-TTLXD979",
           "contours": 1,
           "holes": 0,
           "aspect": 0.52,
@@ -507,47 +557,52 @@
       ]
     },
     {
-      "script": "Armenian",
-      "lang": "hy",
+      "key": "1.0-TKT62DPV-N9V7XT7D",
       "font": "DejaVuSans.ttf",
-      "glyphs": [
+      "drawings": [
         {
-          "char": "ա",
+          "codepoint": "U+0561",
+          "key": "1.0-28VJKD57-6TDXNJ7X",
           "contours": 1,
           "holes": 0,
           "aspect": 1.42,
           "ink": 0.41
         },
         {
-          "char": "բ",
+          "codepoint": "U+0562",
+          "key": "1.0-8N9X526J-T9JJNL88",
           "contours": 1,
           "holes": 0,
           "aspect": 0.6,
           "ink": 0.41
         },
         {
-          "char": "գ",
+          "codepoint": "U+0563",
+          "key": "1.0-6TK95P8N-6V5PNNND",
           "contours": 2,
           "holes": 1,
           "aspect": 0.77,
           "ink": 0.36
         },
         {
-          "char": "դ",
+          "codepoint": "U+0564",
+          "key": "1.0-DN5PNV88-P7L2NN67",
           "contours": 1,
           "holes": 0,
           "aspect": 0.73,
           "ink": 0.33
         },
         {
-          "char": "ե",
+          "codepoint": "U+0565",
+          "key": "1.0-9J682L65-VP7NXKKN",
           "contours": 1,
           "holes": 0,
           "aspect": 0.6,
           "ink": 0.41
         },
         {
-          "char": "զ",
+          "codepoint": "U+0566",
+          "key": "1.0-9N6869J6-9DD6KPD5",
           "contours": 2,
           "holes": 1,
           "aspect": 0.77,

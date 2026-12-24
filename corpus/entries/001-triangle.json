@@ -1,21 +1,17 @@
 {
   "id": "001-triangle",
-  "tier": "VERIFIED",
+  "construction": {
+    "string": "v1 n24 z1 t90 | lobe.angled(closed,opening=90)",
+    "key": "1.24-CP9C7K-KPLC7L-7XJ6LJ5L-DPJ8-5TTX-9NJ859",
+    "reached_by": "the combination generator: close(Angle)",
+    "grain": "The map below holds for every closed angled lobe, whatever its opening: the structure category 1.24-CP9C7K-KPLC7L. The Enclosure (1.24-CP9C7K-2PTP82-P686NJP8-5D2L-C9DK-TX6XXJ) and the square of 016 share its connectivity block, 1.24-CP9C7K: one loop touching nothing."
+  },
   "description": "A simple closed curve as a 3-cycle. Jordan: it bounds exactly two regions.",
   "n_darts": 6,
   "rotations": {
-    "v0": [
-      0,
-      5
-    ],
-    "v1": [
-      2,
-      1
-    ],
-    "v2": [
-      4,
-      3
-    ]
+    "v0": [0, 5],
+    "v1": [2, 1],
+    "v2": [4, 3]
   },
   "expected": {
     "vertices": 3,
@@ -23,11 +19,7 @@
     "components": 1,
     "faces": 2,
     "genus": 0,
-    "degree_sequence": [
-      2,
-      2,
-      2
-    ]
+    "degree_sequence": [2, 2, 2]
   },
   "provenance": "map.rs::tests::triangle_has_two_faces",
   "teaches": "Module N: enclosure is not depicted, it is instantiated — the face count is a theorem about the mark."

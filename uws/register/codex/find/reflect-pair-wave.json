@@ -1,12 +1,17 @@
 {
   "orbit": 13,
+  "key": "1.0-CV6LX7DK-8D66KLJ6",
   "members": [
     "reflect_pair(Wave)"
   ],
+  "member_keys": {
+    "reflect_pair(Wave)": "1.24-2JN9PX-K5KN9V-DKKJV2NK-JV6T-K5P5-9DCKPV"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-2JN9PX-K5KN9V-DKKJV2NK-JV6T"
+  ],
   "symmetry": "2",
   "curvature": "smooth",
-  "meaning": "infinity (SymbolFolds)",
-  "status": "recorded",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "2",

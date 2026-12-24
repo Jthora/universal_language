@@ -1,12 +1,17 @@
 {
   "orbit": 92,
+  "key": "1.0-C6552JCN-VTKVX989",
   "members": [
     "cross(Wave,Wave)"
   ],
+  "member_keys": {
+    "cross(Wave,Wave)": "1.24-2JN9PX-XL5PT2-9TV2XNJL-L2PK-XJ7P-JLDDDP"
+  },
+  "mirror_grain_prefixes": [
+    "1.24-2JN9PX-XL5PT2-9TV2XNJL-L2PK"
+  ],
   "symmetry": "4",
   "curvature": "smooth",
-  "meaning": null,
-  "status": "undetermined",
   "strokes": 2,
   "components": 2,
   "mirror_axes": "0",

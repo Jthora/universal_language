@@ -28,28 +28,28 @@ require 'json'
 ROOT = File.expand_path('..', __dir__)
 Dir.chdir(ROOT)
 
-claims = YAML.load_file('claims.yaml')['claims']
-tiers  = claims.group_by { |c| c['tier'] }.transform_values(&:size)
+claims = YAML.load_file('catalog.yaml')['entries']
+FIRST  = %w[produces measured predicted chosen].freeze
+firsts = claims.group_by { |c| FIRST.find { |f| c.key?(f) } }.transform_values(&:size)
 
 register_path = 'uws/register/derivation-register.json'
 register = File.exist?(register_path) ? JSON.parse(File.read(register_path, encoding: 'UTF-8')) : nil
 
 stats = {
-  'claims_total'     => claims.size,
-  'claims_verified'  => tiers.fetch('VERIFIED', 0),
-  'claims_argued'    => tiers.fetch('ARGUED', 0),
-  'claims_conjectured' => tiers.fetch('CONJECTURED', 0),
-  'claims_design'    => tiers.fetch('DESIGN-CHOICE', 0),
-  'claims_retired'   => tiers.fetch('RETIRED', 0),
-  'claims_priority0' => claims.count { |c| c['priority'].to_s == '0' },
+  'entries_total'           => claims.size,
+  'entries_checked_by'      => claims.count { |c| c.key?('checked_by') },
+  'entries_worked_in'       => claims.count { |c| c.key?('worked_in') && !c.key?('checked_by') },
+  'entries_predicted_open'  => claims.count { |c| c.key?('predicted') && !c.key?('result') },
+  'entries_chosen'          => firsts.fetch('chosen', 0),
+  'entries_predicted_result' => claims.count { |c| c.key?('predicted') && c.key?('result') },
+  'entries_priority0'       => claims.count { |c| c['priority'].to_s == '0' },
   # `^## F-\d+ ` requires a space after the digits, which EXCLUDES the lettered correction
   # entries (F-012a, F-013a). That is intended — a correction to a failure is not a new failure —
   # but it was silent, and a count with an undocumented exclusion is the shape of F-039.
   'failures'         => File.read('FAILURES.md', encoding: 'UTF-8').scan(/^## F-\d+ /).size,
-  'notes'            => Dir.glob('research/notes/[0-9]*/').size,
   'checkers'         => Dir.glob('tools/check-*.rb').size,
   'corpus_entries'   => Dir.glob('corpus/entries/*.json').size,
-  'register_entries' => register ? register['claims'].size : 0,
+  'register_entries' => register ? register['entries'].size : 0,
 }
 
 # D1 of PROGRAM-SUCCESS-CONDITION has TWO numbers and they are not the same thing.
@@ -65,10 +65,12 @@ stats = {
 # are reported separately and never summed.
 if register && register['combination_space']
   cs = register['combination_space']
-  stats['atlas_orbits']       = cs['orbits']
-  stats['atlas_recorded']     = cs['recorded']
-  stats['atlas_undetermined'] = cs['undetermined']
-  stats['atlas_percent']      = ((100.0 * cs['recorded']) / cs['orbits']).round(1)
+  orbits = cs['orbits up to turn and mirror']
+  worded = cs['orbits carrying a sheet word (lore)']
+  stats['atlas_orbits']           = orbits
+  stats['atlas_with_sheet_word']  = worded
+  stats['atlas_no_sheet_word']    = cs['orbits with no sheet word']
+  stats['atlas_percent']          = ((100.0 * worded) / orbits).round(1)
 
   # TIGHTENED 2026-10-15, note 078, and tightened BEFORE anything was added to it so the change
   # cannot be a ratchet (075 REQ-3 forbids adjusting a normalisation until the number comes out
@@ -84,7 +86,7 @@ if register && register['combination_space']
   argued  = by_tier.reject { |t, _| t == 'VERIFIED' }.map(&:last).uniq - derived
   stats['derived_orbits']        = derived.size
   stats['derived_orbits_argued'] = argued.size
-  stats['derived_percent'] = ((100.0 * derived.size) / cs['orbits']).round(1)
+  stats['derived_percent'] = ((100.0 * derived.size) / orbits).round(1)
 end
 
 # --- import-consistency measurements (notes 076, 078) -----------------------------------------

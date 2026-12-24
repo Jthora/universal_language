@@ -1,6 +1,6 @@
 {
   "page": "framework",
-  "definitions_are_extracted_not_written": "Each definition is taken from the corpus page that owns the term. `definition_kind` says whether the page composed a one-sentence definition or whether this is its opening paragraph.",
+  "definitions_are_extracted_not_written": "Each definition is taken from the sheet set page that owns the term. `definition_kind` says whether the page composed a one-sentence definition or whether this is its opening paragraph.",
   "terms": [
     {
       "id": "ul",
@@ -20,7 +20,7 @@
       "why_it_matters_here": "The layer this site is a reference for: how meaning is written down as figures rather than spelled as sounds.",
       "source_page": "Universal_Symbology",
       "source_exists": true,
-      "definition": "Universal Symbology is the visual and symbolic expression layer of Universal Language — the system of symbols, glyphs, and geometric notations that allow UL to be written, read, calculated, and transmitted across all forms of consciousness (organic, artificial, or cosmic).",
+      "definition": "Universal Symbology is the visual and symbolic expression layer of Universal Language — the system of symbols, figures, and geometric notations that allow UL to be written, read, calculated, and transmitted across all forms of consciousness (organic, artificial, or cosmic).",
       "definition_kind": "lead paragraph",
       "analogy": "",
       "predicts": "",
@@ -29,13 +29,13 @@
     {
       "id": "comp",
       "name": "Composition",
-      "why_it_matters_here": "How the six marks become an unbounded set of figures. The operators on the landing are this machinery.",
+      "why_it_matters_here": "How the six primitives become an unbounded set of figures. The operators on the landing are this machinery.",
       "source_page": "Universal_Symbology_Composition",
       "source_exists": true,
-      "definition": "The six symbol-features are generators, not the whole alphabet; a small set of composition operators — orientation, scale, count, combination, placement — build every composite symbol and expression from them, as ordered trajectories through the semantic space.",
+      "definition": "The six symbol-features are generators, not the whole generating set; a small set of composition operators — orientation, scale, count, combination, placement — build every composite symbol and expression from them, as ordered trajectories through the semantic space.",
       "definition_kind": "composed",
-      "analogy": "Like an alphabet of strokes that becomes a limitless script once you can rotate, resize, repeat, combine, and position them — the letters are few, the words unbounded.",
-      "predicts": "That composition is one operation at every scale (inside a symbol and between symbols), that the transformation layer IS this composition machinery, and that a spoken syllable is the same trajectory as a composite glyph in another medium.",
+      "analogy": "Like a generating set of strokes that becomes a limitless script once you can rotate, resize, repeat, combine, and position them — the units are few, the words unbounded.",
+      "predicts": "That composition is one operation at every scale (inside a symbol and between symbols), that the transformation layer IS this composition machinery, and that a spoken syllable is the same trajectory as a composite figure in another medium.",
       "remember": ""
     },
     {
@@ -56,7 +56,7 @@
       "why_it_matters_here": "Which well-formed expressions are meaningful, and to whom.",
       "source_page": "Universal_Grammar",
       "source_exists": true,
-      "definition": "Universal Grammar in the FusionGirl universe is the complete set of structural rules that determine whether an expression in Universal Language is well-formed — meaningful, internally consistent, and interpretable by any conscious system (organic, artificial, or cosmic).",
+      "definition": "Universal Grammar is the set of structural rules by which an expression in Universal Language is well-formed: constructible from the definitions, internally consistent, and readable by any system that holds the same definitions, organic, artificial or cosmic.",
       "definition_kind": "lead paragraph",
       "analogy": "",
       "predicts": "",
@@ -68,10 +68,10 @@
       "why_it_matters_here": "How the notation is inscribed and read back — the cell, the page, the reading order.",
       "source_page": "Universal_Writing_System",
       "source_exists": true,
-      "definition": "The Universal Writing System inscribes meaning in two layers — a small set of iconic symbol-features (the alphabet: what each mark is) arranged by image-schema spatial relations (the grammar: how marks are placed) — so that the arrangement itself carries meaning.",
+      "definition": "The Universal Writing System inscribes meaning in two layers — a small set of geometric symbol-features (the generating set: what each mark is) arranged by image-schema spatial relations (the grammar: how marks are placed) — so that the arrangement itself carries meaning.",
       "definition_kind": "composed",
       "analogy": "Chemistry has atoms and bonds; here the symbol-features are the atoms and the spatial relations are the bonds — a point inside a circle means \"contained\" because of where it sits, not just what it is.",
-      "predicts": "That a reader who knows the features and the relations can decode an expression never seen before, because the geometry is iconic — the shape resembles the meaning.",
+      "predicts": "That a reader who knows the features and the relations can decode an expression never seen before, because the geometry is geometric — the shape resembles the meaning.",
       "remember": ""
     },
     {
@@ -83,16 +83,16 @@
       "definition": "The Universal Symbolic Geometry System is the whole framework — a family of symmetry geometries (one per regular polytope) onto which semantics, sound, and structure are mapped, organized by a numerical base ladder and anchored to real symmetry mathematics.",
       "definition_kind": "composed",
       "analogy": "It is an atlas of shapes-of-meaning: each regular solid (and, one dimension up, each regular polytope) is a chart, and the whole is the collection of charts and the maps between them.",
-      "predicts": "That there are exactly three distinct semantic geometries in 3D (not five), that expressive richness peaks in dimensions 3–4 and collapses above, and which mathematical toolkit fits which tier.",
+      "predicts": "That there are exactly three distinct semantic geometries in 3D (not five), that expressive richness peaks in dimensions 3–4 and collapses above, and which mathematical toolkit fits which level.",
       "remember": ""
     },
     {
       "id": "uas",
-      "name": "Universal Astrological Symbology",
-      "why_it_matters_here": "The branch the twelve signs belong to. Those signs are attested from source cards, not derived from the marks.",
+      "name": "Universal Inherited Symbology",
+      "why_it_matters_here": "The branch the twelve composites belong to. Those signs are attested from source cards, not derived from the marks.",
       "source_page": "Universal_Astrological_Symbology",
       "source_exists": true,
-      "definition": "Universal Astrological Symbology is the branch of Universal Symbology concerned with the astrological symbol tower: how the zodiac's twelve signs, their elements, modalities, cusps and decans arise as compositions of the geometric base symbols rather than as an inherited list of arbitrary glyphs.",
+      "definition": "Universal Inherited Symbology is the branch of Universal Symbology that builds the compositional tower: rows of constructions in which each layer is spelled from the layer below, starting from the primitives of the generating set.",
       "definition_kind": "lead paragraph",
       "analogy": "",
       "predicts": "",

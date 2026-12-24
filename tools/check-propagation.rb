@@ -34,18 +34,18 @@ require 'yaml'
 ROOT = File.expand_path('..', __dir__)
 Dir.chdir(ROOT)
 
-claims = YAML.load_file('claims.yaml')['claims']
+claims = YAML.load_file('catalog.yaml')['entries'].map { |c| c.merge('id' => c['key']) }
 by_id  = claims.each_with_object({}) { |c, h| h[c['id']] = c }
 
-# Hubs are claims carrying a scope condition — the thing dependents can silently miss.
-hubs = claims.select { |c| c['scope'].to_s.strip.length > 40 }.map { |c| c['id'] }
+# Hubs are entries carrying a holds_for condition — what dependents can miss.
+hubs = claims.select { |c| c['holds_for'].to_s.strip.length > 40 }.map { |c| c['id'] }
 
 pending = []
 reviewed = 0
 
 claims.each do |c|
   body = c.values.map(&:to_s).join(' ')
-  acknowledged = Array(c['scope_reviewed']).map(&:to_s)
+  acknowledged = Array(c['holds_for_checked_against']).map(&:to_s)
 
   hubs.each do |hub|
     next if hub == c['id']
@@ -69,12 +69,12 @@ end
 puts "\nUNREVIEWED DEPENDENCIES (#{pending.size}):\n\n"
 pending.group_by(&:last).sort_by { |_, v| -v.size }.each do |hub, rows|
   puts "  #{hub}"
-  puts "      scope: #{by_id[hub]['scope'].to_s.gsub(/\s+/, ' ')[0, 110]}..."
+  puts "      holds_for: #{by_id[hub]['holds_for'].to_s.gsub(/\s+/, ' ')[0, 110]}..."
   rows.each { |dep, _| puts "      <- #{dep}" }
   puts
 end
 
-puts 'FIX: read the hub\'s scope, then record `scope_reviewed: [HUB-ID]` on the dependent —'
+puts 'FIX: read the hub\'s holds_for, then record `holds_for_checked_against: [HUB-KEY]` on the dependent —'
 puts '     after confirming the scope either is accounted for, or does not apply.'
 
 exit(ARGV.include?('--strict') ? 1 : 0)
