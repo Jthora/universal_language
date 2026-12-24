@@ -15,6 +15,12 @@ specific way research goes astray here: impossibility results carry scope condit
 dropped in transmission, and the check that catches this is mechanical rather than a matter of
 judgment.
 
+**A finding** (a key that does not recompute, a count at a stated grain and stepping, a recipe, a
+drawing placed in the space, a suggestion for the rulebook) goes in a GitHub issue opened from the
+**Finding** form, one finding to an issue. Each is rerun from its construction string, key or data
+row before it is credited, as `puzzles/REPORTING.md` describes. A fault in the tools that should not
+be shown in public goes through private vulnerability reporting, as `SECURITY.md` says.
+
 **Before contributing anything, read `PRIMER.md` and `GLOSSARY.md`.** The register, `catalog.yaml`,
 holds each substantive entry under its computed key, with how it was worked and where it holds.
 

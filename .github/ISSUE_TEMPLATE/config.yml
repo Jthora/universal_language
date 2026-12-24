@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A fault that should not be shown in public
+    url: https://github.com/Jthora/universal_language/security/advisories/new
+    about: A way to break a checker or a tool goes through private vulnerability reporting, as SECURITY.md says.
+  - name: How a finding is rerun and credited
+    url: https://github.com/Jthora/universal_language/blob/main/puzzles/REPORTING.md
+    about: What a finding can be, what to leave out, and how each one is rerun before it is credited.

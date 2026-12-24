@@ -1,0 +1,97 @@
+name: Finding
+description: Something you built or computed in Universal Language that someone else can rerun. One finding to an issue.
+title: "Finding: "
+labels: ["finding"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Each finding is rerun before it is credited: the recipe is keyed again, a count is
+        recomputed, a puzzle recipe goes through the puzzle's check.py. A fault that could harm
+        someone if shown in public goes through the Security tab's private report instead.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - puzzle recipe
+        - recipe that parts from an answer
+        - key that does not recompute
+        - keyers that disagree
+        - count
+        - placed drawing
+        - next construction
+        - rulebook suggestion
+        - other
+    validations:
+      required: true
+  - type: input
+    id: puzzle
+    attributes:
+      label: Puzzle
+      description: The puzzle's id, such as ul-puzzle-01, if the finding is about one.
+  - type: textarea
+    id: recipe
+    attributes:
+      label: Recipe
+      description: Your construction strings, one to a line, exactly as you keyed them.
+      render: text
+  - type: input
+    id: stepping
+    attributes:
+      label: Stepping
+      description: The stepping in the recipe's header, such as 24.
+  - type: dropdown
+    id: grain
+    attributes:
+      label: Grain
+      options:
+        - connectivity
+        - structure
+        - scale
+        - mirror
+        - turn
+        - exact
+        - none (a concept key, or a rulebook suggestion)
+  - type: textarea
+    id: computed
+    attributes:
+      label: What you computed
+      description: The keys, counts or checker output you got, pasted as printed.
+      render: text
+  - type: textarea
+    id: rerun
+    attributes:
+      label: How to rerun it
+      description: The commands, one to a line.
+      render: shell
+  - type: input
+    id: keyer
+    attributes:
+      label: Keyer
+      description: The keyer's file name and the first 12 hex digits of its SHA-256.
+  - type: textarea
+    id: drawing
+    attributes:
+      label: Drawing
+      description: >
+        For a placed drawing or a next construction, the file or link, and the box as x, y,
+        width, height. A drawing is placed by its construction alone: leave out what anyone
+        calls it or uses it for.
+  - type: textarea
+    id: rulebook
+    attributes:
+      label: Rulebook passage
+      description: For a suggestion, the passage of ONTOLOGY.md or its addendum as it stands, and the change you suggest.
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: The handle to credit, or "none".
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Before sending
+      options:
+        - label: This report holds no one's personal details and no secrets.
+          required: true

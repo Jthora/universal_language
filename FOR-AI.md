@@ -194,6 +194,7 @@ one family, the construction engine. Each part is named by what it does:
 | `CITING.md`, `CONTRIBUTING.md` | Presenting the work, and adding to it |
 | `REFERENCES.md` | The outside works this one builds on |
 | `SECURITY.md` | How a release is checked, and where a fault in the tools is reported |
+| `puzzles/REPORTING.md` | What a finding can be, and how each one is rerun before it is credited |
 
 #### Working rules
 
