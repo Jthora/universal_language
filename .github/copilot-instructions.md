@@ -45,8 +45,8 @@ and work inside them:
   with its numbers.
 - The legacy grading vocabulary is no longer used here, and the addendum lists
   its words. Do not use it, rebuild it, or route anyone to it.
-- UQPL is Jono's to state in `ONTOLOGY.md`. Until his line is there, leave it
-  unwritten rather than carrying a definition over from older material.
+- UQPL is the line in `ONTOLOGY.md`: the structure run as computation. Its
+  finer points are worked out on wiki.cosmiccodex.app before they come back here.
 - AI sessions propose changes to `ONTOLOGY.md`; Jono approves them.
 
 ## Code

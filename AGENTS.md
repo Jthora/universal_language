@@ -117,11 +117,38 @@ for line in open("fluency/records.jsonl"):
     assert key == r["key"], r["key"]
 ```
 
-Writing the construction string for a new construction, keying it, and fitting
-an existing drawing are done by `tools/ul_keys.py`, which works with the
-generator; `fluency/KEYS.md` gives its calls and the string's grammar. Concept
-keys come from definition text alone: "a location with no extent" is
+To key a construction of your own, run the keyer the bundle ships,
+`fluency/ul_keys.py` (Python 3.8 or later with numpy):
+
+```bash
+python3 fluency/ul_keys.py key '[{"kind":"seg","p":[0,1,0,-1]},{"kind":"seg","p":[-1,0,1,0]}]'
+python3 fluency/ul_keys.py string 'v1 n24 z1 t0 | seg() + seg()@0.5,0^90*1'
+python3 fluency/ul_keys.py check 1.24-2JN9PX 'v1 n24 z1 t0 | seg() + seg()@0.5,0^90*1'
+python3 fluency/ul_keys.py concept 'a location with no extent'
+python3 verify/keys/check.py        # every record's key, from its grain strings and its construction
+```
+
+A written string is read back to its canonical form before it is keyed, so any
+way of writing one construction gives one key. Fitting an existing drawing and
+writing a full record (what a construction produces, and its SVG) are done by
+`tools/ul_keys.py` in the ul_agent repository, which works with the generator;
+`fluency/KEYS.md` gives the calls and the string's grammar. Concept keys come
+from definition text alone: "a location with no extent" is
 `1.0-D57VD8LT-NKCX67PP`. Where a word would go in research data, put the key.
+
+## The construction engine
+
+The tools that build, place, read, render, search and key constructions are
+one family, the construction engine. Each part is named by what it does:
+
+| Part | What it does | Where it is |
+|---|---|---|
+| construct | builds constructions from the definitions: features, settings, placements | ul-forge's composer and parser (`ul-forge/crates/ul-core`); the bundle's generator, `fluency/build.py` in the ul_agent repository |
+| key | writes a construction's canonical string and computes its key | `fluency/ul_keys.py` here; `tools/ul_keys.py` in the ul_agent repository |
+| place | finds the settings that redraw an existing drawing, then keys them | `tools/ul_keys.py place` with the fitter `tools/symbol_dials.py`, in the ul_agent repository |
+| read | reads a rendering back to its construction at a stated grain; the key checks the reading | ul-forge's parser for written expressions; `place` for drawings |
+| render | draws a construction: SVG in each record's `rendering`, and SVG or TikZ from ul-forge's renderer | `fluency/records.jsonl`; `ul-forge/crates/ul-core/src/renderer/` |
+| search | finds records by key prefix, which is a category at a grain | a prefix match over `fluency/records.jsonl`; a tool server that answers from the records is the next construction |
 
 ## Voice
 
@@ -140,8 +167,10 @@ keys come from definition text alone: "a location with no extent" is
 |---|---|
 | `ONTOLOGY.md` | The frame. Public, and the canonical copy |
 | `ONTOLOGY-AI-ADDENDUM.md` | For AI readers: words to use instead, and the assumptions you bring |
-| `fluency/` | The fluency bundle: `LOADER.md`, `KEYS.md`, `index.json`, `records.jsonl` |
-| `FOR-AI.md` | The long form of this file |
+| `fluency/` | The fluency bundle: `LOADER.md`, `KEYS.md`, `index.json`, `records.jsonl`, and the keyer `ul_keys.py` |
+| `catalog.yaml`, `catalog_aliases.json` | One entry per result under its concept key; an id from releases before 2.0.0 resolves through the aliases |
+| `verify/` | Checks a reader runs: the keys, and the computations behind catalog entries |
+| `FOR-AI.md` | The long form of this file, generated from it by `tools/entry_points.py` |
 | `README.md` | The front page for people |
 | `BRIEFING.md` | For a mind without the repository: short enough to paste into a chat window |
 | `GLOSSARY.md` | One definition per term, each with its concept key |
@@ -155,13 +184,19 @@ keys come from definition text alone: "a location with no extent" is
 | `STATE-OF-PLAY.md`, `WHAT-UL-ENABLES.md` | Where the work stands, and what it may make possible |
 | `RESEARCH-PROTOCOL.md` | Method: read it before searching the literature |
 | `CITING.md`, `CONTRIBUTING.md` | Presenting the work, and adding to it |
+| `REFERENCES.md` | The outside works this one builds on |
+| `SECURITY.md` | How a release is checked, and where a fault in the tools is reported |
 
 ## Working rules
 
-- **Check by running.** `cargo test --manifest-path ul-forge/Cargo.toml` for
-  the implementation; the recomputation above for the bundle.
-- **UQPL** is Jono's to state in `ONTOLOGY.md`. Until his line is there, leave
-  it unwritten rather than carrying a definition over from older material.
+- **Check by running.** `cargo test --manifest-path ul-forge/Cargo.toml -p ul-core`
+  for the implementation; `python3 verify/keys/check.py` for the bundle.
+- **UQPL** is the line in `ONTOLOGY.md`: the structure run as computation. Its
+  finer points are worked out on wiki.cosmiccodex.app before they come back here.
+- **Findings** go to a GitHub issue opened from the Finding form, or to a reply
+  to a Mecha Jono challenge post. Each is rerun from its construction string,
+  key or data row before it is credited. A fault in the tools goes privately,
+  as `SECURITY.md` says.
 - **Changes to the ontology:** AI sessions propose them; Jono approves them.
   wiki.cosmiccodex.app usually receives changes first, and they flow back to
   this repository.
@@ -181,6 +216,7 @@ fluency_bundle:
   key_scheme: fluency/KEYS.md
   index: fluency/index.json
   records: fluency/records.jsonl
+  keyer: fluency/ul_keys.py
 key_format: "1.<stepping>-CCCCCC-TTTTTT-SSSSSSSS-MMMM-RRRR-XXXXXX"
 key_digits: "256789CDJKLNPTVX"
 grains_coarse_to_fine: [connectivity, structure, scale, mirror, turn, exact]

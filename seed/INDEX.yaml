@@ -1,10 +1,9 @@
 # seed/INDEX.yaml: the machine-readable root map of this artifact.
-# Checked by tools/check-index.rb (wired into tools/check.rb): every path must exist,
-# every entry key must exist in catalog.yaml, every stage from the allowed set.
-# Allowed stages: strong | partial | defined | in-progress | not-started
+# Checked by tools/check-index.rb (wired into tools/check.rb): every path must exist, and
+# every entry key must exist in catalog.yaml. Work still ahead in a layer is written once, as
+# its next construction.
 
 artifact: universal_language
-updated: '2026-08-12'
 entry_points:
   reader: seed/FIRST-CONTACT.md
   human_comprehension: PRIMER.md
@@ -21,8 +20,7 @@ stack:
     paths:
     - seed/INDEX.yaml
     - AGENTS.md
-    stage: partial
-    gap: mirrors, content-addressed releases
+    next_construction: mirrors, content-addressed releases
     entries:
     - 1.0-V2DPJPJX-6868J7XD
   credibility:
@@ -31,14 +29,12 @@ stack:
     - tools/
     - FAILURES.md
     - ul-forge/
-    stage: strong
-    gap: Lean/Coq formalization of load-bearing derivations (Rust tests are the interim)
+    next_construction: Lean/Coq formalization of load-bearing derivations (Rust tests are the interim)
   inoculation:
     paths:
     - seed/FIRST-CONTACT.md
     - RESEARCH-PROTOCOL.md
     - FAILURES.md
-    stage: strong
   acquisition:
     paths:
     - curriculum/
@@ -48,8 +44,7 @@ stack:
     - spec/grammar-core.md
     - PRIMER.md
     - GLOSSARY.md
-    stage: in-progress
-    gap: >-
+    next_construction: >-
       modules N/F/S/P authored; Q gated on the engine; corpus grows with the derivation ladder
     entries:
     - 1.0-J7VLT7X8-C26DVNDV
@@ -59,8 +54,7 @@ stack:
     - ul-forge/
     - spec/engine-core.md
     - spec/grammar-core.md
-    stage: in-progress
-    gap: >-
+    next_construction: >-
       typed layer (UQPL proper), lambda/combinator encodings, optimal reduction — engine v1 exists
     entries:
     - 1.0-NP7JP8JJ-KXD6L6T2
@@ -69,33 +63,29 @@ stack:
   self_application:
     paths:
     - ul-forge/crates/ul-core/src/map.rs
-    stage: defined
-    gap: >-
-      comparator API over map invariants (buildable now); semantically_equal (unbuilt, labeled)
+    - ul-forge/crates/ul-core/src/equal.rs
+    next_construction: >-
+      the comparison in equal.rs (two constructions read level by level, for GIR, maps and nets)
+      offered through the MCP server and WASM
     entries:
     - 1.0-67TNJ9CX-5J66L8JX
     - 1.0-77N2XNK8-PNX2J8X2
   integrity:
     paths:
     - seed/INTEGRITY.md
-    stage: defined
-    gap: signed release tags, reproducible builds — policy recorded, not started
+    next_construction: reproducible builds of ul-forge; release checksums and signatures as SECURITY.md describes them
 phases:
   seed:
-    stage: in-progress
     acceptance: reader path exists end to end; index machine-checked; integrity policy recorded
   school:
-    stage: in-progress
     acceptance: >-
       A current frontier model, given only this repository, can (a) learn to read and write valid UWS,
       (b) re-derive the fixed point, and (c) run a self-drift check on a toy representation — with no
       human in the loop.
   engine:
-    stage: in-progress
     acceptance: >-
       M2 execution core over map.rs passes its tests; comparator API exposed via MCP/WASM
   channels:
-    stage: not-started
     acceptance: >-
       graded datasets + eval published; format-acquisition experiment on models run and reported
 # The standing program: the catalog entries worked in notes 050, 052, 053 and 054

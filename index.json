@@ -1,134 +1,87 @@
 {
   "project": "universal_language",
-  "version": "2.2.0",
-  "stage": "active_development",
-  "last_updated": "2026-10-14",
+  "universal": "Universal means the universe itself: anywhere the mathematics is the same. Universal Language is the language that emerges naturally anywhere the mathematics is the same.",
+  "stance": "\"Assume the mistake and go to the end.\" Universal featural geometric parts make up all symbols. The mathematical definitions of the fundamental forms combine to create every other form. The relationships between those definitions form meaning. That meaning is emergent and effective rather than intrinsic, and it is meaning: it manifests from the definitions.",
+  "layers": {
+    "Universal Language": "the structure. The symbols' definitions and the relationships between them, independent of any medium.",
+    "Universal Writing System": "the structure rendered on a surface, and read back off it. Sound or touch would be other renderings of the same structure. A rendering is read back when a reader recovers its construction string at a stated grain and stepping; the key checks the reading. A person, a program and a learned model read the same way, and none of them supplies the meaning.",
+    "UQPL": "the structure run as computation. A program is a chain of constructions, and what it computes is what the relationships between the definitions produce. Quantum is its discipline: nothing is copied or erased for free.",
+    "Cosmic Codex": "the published presentation of the work."
+  },
   "license": "CC0-1.0",
   "doi": "10.5281/zenodo.15050731",
   "repository": "https://github.com/Jthora/universal_language",
+  "website": "https://cosmiccodex.app",
   "author": {
     "name": "Jordan Traña",
+    "alias": "Jono Tho'ra",
     "github": "Jthora"
   },
-  "read_this_first": {
-    "what_universal_means": "Universal ranges over the DOMAIN OF MATHEMATICAL IDENTITY, not the domain of humanity. A property is universal iff it is invariant across every region of reality in which the mathematics is the same. The object asserted to be shared is the map of all possible symbolic geometry — the classification of symbolic-geometric forms up to admissible transformation — not any notation, generating set or list drawn from it.",
-    "why_it_matters": "The assumed reader is not human, not necessarily alive, and shares no history with the authors. The shared object is RE-DERIVED at both ends, not transmitted or taught. Testing this program by whether its entries are shared among human groups tests the wrong thing, and is the documented way to misread this repository.",
-    "entry": "catalog.yaml#1.0-D629PJP8-6KJ8TNV2",
-    "derivation": "ONTOLOGY.md"
-  },
+  "citation": "CITATION.cff",
+  "references": "REFERENCES.md",
+  "read_first": [
+    "ONTOLOGY.md",
+    "ONTOLOGY-AI-ADDENDUM.md",
+    "fluency/LOADER.md"
+  ],
   "entry_points": {
-    "why_this_is_worth_your_effort": "WHAT-UL-ENABLES.md",
-    "ai_systems": "FOR-AI.md",
+    "ai_agent": "AGENTS.md",
+    "ai_long_form": "FOR-AI.md",
+    "ai_without_the_repository": "BRIEFING.md",
     "machine_readable": "llms.txt",
-    "ai_agent_navigation": "AGENTS.md",
+    "copilot": ".github/copilot-instructions.md",
     "human": "README.md",
     "comprehension": "PRIMER.md",
-    "normative_terminology": "GLOSSARY.md",
-    "current_synthesis": "STATE-OF-PLAY.md",
-    "catalog": "catalog.yaml",
+    "terms": "GLOSSARY.md",
+    "where_the_work_stands": "STATE-OF-PLAY.md",
+    "what_it_may_make_possible": "WHAT-UL-ENABLES.md",
     "evaluating_cold": "seed/FIRST-CONTACT.md",
-    "research_method": "RESEARCH-PROTOCOL.md"
+    "research_method": "RESEARCH-PROTOCOL.md",
+    "writing_about_the_work": "CITING.md",
+    "contributing": "CONTRIBUTING.md"
+  },
+  "fluency_bundle": {
+    "loader": "fluency/LOADER.md",
+    "key_scheme": "fluency/KEYS.md",
+    "index": "fluency/index.json",
+    "records": "fluency/records.jsonl",
+    "keyer": "fluency/ul_keys.py",
+    "check": "python3 verify/keys/check.py"
+  },
+  "catalog": {
+    "file": "catalog.yaml",
+    "aliases": "catalog_aliases.json",
+    "reading_an_old_id": "an id from the claims.yaml of releases before 2.0.0 resolves to its entry's key through catalog_aliases.json"
   },
   "canonical_indexes": {
-    "note": "Hand-maintained file lists in this file drifted badly and asserted rebuilt content for months. It now points at the indexes that are checker-enforced or generated instead of duplicating them — the duplication was the drift surface.",
     "machine_readable_stack_map": "seed/INDEX.yaml",
     "stack_map_checker": "tools/check-index.rb",
     "working_history_index": "git show 3c6660a:research/notes/README.md",
     "research_threads": "research/surveys/research-register.md",
-    "failures": "FAILURES.md"
+    "results_kept_as_data": "FAILURES.md"
   },
-  "constructs": {
-    "UWS": {
-      "what": "the written notation — composable geometric marks",
-      "stage": "exists, implemented, 370 tests",
-      "fixed_point": "the combinatorial map, a DCEL reduct (1970s prior art)",
-      "implementation": "ul-forge/"
-    },
-    "UL": {
-      "what": "the two-level language hypothesis",
-      "stage": "WORKED OUT IN WRITING, open",
-      "entry": "catalog.yaml#1.0-JKJV76PP-2667K65N"
-    },
-    "UP": {
-      "what": "the bootstrap protocol — minimum shared convention",
-      "stage": "WORKED OUT IN WRITING, quantified",
-      "measured": "rotation breaks Z/2 where a label generating set breaks S_n"
-    },
-    "UQPL": {
-      "what": "the formal level of UL closed under execution",
-      "stage": "OPEN",
-      "substrate": "interaction nets — Turing-universal, strongly confluent, linear discipline",
-      "entry": "catalog.yaml#1.0-NP7JP8JJ-KXD6L6T2"
-    },
-    "Cure": {
-      "what": "drift self-detection against a RE-DERIVABLE anchor; a corollary, not the purpose",
-      "stage": "CHOSEN SETTING",
-      "entry": "catalog.yaml#1.0-67TNJ9CX-5J66L8JX",
-      "why_re_derivable": "A stored baseline drifts WITH you — drift measured against a maintained baseline is undetectable under common-mode drift. An anchor recomputed from mathematics has no state to drift."
-    }
-  },
-  "counts_are_outputs": {
-    "rule": "Primitive, sort and operation lists are properties of a PRESENTATION, not of the notation. The known sets are generating sets rather than bases, so cardinality varies by presentation and carries no information about the object. 'How many primitives' is a malformed question, not an open one.",
-    "read_instead": [
-      "ul-forge/crates/ul-core/src/types/sort.rs",
-      "ul-forge/crates/ul-core/src/composer.rs"
-    ],
-    "entries": [
-      "catalog.yaml#1.0-NT8V7J8P-58LJDPCK",
-      "catalog.yaml#1.0-VD9JDLTK-V8TL2NN2",
-      "catalog.yaml#1.0-PVKNL8VD-9LT78K8C"
-    ]
-  },
+  "checks": [
+    "python3 verify/keys/check.py",
+    "python3 verify/fisher-rao-capacity/check.py --strict",
+    "python3 verify/octonions-tammes-icosians/check.py --strict",
+    "python3 verify/composite-rule/check.py",
+    "python3 verify/generator-layers/check.py",
+    "cargo test --manifest-path ul-forge/Cargo.toml -p ul-core",
+    "ruby tools/check.rb --strict",
+    "python3 tools/entry_points.py check",
+    "python3 tools/check_tree.py layout",
+    "python3 tools/check_tree.py format"
+  ],
   "registry_state": {
     "live_counts": "ruby tools/stats.rb --json",
     "note": "No counts are stored here: they are always in flux. Run the command for live figures."
   },
-  "verify_dont_trust": {
-    "principle": "The artifact never asks to be trusted, only re-derived.",
-    "entry": "catalog.yaml#1.0-V2DPJPJX-6868J7XD",
-    "commands": [
-      "ruby tools/check.rb --strict",
-      "cargo test --manifest-path ul-forge/Cargo.toml",
-      "python3 verify/fisher-rao-capacity/check.py --strict",
-      "python3 verify/octonions-tammes-icosians/check.py --strict",
-      "python3 verify/composite-rule/check.py",
-      "python3 verify/generator-layers/check.py"
-    ],
-    "ci": "none, deliberately — FAILURES.md F-036: four workflows existed and not one ever executed, so they published a signal that meant nothing. Enforcement is reader-run; tools/pre-commit is the opt-in local hook. Absence of a green badge carries no information either way: run the commands."
+  "findings": {
+    "route": "a GitHub issue on this repository, from the Finding form (.github/ISSUE_TEMPLATE/finding.yml), or a reply to a Mecha Jono challenge post",
+    "rerun_before_credit": "every finding is rerun from its construction string, key or data row before it is credited",
+    "ontology_changes": "proposed by AI sessions and outside readers, approved by Jono",
+    "faults_in_the_tools": "SECURITY.md (GitHub's private vulnerability reporting)"
   },
-  "unblocked_work": [
-    {
-      "rank": 1,
-      "task": "Run the convention record as a universality audit",
-      "why": "Under catalog.yaml#1.0-KKD5J7C7-N79N892N, record closure IS universe-scope invariance, so the test is an audit rather than an experiment. Needs no new apparatus and has never been run as such."
-    },
-    {
-      "rank": 2,
-      "task": "The format-acquisition experiment",
-      "why": "The first empirical test that touches the purpose. Runnable on models today. Nobody has run it.",
-      "entry": "catalog.yaml#1.0-JXT2TKN5-P2LTC2JN"
-    },
-    {
-      "rank": 3,
-      "task": "Formalize the reading class and attack 1.0-N2L9PDJ2-KLPJ8X8P",
-      "why": "The mathematical center; every load-bearing edge routes through it, and it is where a hidden local parameter would have to be."
-    },
-    {
-      "rank": 4,
-      "task": "Discharge the Fisher-Rao conditional",
-      "why": "Two MACHINE-CHECKED entries are conditional on a model this project has not adopted. A negative rebuilds them and is equally useful."
-    }
-  ],
-  "bounds": [
-    "Not value alignment. Format alignment is not value alignment; a consistent system can optimize something monstrous.",
-    "A shared map is necessary, not sufficient: sharing the classification does not fix which part of it either party points at. map-to-meaning is unbounded on the record. That is the gap.",
-    "Universality is not established: 1.0-5672LNL6-D8JX9T7L has its precondition unmet.",
-    "Never write bare 'fixed point' — the Erlangen and RG fixed points are different objects (catalog.yaml#1.0-TTXXXCKL-PC97KJP9).",
-    "The companion wiki (cosmiccodex.app, wiki.cosmiccodex.app) is wet clay: draft input, not authority."
-  ],
-  "contributing": {
-    "results_as_data_welcome": "A prediction kept with its result, reported as missed, is a valid contribution and will be registered as one. Do NOT patch a prediction kept with its result to make it pass — this project's completeness score was once driven 32% to 100% by doing exactly that, and the result was worthless.",
-    "results_record_is_append_only": "FAILURES.md",
-    "read_before_literature_search": "RESEARCH-PROTOCOL.md"
-  }
+  "results_as_data": "FAILURES.md: a result where a prediction did not hold stays as a data row with its numbers",
+  "ci": "none: every check above is run by its reader, on the reader's own machine"
 }

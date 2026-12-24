@@ -17,7 +17,7 @@
 | How meaning emerges from geometry | **Grammar** (grammar-book.md) | Grammar reads relationships; the Lexicon records the results |
 | Neighbouring constructions | **Thesaurus** (thesaurus/thesaurus.md) | The Thesaurus maps the categories around the records written here |
 | Practical writing and reading | **Writer's Companion** (writing-system/writers-companion.md) | How to draw and parse these constructions on paper |
-| Stability of compounds | **Composition** (composition/glyph-composition.md) | When compound constructions settle into units |
+| Stability of compounds | **Composition** (composition/composition-algebra.md) | When compound constructions settle into units |
 
 > Records are written from the definitions. Where Symbology, Grammar or Thesaurus write a compound
 > construction, it is a point of the same space; §8.3 points to those constructions.

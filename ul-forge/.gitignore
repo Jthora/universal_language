@@ -9,3 +9,7 @@ packages/core/wasm/*.d.ts
 !packages/core/wasm/ul_wasm.d.ts
 
 packages/core/schemas/
+
+# The VS Code extension's build: `npm run compile` writes out/, and `vsce package` the .vsix
+vscode-extension/out/
+*.vsix

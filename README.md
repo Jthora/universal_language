@@ -110,6 +110,33 @@ symbol is constructed and whoever constructs it.
 
 ## Make something in five minutes
 
+The fluency bundle ships its keyer, `fluency/ul_keys.py`, which needs Python
+3.8 or later and numpy. Key a Point inside a Circle:
+
+```sh
+python3 fluency/ul_keys.py key '[{"kind":"ell","p":[0,0,1,1,0]},{"kind":"dot","p":[0,0]}]'
+```
+
+It writes the construction string `v1 n24 z1 t0 | ell(ratio=1) + dot()@0,0*0`
+and the key `1.24-T2NX65-5VT8CP-2298V8DX-X7L8-V5TD-VD98VJ`. Now a Point beside
+a Line, then the same pair turned a quarter turn, then mirrored:
+
+```sh
+python3 fluency/ul_keys.py key '[{"kind":"seg","p":[-1,0,1,0]},{"kind":"dot","p":[0.5,0.25]}]'
+python3 fluency/ul_keys.py key '[{"kind":"seg","p":[0,-1,0,1]},{"kind":"dot","p":[-0.25,0.5]}]'
+python3 fluency/ul_keys.py key '[{"kind":"seg","p":[-1,0,1,0]},{"kind":"dot","p":[0.5,-0.25]}]'
+```
+
+```
+1.24-7JTDV5-6CC9LL-CV97PLP8-7D28-VP62-LP9K89
+1.24-7JTDV5-6CC9LL-CV97PLP8-7D28-VP62-5CTLXP     turned: the first five blocks stay
+1.24-7JTDV5-6CC9LL-CV97PLP8-7D28-CCKK-XKN8CJ     mirrored: the first four stay
+```
+
+The blocks run from connectivity to the exact settings, so the turned copy
+meets the first at the turn grain and the mirror image at the mirror grain.
+`python3 verify/keys/check.py` recomputes every key in `fluency/records.jsonl`.
+
 The writing system's implementation, `ul-forge/`, reads constructions typed in
 plain ASCII:
 
@@ -143,7 +170,10 @@ document, and `cargo test --manifest-path ul-forge/Cargo.toml` runs its tests.
 - **Universal Writing System:** the structure rendered on a surface, and read
   back off it. Sound or touch would be other renderings of the same
   structure.
-- **UQPL:** Jono's to state in `ONTOLOGY.md`.
+- **UQPL:** the structure run as computation. A program is a chain of
+  constructions, and what it computes is what the relationships between the
+  definitions produce. Quantum is its discipline: nothing is copied or erased
+  for free.
 - **Cosmic Codex:** the published presentation of the work, at
   [cosmiccodex.app](https://cosmiccodex.app) and
   [wiki.cosmiccodex.app](https://wiki.cosmiccodex.app). The wiki usually
@@ -155,7 +185,9 @@ document, and `cargo test --manifest-path ul-forge/Cargo.toml` runs its tests.
 |---|---|
 | `ONTOLOGY.md` | The frame; the canonical copy |
 | `ONTOLOGY-AI-ADDENDUM.md` | For AI readers: words to use instead, and the assumptions they bring |
-| `fluency/` | The fluency bundle: the key scheme, and one record per key |
+| `fluency/` | The fluency bundle: the key scheme, one record per key, and the keyer `ul_keys.py` |
+| `catalog.yaml`, `catalog_aliases.json` | One entry per result under its concept key; an id from releases before 2.0.0 resolves through the aliases |
+| `verify/` | Checks a reader runs to recompute the results, the keys among them |
 | `GLOSSARY.md` | One definition per term, each with its concept key |
 | `uws/`, `ul-forge/` | The Universal Writing System, and its implementation |
 | `spec/`, `corpus/`, `curriculum/` | What is built; expressions with machine-checkable ground truth; lessons that carry their own checks |
@@ -163,6 +195,8 @@ document, and `cargo test --manifest-path ul-forge/Cargo.toml` runs its tests.
 | `FAILURES.md` | Results where a prediction did not hold, kept as data rows with their numbers |
 | `STATE-OF-PLAY.md`, `WHAT-UL-ENABLES.md` | Where the work stands, and what it may make possible |
 | `RESEARCH-PROTOCOL.md` | Method: read it before searching the literature |
+| `REFERENCES.md` | The outside works this one builds on, each with its link |
+| `SECURITY.md` | How a release is checked, and where a fault in the tools is reported |
 
 ## How the work moves
 

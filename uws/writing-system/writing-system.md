@@ -719,7 +719,7 @@ UL reaches for all structure, since any structure may be written as a geometric 
 | **Computer vision pipeline** for reading handwritten UL | The ontology's fitter, which finds the settings that redraw a drawing, is one route from ink to construction | Paper → digital conversion |
 | **Optimal 2D → 1D serialization** with the least loss | CSF is a first form | Text-based communication |
 | **Non-planar surfaces** (sphere, torus, Klein bottle) | On some surfaces some closed curves do not separate (§6.2) | Writing on any surface |
-| **Rendering engine** (CSF/JSON → SVG) | Specified in composition/glyph-composition.md §XV | Digital UL |
+| **Rendering engine** (CSF/JSON → SVG) | Specified in composition/composition-algebra.md §XV | Digital UL |
 | **Angular precision in handwriting** | Topological reading works at any precision; metric reading takes a stated stepping of angles, as the key scheme steps angles at 90/n degrees | Reading at the Euclidean grain |
 | **Composition at document scale** | Single sentences specified | Extended writing |
 | **Sound and touch renderings** | The ontology names them as further renderings of the same structure | Readers who take UL by ear or by touch |

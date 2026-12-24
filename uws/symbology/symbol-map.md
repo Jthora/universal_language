@@ -16,7 +16,7 @@
 | A construction's record: definitions used, what it produces | **Lexicon** (lexicon/lexicon.md) | The Lexicon writes out the constructions the definitions single out |
 | Neighbouring constructions at each grain | **Thesaurus** (thesaurus/thesaurus.md) | The Thesaurus maps categories under transformation |
 | How to actually write and read | **Writer's Companion** (writing-system/writers-companion.md) | Step-by-step pen-and-paper procedures |
-| How symbols compose into larger constructions | **Composition** (composition/glyph-composition.md) | Formal composition algebra, layers, rendering pipeline |
+| How symbols compose into larger constructions | **Composition** (composition/composition-algebra.md) | Formal composition algebra, layers, rendering pipeline |
 
 > **Geometric and algebraic representation.** Each primitive is a geometric object in the
 > geometric algebra G, and in the writing system each one fills a slot of a sort of Σ_UL. Some

@@ -27,7 +27,7 @@ Each document is laid out after one primitive's definition; the pairing is in [R
 Additionally:
 - [Writing System](writing-system/writing-system.md) — The full specification (reading, writing, digital encoding)
 - [Writer's Companion](writing-system/writers-companion.md) — The **practical pen-and-paper guide** (start here if you want to write)
-- [Composition](composition/glyph-composition.md) — The **visual composition algebra** (how symbols combine into complex constructions, layers, rendering)
+- [Composition](composition/composition-algebra.md) — The **visual composition algebra** (how symbols combine into complex constructions, layers, rendering)
 - [Synthesis](SYNTHESIS.md) — How the five-stage pipeline works, what the system does now and its next constructions, 10 expansion paths
 
 ---

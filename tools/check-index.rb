@@ -5,8 +5,7 @@
 #
 # WHAT IT CHECKS
 #   - every path named anywhere in the index exists in the tree
-#   - every claim ID it cites exists in claims.yaml
-#   - every stack-layer status is from the allowed set
+#   - every entry key it cites exists in catalog.yaml
 #   - every phase carries a non-empty acceptance criterion
 #
 # USAGE
@@ -17,8 +16,6 @@ require 'yaml'
 
 ROOT = File.expand_path('..', __dir__)
 Dir.chdir(ROOT)
-
-ALLOWED_STATUS = %w[strong partial defined in-progress not-started].freeze
 
 errors = []
 index  = YAML.load_file('seed/INDEX.yaml')
@@ -63,19 +60,11 @@ check_claims.call(index['contract'], 'contract')
 # the stack
 (index['stack'] || {}).each do |layer, spec|
   (spec['paths'] || []).each { |p| check_path.call(p, "stack.#{layer}") }
-  st = spec['stage']
-  unless ALLOWED_STATUS.include?(st)
-    errors << "stack.#{layer}: stage #{st.inspect} not in #{ALLOWED_STATUS.join('|')}"
-  end
   check_claims.call(spec['entries'], "stack.#{layer}")
 end
 
 # the phases
 (index['phases'] || {}).each do |phase, spec|
-  st = spec['stage']
-  unless ALLOWED_STATUS.include?(st)
-    errors << "phases.#{phase}: stage #{st.inspect} not in #{ALLOWED_STATUS.join('|')}"
-  end
   if spec['acceptance'].to_s.strip.empty?
     errors << "phases.#{phase}: no acceptance criterion — a phase without one cannot close"
   end

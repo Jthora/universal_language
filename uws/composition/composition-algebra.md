@@ -1,4 +1,4 @@
-# Glyph Composition Algebra
+# The Composition Algebra
 
 > The formal theory of how symbols combine into new symbols of increasing definition.
 > Composition is the engine of UL's generativity: a finite generating set reaches a space without an

@@ -42,7 +42,7 @@ Not planet-wide, not shared by every human culture: the universe. Nothing here r
 - Contemplative exploration, toward doing this accurately and effectively. May, might and perhaps are welcome.
 - Write what the definitions produce, as they produce it. Checking is part of building.
 - Where a prediction did not hold, the result stays as a data row with its numbers.
-- UQPL is Jono's to state in ONTOLOGY.md. Until his line is there, leave it unwritten rather than carrying a definition over from older material.
+- UQPL is the structure run as computation: a program is a chain of constructions, and what it computes is what the relationships between the definitions produce. Quantum is its discipline: nothing is copied or erased for free.
 - AI sessions propose changes to ONTOLOGY.md; Jono approves them.
 
 ## This repository

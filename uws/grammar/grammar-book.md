@@ -16,7 +16,7 @@
 | Records of distinguished constructions | **Lexicon** (lexicon/lexicon.md) | The Lexicon writes out definitions used and what each construction produces (§8.3 points to compound constructions) |
 | Neighbouring constructions | **Thesaurus** (thesaurus/thesaurus.md) | The Thesaurus walks the Erlangen hierarchy to find neighbours |
 | Practical writing and reading | **Writer's Companion** (writing-system/writers-companion.md) | Step-by-step pen-and-paper guide |
-| How composition affects symmetry | **Composition** (composition/glyph-composition.md) | Symmetry-preserving, -increasing and -breaking composition |
+| How composition affects symmetry | **Composition** (composition/composition-algebra.md) | Symmetry-preserving, -increasing and -breaking composition |
 
 > **Two classifications side by side.** This document classifies symbols by **symmetry group**
 > (via the Erlangen Program). Syntax classifies expressions algebraically by **sort** (Entity,

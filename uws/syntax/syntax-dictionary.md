@@ -17,7 +17,7 @@
 | Records of distinguished constructions | **Lexicon** (lexicon/lexicon.md) | The Lexicon writes out what these rules produce at distinguished inputs |
 | Neighbours under transformation | **Thesaurus** (thesaurus/thesaurus.md) | The Thesaurus maps categories of well-formed constructions |
 | Practical writing and reading procedures | **Writer's Companion** (writing-system/writers-companion.md) | Step-by-step pen-and-paper guidance |
-| Full visual composition algebra | **Composition** (composition/glyph-composition.md) | Extends binary operations to ternary, radial, fractal; formalizes the region standings |
+| Full visual composition algebra | **Composition** (composition/composition-algebra.md) | Extends binary operations to ternary, radial, fractal; formalizes the region standings |
 
 > **Two classifications side by side.** This document classifies expressions algebraically by
 > **sort** (Entity, Relation, Modifier, Assertion) from Σ_UL. Grammar classifies symbols by

@@ -16,7 +16,7 @@
 | Why transformations keep a category | **Grammar** (grammar-book.md §IV) | Grammar defines the Erlangen hierarchy that organizes this thesaurus |
 | Records of distinguished constructions | **Lexicon** (lexicon/lexicon.md) | The Lexicon writes records; the Thesaurus maps the neighbours around them |
 | Practical writing procedures | **Writer's Companion** (writing-system/writers-companion.md) | How to draw what the thesaurus helps you find |
-| Compositional equivalence space | **Composition** (composition/glyph-composition.md) | Defines when two different compositions are the same at a grain |
+| Compositional equivalence space | **Composition** (composition/composition-algebra.md) | Defines when two different compositions are the same at a grain |
 
 ---
 

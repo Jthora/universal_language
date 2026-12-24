@@ -238,7 +238,7 @@ attitude. The wavy border is a frame whose run alternates side to side, a Wave c
 
 ## Spatial Relationship → Operation Mapping
 
-The spatial relationships of `../composition/glyph-composition.md` §I, with the names `ONTOLOGY.md`
+The spatial relationships of `../composition/composition-algebra.md` §I, with the names `ONTOLOGY.md`
 uses for how two features stand:
 
 | Spatial Relationship | How the features stand | Primary Σ_UL Operation | Notes |
