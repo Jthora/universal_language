@@ -321,11 +321,16 @@ pub fn map_agreement(a: &CombinatorialMap, b: &CombinatorialMap) -> Agreement {
 /// one within `budget` interactions.
 pub fn net_agreement(sys: &System, a: &Net, b: &Net, budget: usize) -> Agreement {
     let mut out = Agreement::default();
+    // A closed wire with no agent holds no port, so the map leaves it out; the count goes beside
+    // the map's code, and two nets that differ only in closed wires read apart.
     let code = |n: &Net| {
         let (m, labels) = n.to_labelled_map(sys);
-        m.canonical_code_labelled(&labels)
+        (m.canonical_code_labelled(&labels), n.closed_wires())
     };
-    let say = |n: &Net| format!("{} agents", n.live_agents());
+    let say = |n: &Net| match n.closed_wires() {
+        0 => format!("{} agents", n.live_agents()),
+        c => format!("{} agents and {c} closed wires", n.live_agents()),
+    };
     out.read_with("written", a == b, say(a), say(b));
     out.read_with("net", code(a) == code(b), say(a), say(b));
     let (mut na, mut nb) = (a.clone(), b.clone());

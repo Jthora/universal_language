@@ -7,8 +7,8 @@
 //!
 //! The linear discipline is enforced STRUCTURALLY, not by convention: rule registration rejects
 //! any right-hand side that drops or duplicates a wire (`Rule::validate`). Copying and deleting
-//! exist only as explicit agents a system defines — the no-free-copy / no-free-delete baseline
-//! that `claims.yaml#QUANTUM-IS-LINEAR-DISCIPLINE` records.
+//! exist only as explicit agents a system defines — the no-free-copy / no-free-delete baseline,
+//! the linear resource discipline (note 052): nothing is copied or erased for free.
 //!
 //! Every net exports to the grammar substrate (`Net::to_map`): agents become vertices whose
 //! rotation is the port order with the principal first — exactly Gay's serialization of the
@@ -75,10 +75,32 @@ impl System {
     }
 
     /// Register the rule for the active pair `(a, b)`. Rejects rules on FREE and any RHS that
-    /// violates linearity — dropping a wire (free delete) or using one twice (free copy).
+    /// violates linearity — dropping a wire (free delete) or using one twice (free copy). Four
+    /// more checks keep the result a function of the net alone: an unknown symbol answers `Err`;
+    /// a right-hand side holds no FREE agent, so an interaction never grows the interface; each
+    /// unordered pair of symbols takes at most one rule; and a rule pairing a symbol with itself
+    /// is unchanged when its two agents are swapped, so which of two alike agents was made first
+    /// never reaches the result.
     pub fn rule(&mut self, a: SymbolId, b: SymbolId, rule: Rule) -> Result<(), String> {
+        let known = self.names.len();
+        for s in [a, b].iter().chain(rule.rhs_agents.iter()) {
+            if *s >= known {
+                return Err(format!("unknown symbol {s}: {known} symbols are declared"));
+            }
+        }
         if a == FREE || b == FREE {
             return Err("FREE is an interface, not an agent: no rules".into());
+        }
+        if rule.rhs_agents.contains(&FREE) {
+            return Err(
+                "FREE in a right-hand side: an interaction does not add to the interface".into(),
+            );
+        }
+        if self.rules.contains_key(&(a, b)) || self.rules.contains_key(&(b, a)) {
+            return Err(format!(
+                "a rule for ({}, {}) is already registered: one rule per unordered pair",
+                self.names[a], self.names[b]
+            ));
         }
         let iface_total = self.arity[a] + self.arity[b];
         let mut iface_used = vec![0usize; iface_total];
@@ -122,16 +144,80 @@ impl System {
                 }
             }
         }
+        if a == b && !unchanged_by_swap(&rule, self.arity[a]) {
+            return Err(format!(
+                "the rule for ({0}, {0}) changes when its two agents are swapped: the result \
+                 would depend on which agent was made first",
+                self.names[a]
+            ));
+        }
         self.rules.insert((a, b), rule);
         Ok(())
     }
 }
 
-/// A net: agents (tombstoned on rewrite, ids stable) and a total symmetric wiring.
+/// Whether a rule for a symbol paired with itself is unchanged when its two agents are swapped.
+/// Swapping exchanges the two halves of the interface (index `i` with `i + n`, `n` the symbol's
+/// auxiliary arity); the rule is unchanged when some renumbering of its right-hand-side agents,
+/// symbol for symbol, carries the swapped links onto the links as written.
+fn unchanged_by_swap(rule: &Rule, n: usize) -> bool {
+    let mut partner: HashMap<RPort, RPort> = HashMap::new();
+    for &(p, q) in &rule.links {
+        partner.insert(p, q);
+        partner.insert(q, p);
+    }
+    let image = |p: RPort, pi: &[Option<usize>]| -> Option<RPort> {
+        match p {
+            RPort::Iface(i) => Some(RPort::Iface(if i < n { i + n } else { i - n })),
+            RPort::New(t, s) => pi[t].map(|u| RPort::New(u, s)),
+        }
+    };
+    let consistent = |pi: &[Option<usize>]| -> bool {
+        rule.links
+            .iter()
+            .all(|&(p, q)| match (image(p, pi), image(q, pi)) {
+                (Some(fp), Some(fq)) => partner.get(&fp) == Some(&fq),
+                _ => true,
+            })
+    };
+    fn search(
+        t: usize,
+        agents: &[SymbolId],
+        pi: &mut Vec<Option<usize>>,
+        taken: &mut Vec<bool>,
+        consistent: &dyn Fn(&[Option<usize>]) -> bool,
+    ) -> bool {
+        if t == agents.len() {
+            return consistent(pi);
+        }
+        for u in 0..agents.len() {
+            if taken[u] || agents[u] != agents[t] {
+                continue;
+            }
+            pi[t] = Some(u);
+            taken[u] = true;
+            if consistent(pi) && search(t + 1, agents, pi, taken, consistent) {
+                return true;
+            }
+            pi[t] = None;
+            taken[u] = false;
+        }
+        false
+    }
+    let k = rule.rhs_agents.len();
+    let mut pi = vec![None; k];
+    let mut taken = vec![false; k];
+    search(0, &rule.rhs_agents, &mut pi, &mut taken, &consistent)
+}
+
+/// A net: agents (tombstoned on rewrite, ids stable), a total symmetric wiring, and the count of
+/// closed wires that carry no agent. A closed wire is what a fold leaves when it closes with no
+/// end: a run with no end and nothing on it, which no port can hold.
 #[derive(Debug, Default, Clone, PartialEq)]
 pub struct Net {
     agents: Vec<Option<SymbolId>>,
     partner: HashMap<Port, Port>,
+    closed: usize,
 }
 
 impl Net {
@@ -165,6 +251,11 @@ impl Net {
 
     pub fn live_agents(&self) -> usize {
         self.agents.iter().flatten().filter(|&&s| s != FREE).count()
+    }
+
+    /// Closed wires with no agent on them: each is a fold that closed with no end.
+    pub fn closed_wires(&self) -> usize {
+        self.closed
     }
 
     /// Active pairs: wires joining two principal ports of live, non-FREE agents.
@@ -255,17 +346,22 @@ impl Net {
             joined.insert(q, p);
         }
         // From an endpoint, follow the rule's link, then any old wire that ran between two
-        // auxiliary ports of the pair, until the path reaches a new port or a port outside the pair.
-        // Paths start at a new port or an outside port, so a path never enters a closed loop made
-        // only of interface wires; such a loop carries no agent and is dropped with the pair.
-        let far_end = |start: RPort| -> Port {
+        // auxiliary ports of the pair (a fold), until the path reaches a new port or a port
+        // outside the pair. Every new port and every outside port is one end of one such path,
+        // and every port of the pair the paths pass through is marked.
+        let mut passed = vec![false; iface.len()];
+        let mut far_end = |start: RPort| -> Port {
             let mut cur = joined[&start];
             loop {
                 match cur {
                     RPort::New(t, s) => return (fresh[t], s),
                     RPort::Iface(i) => match inner[i] {
                         None => return iface[i],
-                        Some(j) => cur = joined[&RPort::Iface(j)],
+                        Some(j) => {
+                            passed[i] = true;
+                            passed[j] = true;
+                            cur = joined[&RPort::Iface(j)];
+                        }
                     },
                 }
             }
@@ -280,6 +376,25 @@ impl Net {
             if pair_port.is_none() {
                 let far = far_end(RPort::Iface(i));
                 self.wire(iface[i], far);
+            }
+        }
+        // What no path passed through closes on itself: the rule's links and the fold's wires
+        // alternate around it with no end. Each such cycle is one closed wire with no agent.
+        for start in 0..iface.len() {
+            if passed[start] || inner[start].is_none() {
+                continue;
+            }
+            self.closed += 1;
+            let mut i = start;
+            for _ in 0..iface.len() {
+                let j = inner[i].expect("a port on a closed wire is wired into the pair");
+                passed[i] = true;
+                passed[j] = true;
+                match joined[&RPort::Iface(j)] {
+                    RPort::Iface(k) if k == start => break,
+                    RPort::Iface(k) => i = k,
+                    RPort::New(..) => unreachable!("a path with an end was followed above"),
+                }
             }
         }
         Ok(())
@@ -372,7 +487,8 @@ impl Net {
     /// Export to the grammar substrate: agents become vertices, each wire an edge, and each
     /// vertex's rotation is its port order **principal first** — Gay's serialization of the
     /// geometric arrangement. The exported map answers to the same W1/W2 validity as any
-    /// expression.
+    /// expression. A closed wire with no agent holds no port and stands at no vertex, so the map
+    /// leaves it out; [`Net::closed_wires`] counts it.
     pub fn to_map(&self, sys: &System) -> CombinatorialMap {
         // number the wires: each unordered port pair is one edge
         let mut edge_of: HashMap<Port, Dart> = HashMap::new();
@@ -847,9 +963,10 @@ mod tests {
     }
 
     /// γ ⋈ γ where each γ's two auxiliary ports are wired to each other: the annihilation leaves
-    /// only a closed loop of wire with no agent on it, which goes with the pair.
+    /// only a closed loop of wire with no agent on it. No port holds it, and the net counts it as
+    /// one closed wire, as the interaction-net model keeps it.
     #[test]
-    fn a_pair_whose_loops_close_on_themselves_leaves_nothing() {
+    fn a_pair_whose_loops_close_on_themselves_leaves_one_closed_wire() {
         let (sys, g, ..) = combinators();
         let mut net = Net::new();
         let a = net.add(g);
@@ -859,7 +976,165 @@ mod tests {
         net.wire((b, 1), (b, 2));
         assert_eq!(net.normalize(&sys), 1);
         assert_eq!(net.live_agents(), 0);
-        assert!(net.partner.is_empty(), "no wire is left behind");
+        assert!(net.partner.is_empty(), "no port is left wired");
+        assert_eq!(net.closed_wires(), 1, "the fold closes with no end: one closed wire");
+    }
+
+    /// `Add` on `Z` with its second operand wired to its own result (`0:Z 1:Add | 0.0-1.0
+    /// 1.1-1.2`). The rule joins the two operands, which are each other's outside: the fold
+    /// closes with no end, and one closed wire is all that is left.
+    #[test]
+    fn a_fold_that_closes_with_no_end_is_kept_as_a_closed_wire() {
+        let (sys, z, _, add, ..) = arithmetic();
+        let mut net = Net::new();
+        let zero = net.add(z);
+        let adder = net.add(add);
+        net.wire((zero, 0), (adder, 0));
+        net.wire((adder, 1), (adder, 2));
+        assert_eq!(net.normalize(&sys), 1);
+        assert_eq!(net.live_agents(), 0);
+        assert!(net.partner.is_empty());
+        assert_eq!(net.closed_wires(), 1);
+    }
+
+    /// x = x + 1: `Add` on `S(Z)`, its second operand wired to its own result (`0:Z 1:S 2:Add |
+    /// 0.0-1.1 1.0-2.0 2.1-2.2`). Following the fold, the first interaction wires the new `S`'s
+    /// principal port to the new `Add`'s second operand, and the second joins them: one `S`
+    /// whose principal port is wired to its own auxiliary port, a run with no end, the numeral
+    /// that is its own successor.
+    #[test]
+    fn x_equals_x_plus_one_reduces_to_a_successor_closed_on_itself() {
+        let (sys, z, s, add, ..) = arithmetic();
+        let mut net = Net::new();
+        let zero = net.add(z);
+        let one = net.add(s);
+        let adder = net.add(add);
+        net.wire((zero, 0), (one, 1));
+        net.wire((one, 0), (adder, 0));
+        net.wire((adder, 1), (adder, 2));
+        assert_eq!(net.normalize(&sys), 2);
+        assert_eq!(net.live_agents(), 1);
+        let last = (0..net.agent_count())
+            .find(|&id| net.symbol_of(id) == Some(s))
+            .expect("one S is left");
+        assert_eq!(net.partner[&(last, 0)], (last, 1), "the S is closed on itself");
+        assert_eq!(net.closed_wires(), 0);
+        assert!(no_wire_touches_a_removed_agent(&net));
+    }
+
+    /// `Dup` on `S(Z)` beside `Add` on `Z` whose second operand and result are `Dup`'s two
+    /// outputs (`0:Z 1:S 2:Dup 3:Z 4:Add | 0.0-1.1 1.0-2.0 2.1-4.1 2.2-4.2 3.0-4.0`). Taking the
+    /// `Add` first wires `Dup`'s outputs to each other, a fold for the `Dup`. Both orders reach
+    /// one normal form: two `S` facing principal to principal, each on its own `Z`.
+    #[test]
+    fn a_fold_leaves_one_normal_form_whichever_pair_goes_first() {
+        let (sys, z, s, add, _, dup) = arithmetic();
+        let build = || {
+            let mut net = Net::new();
+            let z0 = net.add(z);
+            let s1 = net.add(s);
+            let d2 = net.add(dup);
+            let z3 = net.add(z);
+            let a4 = net.add(add);
+            net.wire((z0, 0), (s1, 1));
+            net.wire((s1, 0), (d2, 0));
+            net.wire((d2, 1), (a4, 1));
+            net.wire((d2, 2), (a4, 2));
+            net.wire((z3, 0), (a4, 0));
+            net
+        };
+        let code = |net: &Net| {
+            let (m, labels) = net.to_labelled_map(&sys);
+            (m.canonical_code_labelled(&labels), net.closed_wires())
+        };
+        let mut dup_first = build();
+        assert_eq!(dup_first.active_pairs(&sys), vec![(1, 2), (3, 4)]);
+        dup_first.apply(&sys, 1, 2).unwrap();
+        let steps_a = 1 + dup_first.normalize(&sys);
+        let mut add_first = build();
+        add_first.apply(&sys, 3, 4).unwrap();
+        let steps_b = 1 + add_first.normalize(&sys);
+        assert_eq!(steps_a, steps_b, "the same number of interactions");
+        assert_eq!(code(&dup_first), code(&add_first), "one normal form");
+        assert_eq!(dup_first.live_agents(), 4);
+        assert!(no_wire_touches_a_removed_agent(&dup_first));
+        assert!(no_wire_touches_a_removed_agent(&add_first));
+        assert!(add_first.to_map(&sys).validate().is_ok());
+    }
+
+    #[test]
+    fn one_rule_per_unordered_pair() {
+        let mut sys = System::new();
+        let a = sys.symbol("A", 0);
+        let b = sys.symbol("B", 0);
+        let m = sys.symbol("M", 0);
+        let vanish = || Rule {
+            rhs_agents: vec![],
+            links: vec![],
+        };
+        sys.rule(a, b, vanish()).unwrap();
+        let other_way = Rule {
+            rhs_agents: vec![m, m],
+            links: vec![(RPort::New(0, 0), RPort::New(1, 0))],
+        };
+        let err = sys.rule(b, a, other_way).unwrap_err();
+        assert!(err.contains("one rule per unordered pair"), "{err}");
+        assert!(sys.rule(a, b, vanish()).is_err(), "nor the same pair twice");
+    }
+
+    #[test]
+    fn a_same_kind_rule_is_unchanged_when_its_agents_are_swapped() {
+        let mut sys = System::new();
+        let a = sys.symbol("A", 1);
+        let k = sys.symbol("K", 1);
+        let c = sys.symbol("C", 1);
+        // (A, A) -> K, principal where the first A's port was wired: swapping the two A's moves it
+        let asymmetric = Rule {
+            rhs_agents: vec![k],
+            links: vec![(RPort::New(0, 0), RPort::Iface(0)), (RPort::New(0, 1), RPort::Iface(1))],
+        };
+        let err = sys.rule(a, a, asymmetric).unwrap_err();
+        assert!(err.contains("swapped"), "{err}");
+        // (C, C) joins the two remaining ports: the swap gives the same link
+        let joined = Rule {
+            rhs_agents: vec![],
+            links: vec![(RPort::Iface(0), RPort::Iface(1))],
+        };
+        sys.rule(c, c, joined).unwrap();
+        // the combinators' γ ⋈ γ, δ ⋈ δ and ε ⋈ ε are unchanged by the swap
+        let (sys2, ..) = combinators();
+        assert_eq!(sys2.rules.len(), 6);
+    }
+
+    #[test]
+    fn free_in_a_right_hand_side_is_refused() {
+        let mut sys = System::new();
+        let t = sys.symbol("T", 1);
+        let u = sys.symbol("U", 0);
+        let grows = Rule {
+            rhs_agents: vec![FREE],
+            links: vec![(RPort::New(0, 0), RPort::Iface(0))],
+        };
+        let err = sys.rule(t, u, grows).unwrap_err();
+        assert!(err.contains("FREE in a right-hand side"), "{err}");
+    }
+
+    #[test]
+    fn an_unknown_symbol_is_an_error_not_a_panic() {
+        let mut sys = System::new();
+        let a = sys.symbol("A", 0);
+        let b = sys.symbol("B", 0);
+        let unknown_rhs = Rule {
+            rhs_agents: vec![99],
+            links: vec![],
+        };
+        let err = sys.rule(a, b, unknown_rhs).unwrap_err();
+        assert!(err.contains("unknown symbol 99"), "{err}");
+        let empty = Rule {
+            rhs_agents: vec![],
+            links: vec![],
+        };
+        assert!(sys.rule(a, 99, empty).unwrap_err().contains("unknown symbol"));
     }
 
     /// Registration checks linearity and says nothing about ending. A ⋈ B, each with one auxiliary

@@ -1,6 +1,6 @@
 //! The corpus harness: every entry in `corpus/entries/` is reconstructed through the real
-//! implementation and its `expected` block asserted. Ground truth is machine-verified, never
-//! authorial say-so (corpus/README.md; claims.yaml#TIERS-TRAVEL-WITH-CONTENT).
+//! implementation and its `expected` block asserted. Ground truth is what the implementation
+//! computes from the entry's construction (corpus/README.md).
 //!
 //! An entry whose ground truth does not verify does not merge.
 
@@ -163,17 +163,9 @@ fn every_corpus_entry_verifies_against_the_implementation() {
             }
         }
 
-        // tiers travel with content: an entry without a tier does not verify
-        let tier = entry["tier"].as_str().unwrap_or("");
-        assert!(
-            ["VERIFIED", "ARGUED", "CONJECTURED"].contains(&tier),
-            "{id}: missing or invalid tier — TIERS-TRAVEL-WITH-CONTENT"
-        );
-
-        // NO VACUOUS ENTRIES (notes/060, cold-reader finding): every `expected` key is optional
-        // and silently skipped, so an entry could "pass" while asserting almost nothing. A corpus
-        // entry is a CLAIM; a claim that risks nothing verifies nothing. Require the structural
-        // floor, plus a regional assertion for any entry that declares a lexicon meaning.
+        // NO VACUOUS ENTRIES (note 060): every `expected` key is optional and silently skipped,
+        // so an entry could pass while checking almost nothing. Require the structural floor,
+        // plus a regional or local check for any entry that says what it produces.
         let obj = exp.as_object().expect("expected block must be an object");
         for required in ["vertices", "edges", "components"] {
             assert!(
@@ -181,16 +173,15 @@ fn every_corpus_entry_verifies_against_the_implementation() {
                 "{id}: `expected.{required}` missing — no vacuous entries"
             );
         }
-        // A lexicon entry must machine-check the structure its MEANING consists in. The two kinds
-        // the lexicon currently carries: regional relations (containment, separation, adjacency)
-        // and local degree types (junction, free end). Requiring only the first was too narrow —
-        // 008's meaning IS its degree sequence, and the rule, not the entry, was wrong.
-        if entry.get("lexicon").is_some() {
+        // An entry that says what it produces must machine-check the structure that produces
+        // it. Two kinds occur: regional relations (containment, separation, adjacency) and local
+        // degree types (junction, free end); 008 produces its degree sequence.
+        if entry.get("produces").is_some() {
             let regional = obj.contains_key("same_face") || obj.contains_key("different_face");
             let degree_typed = obj.contains_key("degree_sequence");
             assert!(
                 regional || degree_typed,
-                "{id}: declares a lexicon meaning but machine-checks no structure carrying it \
+                "{id}: says what it produces but machine-checks no structure carrying it \
                  (regional: same_face/different_face, or local: degree_sequence)"
             );
         }
@@ -231,16 +222,14 @@ fn every_corpus_entry_verifies_against_the_implementation() {
                 assert_eq!(got.chiral(), want, "{id}: chiral");
             }
 
-            // PREMISE PROPAGATION, ENFORCED HERE. The `arrangement` branch rests on
-            // ARRANGEMENT-RULE-IS-FITTED, which is ARGUED: its operator-to-class map and C1
-            // threshold were chosen to reproduce the attested column. An entry standing on it
-            // cannot be stronger than it, so VERIFIED is refused rather than reviewed.
+            // The `arrangement` branch rests on a chosen setting: its operator-to-class map and
+            // C1 threshold were fitted to reproduce a drawn column. An entry that reaches it
+            // states that chosen setting in its settings block.
             if got == Handedness::Arrangement {
-                assert_ne!(
-                    tier, "VERIFIED",
-                    "{id}: handedness comes from ARRANGEMENT, which rests on the FITTED rule \
-                     (ARGUED). A derivation routed through a weaker premise is not stronger than \
-                     it — UNDETERMINED-PREMISE-PROPAGATES."
+                assert!(
+                    entry["chosen_settings"]["arrangement_rule"].is_string(),
+                    "{id}: handedness comes from the arrangement branch, which rests on a chosen \
+                     setting; the entry names it as `chosen_settings.arrangement_rule`"
                 );
             }
 
