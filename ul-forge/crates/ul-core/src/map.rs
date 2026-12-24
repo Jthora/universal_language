@@ -852,6 +852,110 @@ impl CombinatorialMap {
     }
 }
 
+// ─── The same map: a canonical code, cycles included ──────────────────────────
+//
+// WHY THIS EXISTS (FAILURES.md F-006; research/notes/017, section F; src/equal.rs)
+//   A rotation system fixes the cyclic order of darts at every vertex, so an isomorphism of a
+//   connected map is fixed by the image of one dart: σ and α carry that one choice to every other
+//   dart. A walk from a dart that numbers darts in the order α and σ reach them therefore writes
+//   the component the same way from any dart an isomorphism carries it to, and the least such
+//   walk over the component's darts is a canonical code for it. Whether two maps are the same up
+//   to renumbering is decided by comparing codes, in at most D walks of D steps for D darts, and
+//   cycles change nothing. Graphs that carry their rotation are the decidable subset for cyclic
+//   graphs the equality code stands on. GIR does not carry its rotation (the module note), so a
+//   GIR's map answers only the counts that do not depend on it.
+
+/// One dart's line in a walk code: the walk numbers of `α(d)` and `σ(d)`, and the dart's label.
+pub type CodeLine = (usize, usize, String);
+
+impl CombinatorialMap {
+    /// The darts of each connected component (under σ and α), each list in the order a walk
+    /// from its least dart reaches them.
+    pub fn component_darts(&self) -> Vec<Vec<Dart>> {
+        let mut seen = vec![false; self.n_darts];
+        let mut out = Vec::new();
+        for start in 0..self.n_darts {
+            if seen[start] {
+                continue;
+            }
+            seen[start] = true;
+            let mut comp = vec![start];
+            let mut i = 0;
+            while i < comp.len() {
+                let d = comp[i];
+                for next in [Self::alpha(d), self.sigma[d]] {
+                    if !seen[next] {
+                        seen[next] = true;
+                        comp.push(next);
+                    }
+                }
+                i += 1;
+            }
+            out.push(comp);
+        }
+        out
+    }
+
+    /// The walk code of the component holding `start`: darts numbered in the order a walk over α
+    /// then σ reaches them, each written as the numbers of its α- and σ-images and its label.
+    fn walk_code(&self, start: Dart, labels: &[String]) -> Vec<CodeLine> {
+        let unseen = usize::MAX;
+        let mut num = vec![unseen; self.n_darts];
+        num[start] = 0;
+        let mut order = vec![start];
+        let mut i = 0;
+        while i < order.len() {
+            let d = order[i];
+            for next in [Self::alpha(d), self.sigma[d]] {
+                if num[next] == unseen {
+                    num[next] = order.len();
+                    order.push(next);
+                }
+            }
+            i += 1;
+        }
+        order
+            .iter()
+            .map(|&d| (num[Self::alpha(d)], num[self.sigma[d]], labels[d].clone()))
+            .collect()
+    }
+
+    /// The canonical code with a label on every dart: for each component the least walk code
+    /// over its darts, and the components' codes sorted. Two maps have the same code exactly
+    /// when a renumbering of darts carries one onto the other, keeping σ, α and the labels.
+    pub fn canonical_code_labelled(&self, labels: &[String]) -> Vec<Vec<CodeLine>> {
+        assert_eq!(labels.len(), self.n_darts, "one label per dart");
+        let mut codes: Vec<Vec<CodeLine>> = self
+            .component_darts()
+            .iter()
+            .map(|comp| {
+                comp.iter()
+                    .map(|&d| self.walk_code(d, labels))
+                    .min()
+                    .expect("a component has a dart")
+            })
+            .collect();
+        codes.sort();
+        codes
+    }
+
+    /// The canonical code of the map alone: vertex names are bookkeeping and are set aside.
+    pub fn canonical_code(&self) -> Vec<Vec<CodeLine>> {
+        self.canonical_code_labelled(&vec![String::new(); self.n_darts])
+    }
+
+    /// The same map up to renumbering its darts (an orientation-preserving isomorphism).
+    pub fn same_map(&self, other: &CombinatorialMap) -> bool {
+        self.n_darts == other.n_darts && self.canonical_code() == other.canonical_code()
+    }
+
+    /// The same map up to renumbering and reversing every rotation (an isomorphism that may
+    /// reverse orientation): the one choice a receiver without the sender's orientation faces.
+    pub fn same_map_up_to_mirror(&self, other: &CombinatorialMap) -> bool {
+        self.same_map(other) || self.same_map(&other.mirror())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     // ─── Automorphisms ───────────────────────────────────────────────────────
