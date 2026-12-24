@@ -25,6 +25,7 @@ repository-code: "https://github.com/Jthora/universal_language"
 url: "https://github.com/Jthora/universal_language"
 doi: "10.5281/zenodo.15050731"
 license: "CC0-1.0"
+version: "2.0.0"
 date-released: "2025-03-15"
 keywords:
   - universal language
@@ -41,3 +42,98 @@ keywords:
   - AI alignment
   - cross-domain reasoning
   - semantic geometry
+references:
+  - type: standard
+    title: "Secure Hash Standard (SHS), FIPS PUB 180-4"
+    authors:
+      - name: "National Institute of Standards and Technology"
+    year: 2015
+    doi: "10.6028/NIST.FIPS.180-4"
+  - type: article
+    title: "InChI, the IUPAC International Chemical Identifier"
+    authors:
+      - family-names: "Heller"
+        given-names: "Stephen R."
+      - family-names: "McNaught"
+        given-names: "Alan"
+      - family-names: "Pletnev"
+        given-names: "Igor"
+      - family-names: "Stein"
+        given-names: "Stephen"
+      - family-names: "Tchekhovskoi"
+        given-names: "Dmitrii"
+    journal: "Journal of Cheminformatics"
+    volume: 7
+    year: 2015
+    doi: "10.1186/s13321-015-0068-4"
+  - type: book
+    title: "Vergleichende Betrachtungen über neuere geometrische Forschungen"
+    authors:
+      - family-names: "Klein"
+        given-names: "Felix"
+    year: 1872
+    url: "https://arxiv.org/abs/0807.3161"
+  - type: conference-paper
+    title: "Interaction Nets"
+    authors:
+      - family-names: "Lafont"
+        given-names: "Yves"
+    collection-title: "Proceedings of the 17th ACM Symposium on Principles of Programming Languages"
+    year: 1990
+    doi: "10.1145/96709.96718"
+  - type: article
+    title: "Interaction Combinators"
+    authors:
+      - family-names: "Lafont"
+        given-names: "Yves"
+    journal: "Information and Computation"
+    volume: 137
+    issue: 1
+    year: 1997
+    doi: "10.1006/inco.1997.2643"
+  - type: thesis
+    title: "Interaction Nets"
+    authors:
+      - family-names: "Gay"
+        given-names: "Simon J."
+    institution:
+      name: "University of Cambridge"
+    year: 1991
+  - type: conference-paper
+    title: "Normalisation by Random Descent"
+    authors:
+      - family-names: "van Oostrom"
+        given-names: "Vincent"
+      - family-names: "Toyama"
+        given-names: "Yoshihito"
+    collection-title: "1st International Conference on Formal Structures for Computation and Deduction (FSCD 2016)"
+    year: 2016
+    doi: "10.4230/LIPIcs.FSCD.2016.32"
+  - type: conference-paper
+    title: "Position: The Platonic Representation Hypothesis"
+    authors:
+      - family-names: "Huh"
+        given-names: "Minyoung"
+      - family-names: "Cheung"
+        given-names: "Brian"
+      - family-names: "Wang"
+        given-names: "Tongzhou"
+      - family-names: "Isola"
+        given-names: "Phillip"
+    collection-title: "Proceedings of the 41st International Conference on Machine Learning"
+    year: 2024
+    url: "https://proceedings.mlr.press/v235/huh24a.html"
+  - type: standard
+    title: "Stateless Hash-Based Digital Signature Standard, FIPS 205"
+    authors:
+      - name: "National Institute of Standards and Technology"
+    year: 2024
+    doi: "10.6028/NIST.FIPS.205"
+  - type: software
+    title: "Minisign"
+    version: "2.0.1"
+    authors:
+      - family-names: "Denis"
+        given-names: "Frank"
+    year: 2026
+    url: "https://jedisct1.github.io/minisign/"
