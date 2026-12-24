@@ -7,9 +7,9 @@
 
 ## Universal
 
-Universal means the universe itself. Not planet-wide, not shared by every
-human culture: the universe. Universal Language is the language that emerges
-naturally anywhere the mathematics is the same.
+Universal means the universe itself: anywhere the mathematics is the same.
+Universal Language is the language that emerges naturally anywhere the
+mathematics is the same.
 
 Nothing about it rests on human history, human perception or human use. It
 rests on mathematical identity: wherever the definitions of point, line, angle,
@@ -97,7 +97,9 @@ word.
 - **Key:** a fixed-length hash of the construction string, written in an
   alphabet that cannot spell words.
 - **Content-addressed:** any copy anywhere recomputes the key from the
-  construction; nothing has to be registered.
+  construction; nothing has to be registered. Two constructions written
+  independently, anywhere, that give the same string give the same key, so
+  independent work meets at the key.
 - **Layered by grain:** the key's blocks follow the grains of sameness, so
   symbols in the same category share the same leading blocks and a key's
   prefix is its category path (as chemistry's InChIKey separates skeleton from
@@ -127,9 +129,19 @@ The grains of sameness:
 - the same structure (which features, how they stand);
 - the same connectivity (what touches what).
 
-Every count of symbols is a function of the grain and of how finely continuous
-settings are stepped. It is always stated with both, and shown moving with
-them.
+Every count of symbols is a function of the family of constructions counted
+(which features, how many, how they are placed), of the grain, and of how
+finely continuous settings are stepped. It is always stated with all three,
+and shown moving with them.
+
+## Nearness
+
+Two symbols meet at the finest grain whose key block they share, so the grains
+order nearness from coarse to fine. Within one category, settings lie a counted
+number of steps apart at the stated stepping. A setting moved by less than half
+a step returns to its construction when it is stepped, and a construction
+string changed in transit into another construction no longer recomputes its
+key. How near two symbols are is read from the key blocks they share.
 
 ## Meaning
 
@@ -155,8 +167,14 @@ wherever in the universe it is constructed and whoever constructs it.
   relationships between them, independent of any medium.
 - **Universal Writing System:** the structure rendered on a surface, and read
   back off it. Sound or touch would be other renderings of the same
-  structure.
-- **UQPL:** (for Jono to state)
+  structure. A rendering is read back when a reader recovers its construction
+  string at a stated grain and stepping; the key checks the reading. A person,
+  a program and a learned model read the same way, and none of them supplies
+  the meaning.
+- **UQPL:** the structure run as computation. A program is a chain of
+  constructions, and what it computes is what the relationships between the
+  definitions produce. Quantum is its discipline: nothing is copied or erased
+  for free.
 - **Cosmic Codex:** the published presentation of the work.
 
 ## Drawings that already exist
@@ -168,6 +186,11 @@ wherever in the universe it is constructed and whoever constructs it.
 - **Any other existing drawing** (from any script, sign system or tradition)
   may appear only as an instance located in the space by its construction and
   key. Its human meaning, name and category are never used.
+- **Other systems of representation** (human languages, notations, learned
+  models, other proposed universal languages) may be studied beside UL in
+  comparison studies. A comparison study sets their structure beside UL's and
+  keeps its data apart. It never places a symbol, names a category or supplies
+  a meaning. Drawings such a system makes enter only as located instances.
 
 ## Working method
 

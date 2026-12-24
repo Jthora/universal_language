@@ -260,6 +260,23 @@ concept keys of the ontology's core definitions.
 
 ## Computing keys
 
+This repository ships the key path as one file, `fluency/ul_keys.py`, which
+runs on Python 3.8 or later with numpy and nothing else. From the repository
+root:
+
+```bash
+python3 fluency/ul_keys.py key '[{"kind":"ell","p":[0,0,1,1,0]},{"kind":"dot","p":[0,0]}]'
+python3 fluency/ul_keys.py string 'v1 n24 z1 t0 | ell(ratio=1) + dot()@0,0*0'
+python3 fluency/ul_keys.py check 1.24-T2NX65-5VT8CP 'v1 n24 z1 t0 | ell(ratio=1) + dot()@0,0*0'
+python3 fluency/ul_keys.py concept 'a location with no extent'
+python3 verify/keys/check.py     # every record's key, from its grain strings and from its construction
+```
+
+The first two print the key `1.24-T2NX65-5VT8CP-2298V8DX-X7L8-V5TD-VD98VJ`, a
+Point at the centre of a Circle at stepping 24, and the third reports that the
+two agree through the structure block. Fitting a drawing, what a record
+produces and its SVG stay with the full tools.
+
 `tools/ul_keys.py` lives in the ul_agent repository and works with its generator. From that
 repository's root:
 

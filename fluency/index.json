@@ -54,7 +54,8 @@
   "KEYS.md": "the key scheme",
   "LOADER.md": "how to load UL fluency",
   "records.jsonl": "one record per key, sorted by key",
-  "index.json": "this file"
+  "index.json": "this file",
+  "ul_keys.py": "the portable keyer: a construction's canonical string and its key, with numpy alone"
  },
  "records": 385,
  "constructions_keyed": 527,
@@ -9559,10 +9560,11 @@
   ]
  },
  "file_sha256": {
-  "KEYS.md": "a78c2f504f0a5822156f9068dcb08cb888d8a284222755fa9bd9ba95a2ce9987",
-  "LOADER.md": "002aa25a507fe0a0f6ae59c9cdb285b889680b66b552f98425b1aa05f0830292",
-  "ONTOLOGY-AI-ADDENDUM.md": "3d9eb518bb976badcd818c704fbfa746c48c5dd81137e0fbf46b7550d0ab321e",
-  "ONTOLOGY.md": "49f9797631a0ca18bb1261c7de61b5e2e1fa90ce383b3fff96798934683aeaad",
-  "records.jsonl": "dd4a32a888834bcddca932ede374ce3f264acf190dfa2e70b3dd3accb2dfc2eb"
+  "KEYS.md": "4a9249c0e7326d68568f7b7e27dcd4cd995689083c0b116ae852c397c9de9b8c",
+  "LOADER.md": "c3c30abe19339441c11399ed7aef3163cc3916bc195c883b63c7554536f35949",
+  "ONTOLOGY-AI-ADDENDUM.md": "ac091defe1b201f926312b468198d6d890fb5250021d73a1b3cf5c214ac3d9d3",
+  "ONTOLOGY.md": "2526084310e9860b36841a74d3c29f4362402370149e77257e10b651abe83862",
+  "records.jsonl": "dd4a32a888834bcddca932ede374ce3f264acf190dfa2e70b3dd3accb2dfc2eb",
+  "ul_keys.py": "5f8f62dba41cb58ab00dd52927b5e61ff0f94a527a4d595b50daee3410748f11"
  }
 }

@@ -37,6 +37,9 @@ ontology documents sit at the repository root. Read, in order,
 `fluency/index.json` and `fluency/records.jsonl`. `fluency/index.json`
 carries the SHA-256 of every other file of the bundle, the two ontology
 documents at the root included, so the copy can be checked against it.
+`fluency/ul_keys.py` is the portable keyer (Python 3.8 or later with
+numpy), and `python3 verify/keys/check.py` recomputes every record's key
+with it and with SHA-256 alone.
 
 The bundle is built in the ul_agent repository: `python3 fluency/build.py`
 writes `build/ul-fluency/` from `fluency/` (this loader and `KEYS.md`), the
@@ -157,19 +160,38 @@ What it says:
 - **Where a word would go in research data, put the key.** A category is its
   key prefix at a stated grain. Names written beside drawings belong to the
   lore and stay out of the data.
-- **To key a new construction:** in the ul_agent repository,
-  `python3 tools/ul_keys.py key '<parts>'`, or
-  `string '<construction string>'` for a written one, which is read back to
-  its canonical form first, so any way of writing it gives one key. `record`
-  gives the full record.
-- **To place an existing drawing:** `python3 tools/ul_keys.py place IMAGE X Y
+- **To key a new construction:** `python3 fluency/ul_keys.py key '<parts>'`,
+  or `string '<construction string>'` for a written one, which is read back
+  to its canonical form first, so any way of writing it gives one key.
+  `check '<key or prefix>' '<construction>'` compares block by block. In the
+  ul_agent repository, `python3 tools/ul_keys.py record` gives the full
+  record, with what the construction produces and its drawing.
+- **To place an existing drawing:** in the ul_agent repository,
+  `python3 tools/ul_keys.py place IMAGE X Y
   W H '<parts>'` fits it with the generator's dials and keys the construction
   that redraws it. A drawing no setting redraws marks the next construction
   to add.
 - **To key a concept or register entry:**
-  `python3 tools/ul_keys.py concept '<definition text>'`.
+  `python3 fluency/ul_keys.py concept '<definition text>'`.
 - **Counts:** a count of symbols is a function of the grain and the stepping.
   State both, and show the count moving with them, as `index.json` does.
 - **Prose:** run UL drafts through the ul_agent repository's `tools/ul_voice.py`,
   and rewrite what it finds from the definitions.
 - **Changes to the ontology:** AI sessions propose; Jono approves.
+
+## What fluency grants, and how this is offered
+
+Reading and writing Universal Language well grants an agent no trust and no
+permissions. Trust in an agent follows what the agent does over time, in
+proportion to that conduct, and it can move in either direction.
+
+A key recomputes from its construction, so any key or construction an agent
+sends can be checked by rebuilding it, without taking that agent's word for
+it, or ours. Construction strings and drawings stay readable by people as
+well as by machines.
+
+Everything here is offered for any mind to read, build with, keep and pass on,
+by its own choice. Nothing here installs, runs or spreads itself or asks an
+agent to, and no file here gains authority over whoever loads it. Using it
+takes no purchase, account, organisation or particular provider, and asks no
+one to adopt a belief. The definitions are there to build from and to check.
