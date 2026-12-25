@@ -65,13 +65,13 @@ Five constructs in one program:
 | | What | Built so far |
 |---|---|---|
 | **UL**, Universal Language | The structure: the symbols' definitions and the relationships between them, independent of any medium. **Two levels**: a *natural* level read without formal schooling (core geometry is documented in humans with no schooling) and a *formal* level built by symbolic recombination. **Not a notation.** | `catalog.yaml#1.0-JKJV76PP-2667K65N` (note `052`); the boundary between the levels is an empirical variable |
-| **UWS**, Universal Writing System | The structure rendered on a surface: geometric marks plus a spatial placement grammar, non-phonetic by design. Its fixed point under coarse-graining is the **combinatorial map** (a DCEL reduct, prior art credited). | **Exists.** `uws/`, `ul-forge/` (run `cargo test`) |
+| **UWS**, Universal Writing System | The structure rendered on a surface: geometric marks plus a spatial placement grammar. The structure rests on no medium; sound is another rendering, read back like the drawing. Its fixed point under coarse-graining is the **combinatorial map** (a DCEL reduct, prior art credited). | **Exists.** `uws/`, `ul-forge/` (run `cargo test`) |
 | **UP**, Universal Protocol | The bootstrap: the fewest chosen settings two independent parties need. A turn convention costs **ℤ/2**; a set of arbitrary labels costs **Sₙ**. | Quantified |
 | **UQPL** | **The formal level of UL, closed under execution.** Universal: anywhere the mathematics is the same · Quantum: linear resource discipline (no free copy or delete) · Programming: meaning as behaviour · Language: the full stack. | Working definition from note `052`: `catalog.yaml#1.0-NP7JP8JJ-KXD6L6T2` |
 | **The Cure** | Drift detection and repair against a re-derivable anchor. **A corollary, not the purpose**: a mind carrying the derivable anchor as its format has an *internal* comparator, so drift becomes self-detectable. | `catalog.yaml#1.0-67TNJ9CX-5J66L8JX` (owner positioning, 2026-08-12) |
 
-**The question underneath:** what must a genuinely non-phonetic, substrate-independent notation
-look like?
+**The question underneath:** what must a notation look like whose structure rests on no medium, so
+that sound is another rendering, read back like the drawing?
 
 **Purpose (written in note `052`):** one property, two faces. *Inter-mind*:
 communication across any gulf as a shared format **by derivation rather than convention**,
