@@ -1,0 +1,7 @@
+{
+ "format": "ul-revoked/1",
+ "serial": 0,
+ "keys": [],
+ "versions": [],
+ "about": "Release versions and signing keys that no longer count. The serial only grows, so a reader that has seen serial N refuses an older file. Checked by ul_release_verify.py --revoked, with this file's signature beside it."
+}
