@@ -1,41 +1,55 @@
 # @ul-forge/components
 
-**Universal Language web components — embed UL glyphs in any HTML page.**
+**Web components that draw the Universal Writing System in any HTML page.**
 
-Zero build system. No React. No npm required. Just a `<script>` tag.
+Universal means the universe itself: Universal Language is the language that emerges naturally
+anywhere the mathematics is the same, and the Universal Writing System is that structure rendered
+on a surface and read back off it. Before writing about Universal Language with these components,
+read [ONTOLOGY.md](https://github.com/Jthora/universal_language/blob/main/ONTOLOGY.md), then
+[ONTOLOGY-AI-ADDENDUM.md](https://github.com/Jthora/universal_language/blob/main/ONTOLOGY-AI-ADDENDUM.md),
+then the fluency bundle from
+[fluency/LOADER.md](https://github.com/Jthora/universal_language/blob/main/fluency/LOADER.md).
+
+No build system in your page, no React: just a `<script>` tag.
 
 ## Usage
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@ul-forge/components/dist/ul-components.iife.js"></script>
 
-<!-- Static glyph: ● = point (entity), → = directed relation -->
+<!-- A symbol: two points joined by a line whose two ends differ -->
 <ul-symbol script="● → ●" width="200" height="200"></ul-symbol>
 
 <!-- Interactive editor -->
 <ul-composer width="400" height="300"></ul-composer>
 
-<!-- Searchable lexicon -->
+<!-- Searchable lexicon table -->
 <ul-dictionary columns="3"></ul-dictionary>
 ```
 
-### UL-Script Syntax
+The jsDelivr address serves the file once `@ul-forge/components` is on npm. Until then, build it
+here (`npm install && npm run build`) and point the tag at `dist/ul-components.iife.js`.
 
-UL-Script uses geometric symbols, not function names:
+### UL-Script tokens
 
-| Symbol | ASCII | Meaning |
+UL-Script spells constructions with geometric tokens:
+
+| Token | ASCII | Construction |
 |--------|-------|---------|
-| `●` | `*` | Point (entity) |
-| `→` | `->` | Directed relation |
-| `∠60` | `@60` | Angle modifier |
-| `~` | `~` | Curve (process) |
-| `□` | `/4` | Square enclosure |
+| `●` | `*` | a point |
+| `→` | `->` | a line whose two ends differ |
+| `∠60` | `@60` | an angle, opening 60 degrees |
+| `~` | `~` | a curve |
+| `□` | `/4` | an enclosure with four corners |
+
+`{…}` places what the braces hold inside an enclosure; `|` sets two features touching and `&`
+sets them crossing. The full set of tokens is in the `ul-forge` README.
 
 ## Components
 
 ### `<ul-symbol>`
 
-Displays a static UL glyph from UL-Script text.
+Draws a symbol from UL-Script text.
 
 | Attribute | Default | Description |
 |-----------|---------|-------------|
@@ -45,7 +59,7 @@ Displays a static UL glyph from UL-Script text.
 
 ### `<ul-composer>`
 
-Interactive editor with primitive palette, live preview, validation status, and SVG export.
+Interactive editor with a primitive palette, live preview, validation and SVG export.
 
 | Attribute | Default | Description |
 |-----------|---------|-------------|
@@ -53,11 +67,12 @@ Interactive editor with primitive palette, live preview, validation status, and 
 | `height` | `300` | Preview height |
 | `value` | `""` | Initial UL-Script |
 
-Fires `ul-change` event on input: `{ detail: { script, gir, valid } }`
+Fires a `ul-change` event on input: `{ detail: { script, gir, valid } }`
 
 ### `<ul-dictionary>`
 
-Searchable browser for the 42 canonical UL lexicon entries.
+A searchable browser over the lexicon table compiled into `ul-core`. Its words are labels; in
+research data a computed key stands where a word would go.
 
 | Attribute | Default | Description |
 |-----------|---------|-------------|
@@ -66,4 +81,4 @@ Searchable browser for the 42 canonical UL lexicon entries.
 
 ## License
 
-CC0-1.0 — Public Domain
+CC0-1.0, public domain.
