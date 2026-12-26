@@ -126,7 +126,8 @@
     }
   ],
   "separate_from_ul": {
-    "scripts": "Existing drawing sets are compared TO EACH OTHER as a convenience. They are not compared to Universal Symbology: UL is not phonetic, and the vocalization bridge that would license such a comparison does not exist yet. See entry 1.0-5CCT5K2C-55J9VKCJ."
+    "scripts": "Existing drawing sets are compared TO EACH OTHER as a convenience. They are not compared to Universal Symbology: UL is not phonetic, and the vocalization bridge that would license such a comparison does not exist yet. See entry 1.0-5CCT5K2C-55J9VKCJ.",
+    "home": "The comparison now has a home (25 Dec 2026): the IPA is studied beside UL, its marks placed as drawings and the sounds it records placed by the symbols whose sound matches them."
   },
   "machine_entry": {
     "whole_system": "bundle.json",
