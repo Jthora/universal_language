@@ -595,7 +595,7 @@
    "sha256": "7a79fa733c0324928d350e80efb3fdee79f84ba8d363ecf9f5653183ed0294c6"
   },
   "sentinel/receive.py": {
-   "from": "tools/ul_receive.py, with one line added: sys.dont_write_bytecode, so the verifier it loads from its own folder leaves no byte-code cache there",
+   "from": "tools/ul_receive.py as it is from ul_agent's 410e91073 on, which sets sys.dont_write_bytecode, so the verifier it loads from its own folder leaves no byte-code cache there",
    "sha256": "c03f19b9a3b71f4d9d8b4d2d076ecf0bb1cbc58d1988a4051d1622879d74db5f"
   },
   "eval/conformance/keys.jsonl": {
@@ -603,7 +603,7 @@
    "sha256": "7fb37c4323f59441a5993444a1fa32d8c3ed7ccd10d8feba47bfbeafe8063bd1"
   },
   "eval/reader-kit/": {
-   "from": "written by tools/ul_reader_kit.py build, its conformance cases from this release's fluency/records.jsonl, then three files changed and their SHA-256 written again in MANIFEST.json (its changed_after_the_build says which)",
+   "from": "written by tools/ul_reader_kit.py build, its conformance cases from this release's fluency/records.jsonl, then three files changed and their SHA-256 written again in MANIFEST.json (its changed_after_the_build says which): score.py and skill/ul-keyer-conformance/scripts/run_conformance.py are dist/ul-reader-kit's as they are from ul_agent's 410e91073 on, and the skill's SKILL.md opens with the receiving check's first step",
    "files": 177
   },
   "eval/controls/": {

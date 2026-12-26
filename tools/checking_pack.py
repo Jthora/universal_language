@@ -60,12 +60,16 @@ COPIES = {
 #: carried again by hand when its source changes; contents.json records the bytes carried.
 CARRIED = {
     "ul_keys.py": "tools/ul_keys_core.py, the portable keyer, as it is",
-    "sentinel/receive.py": "tools/ul_receive.py, with one line added: sys.dont_write_bytecode, so the verifier "
-                           "it loads from its own folder leaves no byte-code cache there",
+    "sentinel/receive.py": "tools/ul_receive.py as it is from ul_agent's 410e91073 on, which sets "
+                           "sys.dont_write_bytecode, so the verifier it loads from its own folder leaves no "
+                           "byte-code cache there",
     "eval/conformance/keys.jsonl": "agents/conformance/keys.jsonl, as it is (tools/ul_conformance.py make)",
     "eval/reader-kit/": "written by tools/ul_reader_kit.py build, its conformance cases from this release's "
                         "fluency/records.jsonl, then three files changed and their SHA-256 written again in "
-                        "MANIFEST.json (its changed_after_the_build says which)",
+                        "MANIFEST.json (its changed_after_the_build says which): score.py and "
+                        "skill/ul-keyer-conformance/scripts/run_conformance.py are dist/ul-reader-kit's as they "
+                        "are from ul_agent's 410e91073 on, and the skill's SKILL.md opens with the receiving "
+                        "check's first step",
     "eval/controls/": "written by tools/ul_reader_kit.py controls for the kit's public set",
 }
 GENERATED_MARK = ("<!-- contents: written by tools/checking_pack.py build from checking/run_all.py and the "
