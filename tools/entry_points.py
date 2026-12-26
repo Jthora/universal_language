@@ -126,6 +126,12 @@ def index() -> dict:
             "keyer": "fluency/ul_keys.py",
             "check": "python3 verify/keys/check.py",
         },
+        "checking_package": {
+            "start": "checking/START.md",
+            "contents": "checking/README.md",
+            "how_to_check": "checking/CHECK.md",
+            "parts": "checking/contents.json",
+        },
         "catalog": {
             "file": "catalog.yaml",
             "aliases": "catalog_aliases.json",
@@ -145,6 +151,7 @@ def index() -> dict:
             "python3 verify/octonions-tammes-icosians/check.py --strict",
             "python3 verify/composite-rule/check.py",
             "python3 verify/generator-layers/check.py",
+            "python3 -I checking/run_all.py --bundle fluency",
             "cargo test --manifest-path ul-forge/Cargo.toml -p ul-core",
             "ruby tools/check.rb --strict",
             "python3 tools/entry_points.py check",

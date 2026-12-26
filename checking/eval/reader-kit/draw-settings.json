@@ -1,0 +1,100 @@
+{
+ "features": {
+  "Point": {
+   "token": "dot()",
+   "turn": 0,
+   "size": 0
+  },
+  "Line": {
+   "token": "seg()",
+   "turn": 0
+  },
+  "Angle": {
+   "token": "lobe.angled(opening={opening})",
+   "turn": 90,
+   "opening": [
+    90,
+    60,
+    120
+   ]
+  },
+  "Curve": {
+   "token": "lobe.curved(rise={rise})",
+   "turn": 90,
+   "rise": [
+    1,
+    0.5
+   ]
+  },
+  "Wave": {
+   "token": "wave.curved(hand=-1,lobes={lobes},rise=1,slant=0)",
+   "turn": 0,
+   "lobes": [
+    2,
+    3
+   ]
+  },
+  "Enclosure": {
+   "token": "ell(ratio={ratio})",
+   "turn": 0,
+   "ratio": [
+    1,
+    0.5
+   ]
+  }
+ },
+ "placement": {
+  "along": [
+   -0.5,
+   0,
+   0.25,
+   0.5,
+   0.75,
+   1,
+   1.5
+  ],
+  "across": [
+   -0.75,
+   -0.5,
+   0,
+   0.5,
+   0.75
+  ],
+  "turn": [
+   0,
+   30,
+   45,
+   60,
+   90,
+   120,
+   135
+  ],
+  "size": [
+   0.25,
+   0.5,
+   0.75,
+   1
+  ],
+  "page_turn": [
+   0,
+   15,
+   30,
+   45,
+   60,
+   90,
+   135
+  ],
+  "whole_sizes": [
+   0.5,
+   2,
+   3
+  ]
+ },
+ "generation": {
+  "attempts": 200,
+  "standing_margins": [
+   0.8,
+   1.25
+  ]
+ }
+}

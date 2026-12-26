@@ -178,6 +178,7 @@ one family, the construction engine. Each part is named by what it does:
 | `fluency/` | The fluency bundle: `LOADER.md`, `KEYS.md`, `index.json`, `records.jsonl`, and the keyer `ul_keys.py` |
 | `catalog.yaml`, `catalog_aliases.json` | One entry per result under its concept key; an id from releases before 2.0.0 resolves through the aliases |
 | `verify/` | Checks a reader runs: the keys, and the computations behind catalog entries |
+| `checking/` | The checking package: tools that check records by recomputing them, each part with the family, grain and stepping it reaches. Start at `checking/START.md` |
 | `FOR-AI.md` | The long form of this file, generated from it by `tools/entry_points.py` |
 | `README.md` | The front page for people |
 | `BRIEFING.md` | For a mind without the repository: short enough to paste into a chat window |

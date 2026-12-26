@@ -1,0 +1,31 @@
+{
+ "format": "ul-compatibility/1",
+ "scheme": 1,
+ "steppings": [
+  6,
+  12,
+  24,
+  48,
+  96
+ ],
+ "keyer": {
+  "path": "ul_keys.py",
+  "sha256": "7a79fa733c0324928d350e80efb3fdee79f84ba8d363ecf9f5653183ed0294c6",
+  "entry": "key_of_string",
+  "python": ">=3.8",
+  "needs": [
+   "numpy"
+  ]
+ },
+ "conformance": {
+  "path": "eval/conformance/keys.jsonl",
+  "rows": 91
+ },
+ "receive": {
+  "path": "sentinel/receive.py",
+  "sha256": "c03f19b9a3b71f4d9d8b4d2d076ecf0bb1cbc58d1988a4051d1622879d74db5f"
+ },
+ "licences": {
+  "CC0-1.0": "LICENSE"
+ }
+}

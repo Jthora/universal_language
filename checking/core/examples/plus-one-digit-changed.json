@@ -1,0 +1,92 @@
+{
+ "about": "The record of plus.json with the last digit of its key changed (KLC6PV to KLC6P2), and nothing else. python3 -I core/key.py records core/examples/plus-one-digit-changed.json names the block whose digits no longer match its grain string, and exits 1. Only the key was changed, so the category_path prefixes still agree with the key's leading blocks, and the exact block alone parts.",
+ "key": "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX-KLC6P2",
+ "construction": "v1 n24 z1 t0 | seg() + seg()@0.5,0^90*1",
+ "parts": [
+  {
+   "kind": "seg",
+   "p": [
+    0,
+    1,
+    0,
+    -1
+   ]
+  },
+  {
+   "kind": "seg",
+   "p": [
+    -1,
+    0,
+    1,
+    0
+   ]
+  }
+ ],
+ "grain_strings": {
+  "exact": "v1 n24 z1 t0 | seg() + seg()@0.5,0^90*1",
+  "turn": "v1 n24 z1 | seg() + seg()@0.5,0^90*1",
+  "mirror": "v1 n24 z1 | seg() + seg()@0.5,0^90*1",
+  "scale": "v1 n24 | seg() + seg()@0.5,0^90*1",
+  "structure": "v1 n24 | seg, seg : 0.1=x1",
+  "connectivity": "v1 n24 | run, run : 0.1=1"
+ },
+ "category_path": [
+  {
+   "grain": "connectivity",
+   "prefix": "1.24-2JN9PX"
+  },
+  {
+   "grain": "structure",
+   "prefix": "1.24-2JN9PX-DXLXP7"
+  },
+  {
+   "grain": "scale",
+   "prefix": "1.24-2JN9PX-DXLXP7-8DJ7NKX2"
+  },
+  {
+   "grain": "mirror",
+   "prefix": "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2"
+  },
+  {
+   "grain": "turn",
+   "prefix": "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX"
+  },
+  {
+   "grain": "exact",
+   "prefix": "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX-KLC6P2"
+  }
+ ],
+ "standings": [
+  {
+   "features": [
+    0,
+    1
+   ],
+   "stand": [
+    "crossing"
+   ],
+   "code": "x1"
+  }
+ ],
+ "produces": {
+  "closed": false,
+  "regions": 0,
+  "pieces": 1,
+  "ends": 4,
+  "corners": 0,
+  "crossings": 1,
+  "lobes": 0,
+  "turn_order": 4,
+  "mirror_axes": 4,
+  "ends_differ": false,
+  "handedness": false,
+  "distinct_turns": 24,
+  "sizes_against_host": [
+   1.0
+  ],
+  "tolerance": 0.041667
+ },
+ "rendering": {
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 139 139\" width=\"96\" height=\"96\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"13\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"><polyline points=\"19.5,69.5 119.5,69.5\"/><polyline points=\"69.5,119.5 69.5,19.5\"/></g></svg>"
+ }
+}
