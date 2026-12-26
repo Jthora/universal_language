@@ -1573,3 +1573,6 @@
 {"case": "cf-1573", "expect": {"refused": true}, "input": "v1 n24 z1 t0 | seg() + ", "kind": "refuse"}
 {"case": "cf-1574", "expect": {"refused": true}, "input": "v1 n0 z1 t0 | seg()", "kind": "refuse"}
 {"case": "cf-1575", "expect": {"refused": true}, "input": "v1 n24 z1 t0 | ell(ratio=nan)", "kind": "refuse"}
+{"case": "cf-1576", "expect": {"refused": true}, "input": "v1 n24 z1 t0 | seg()@0,0^0*0.5 + dot()@0.5,0.25*0", "kind": "refuse"}
+{"case": "cf-1577", "expect": {"refused": true}, "input": "v1 n24 z1 t0 | seg()^90 + dot()@0.5,0*0", "kind": "refuse"}
+{"case": "cf-1578", "expect": {"refused": true}, "input": "v1 n24 z1 t0 | seg() + dot()@0.5,0", "kind": "refuse"}

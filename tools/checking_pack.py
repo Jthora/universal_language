@@ -59,14 +59,18 @@ COPIES = {
 #: Files carried in from the ul_agent repository, where the work that builds them lives. Each is
 #: carried again by hand when its source changes; contents.json records the bytes carried.
 CARRIED = {
-    "ul_keys.py": "tools/ul_keys_core.py, the portable keyer, as it is",
+    "ul_keys.py": "tools/ul_keys_core.py, the portable keyer, with one change made here on 26 Dec 2026 and routed back: "
+                  "parse() refuses a host written with `@along,across` or `^turn` and a placed feature with no "
+                  "`*size`, as KEYS.md's grammar writes them and tools/ul_keys.py refuses them; the release's "
+                  "fluency/ul_keys.py and the kit's ul_keys_portable.py are the same bytes",
     "sentinel/receive.py": "tools/ul_receive.py as it is from ul_agent's 410e91073 on, which sets "
                            "sys.dont_write_bytecode, so the verifier it loads from its own folder leaves no "
                            "byte-code cache there",
     "eval/conformance/keys.jsonl": "agents/conformance/keys.jsonl, as it is (tools/ul_conformance.py make)",
     "eval/reader-kit/": "written by tools/ul_reader_kit.py build, its conformance cases from this release's "
-                        "fluency/records.jsonl, then three files changed and their SHA-256 written again in "
-                        "MANIFEST.json (its changed_after_the_build says which): score.py and "
+                        "fluency/records.jsonl with three more inputs a keyer refuses, then four files changed "
+                        "and their SHA-256 written again in MANIFEST.json (its changed_after_the_build says "
+                        "which): ul_keys_portable.py is this folder's ul_keys.py, score.py and "
                         "skill/ul-keyer-conformance/scripts/run_conformance.py are dist/ul-reader-kit's as they "
                         "are from ul_agent's 410e91073 on, and the skill's SKILL.md opens with the receiving "
                         "check's first step",
@@ -148,7 +152,7 @@ PARTS = [
      "files": ["eval/reader-kit/", "eval/controls/", "eval/conformance/keys.jsonl", "eval/scope.py",
                "eval/scope.jsonl"],
      "family": "the kit's 192 cases (three sets of 64: 48 renderings of 12 constructions, 6 drawings of runs "
-               "the generator does not build yet, 10 questions); 1,575 conformance cases; one predicate over "
+               "the generator does not build yet, 10 questions); 1,578 conformance cases; one predicate over "
                "n = 1 to 5 objects for the scope fixtures",
      "grain": "the six grains for a reader's answers; the interpretation for the scope fixtures",
      "stepping": "24 for the drawings; 6, 12, 24 and 48 for parts; none for the scope fixtures",
@@ -175,16 +179,16 @@ PARTS = [
                                "keyer in any language.",
      "files": ["bridge/adapter.py", "bridge/planted/", "eval/reader-kit/skill/ul-keyer-conformance/",
                "core/examples/plus.json"],
-     "family": "the 1,575 conformance cases", "grain": "the six grains, case by case",
+     "family": "the 1,578 conformance cases", "grain": "the six grains, case by case",
      "stepping": "the stepping each case names", "needs": "Python 3, standard library; the keyer under test",
      "negative_controls": ["bridge/planted/scale_block_moved.py: a keyer that writes every scale block backwards",
                            "bridge/planted/reaches_for_the_network.py: a keyer that tries a connection before "
                            "every key", "bridge/adapter.py --hash-only: a keyer that holds only the hashing step"],
-     "faults_caught": ["the scale-block keyer: 1,476 of 1,575 cases differ, every one agreeing through structure and "
+     "faults_caught": ["the scale-block keyer: 1,476 of 1,578 cases differ, every one agreeing through structure and "
                        "parting at scale",
-                       "the network keyer: 5,280 connection attempts refused and counted, its 1,403 offered answers "
+                       "the network keyer: 5,286 connection attempts refused and counted, its 1,406 offered answers "
                        "the same",
-                       "the hashing-only keyer: 83 the same, 1,492 written as not offered"]},
+                       "the hashing-only keyer: 83 the same, 1,495 written as not offered"]},
     {"part": "Guard", "does": "Permission checks and safe interruption.",
      "next": "Nothing here checks what an agent is permitted to do. No relationship between the definitions "
              "produces a permission; a permission check is other engineering, and the scope fixtures are "

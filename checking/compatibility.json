@@ -10,7 +10,7 @@
  ],
  "keyer": {
   "path": "ul_keys.py",
-  "sha256": "7a79fa733c0324928d350e80efb3fdee79f84ba8d363ecf9f5653183ed0294c6",
+  "sha256": "6637a10659b6b7e84884286aa163310e16e07b44898b9b7a1293391a2ba6e4a1",
   "entry": "key_of_string",
   "python": ">=3.8",
   "needs": [

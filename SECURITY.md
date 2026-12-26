@@ -72,7 +72,7 @@ serial only grows, and this repository's history keeps every serial it has had.
 
 | File | Lines | What it loads | What it reads and writes |
 |---|---:|---|---|
-| `fluency/ul_keys.py` | 1,836 | the Python standard library and numpy | the construction it is given on the command line, or a records file it is given; it writes to standard output only |
+| `fluency/ul_keys.py` | 1,850 | the Python standard library and numpy | the construction it is given on the command line, or a records file it is given; it writes to standard output only |
 | `verify/keys/check.py` | 104 | the standard library, and `fluency/ul_keys.py` | `fluency/records.jsonl`, or the records file it is given; standard output only |
 | `verify/*/check.py` (four more) | 163 to 486 | the standard library; numpy and Pillow for `composite-rule` | `composite-rule` reads the three sheet images in its own folder, `generator-layers` reads `uws/register/derivation-register.json`, and the other two compute from nothing but their own code; each writes to standard output only |
 | `tools/entry_points.py` | 205 | the standard library | the sources it names; `build` writes `FOR-AI.md` and `index.json` |

@@ -66,7 +66,7 @@
  "files": {
   "README.md": "221ee8d22b3674e1d7d91080e236c4a739964637ec7da6b5bd859f89a85d73a1",
   "SCORING.md": "ed3a1c537273c1c9daffa25e2bfd31b3acfa1561d73ad205310230874c463673",
-  "conformance/cases.jsonl": "ba09f746aebe231e3afa76eb494af592bd2319ba5566bd9b400375da31803eec",
+  "conformance/cases.jsonl": "ce6772359ffc59b3957e6ad68a3893cf4336eebd7039c3cc2b7376903523f2b0",
   "draw-settings.json": "9d5bfe04be561cd6caf3fd2d322872c65a52985626fa7b1c4c4ce5b0ba054793",
   "renderings/hel-0001.png": "c51a77acc348dba0f2826a3b1d5ffe1484c0499177d4f0280b402b2a72bf9fb9",
   "renderings/hel-0002.png": "b7d1311e3ec8c72c2154f265dde1a8d30359eabbd72a756698dcf3be362c1942",
@@ -239,8 +239,8 @@
   "sets/public.jsonl": "074f8a9b210faf32ecc07d9c4364f151e9c8958574cfdd72202a4f63a784e46e",
   "skill/ul-keyer-conformance/SKILL.md": "215158530c3316c9a13fcbed9ece5e07bd0ce0fd5a69aca0e61c393b9ec0ddcc",
   "skill/ul-keyer-conformance/scripts/run_conformance.py": "c5d24e73983f9bf056be1b54eafe22d29786c17b82008c051d66d1e56828d9e9",
-  "ul_keys_portable.py": "7a79fa733c0324928d350e80efb3fdee79f84ba8d363ecf9f5653183ed0294c6"
+  "ul_keys_portable.py": "6637a10659b6b7e84884286aa163310e16e07b44898b9b7a1293391a2ba6e4a1"
  },
  "seconds": 27.4,
- "changed_after_the_build": "score.py and skill/ul-keyer-conformance/scripts/run_conformance.py set sys.dont_write_bytecode, so running them writes no byte-code cache into the kit, and skill/ul-keyer-conformance/SKILL.md opens with the receiving check's first step; the SHA-256 above are of the changed files; conformance/cases.jsonl was written again by the same builder's conformance_cases from the 1,292 records of the release's fluency/records.jsonl (1,575 cases), when the release took that bundle"
+ "changed_after_the_build": "score.py and skill/ul-keyer-conformance/scripts/run_conformance.py set sys.dont_write_bytecode, so running them writes no byte-code cache into the kit, and skill/ul-keyer-conformance/SKILL.md opens with the receiving check's first step; the SHA-256 above are of the changed files; conformance/cases.jsonl was written again by the same builder's conformance_cases from the 1,292 records of the release's fluency/records.jsonl, when the release took that bundle, with three more inputs a keyer refuses (a host written with a placement, a host written with a turn, a placed feature with no size): 1,578 cases; and ul_keys_portable.py refuses those three as tools/ul_keys.py does (26 Dec 2026)"
 }

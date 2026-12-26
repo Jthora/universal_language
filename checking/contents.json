@@ -106,7 +106,7 @@
     "eval/scope.py",
     "eval/scope.jsonl"
    ],
-   "family": "the kit's 192 cases (three sets of 64: 48 renderings of 12 constructions, 6 drawings of runs the generator does not build yet, 10 questions); 1,575 conformance cases; one predicate over n = 1 to 5 objects for the scope fixtures",
+   "family": "the kit's 192 cases (three sets of 64: 48 renderings of 12 constructions, 6 drawings of runs the generator does not build yet, 10 questions); 1,578 conformance cases; one predicate over n = 1 to 5 objects for the scope fixtures",
    "grain": "the six grains for a reader's answers; the interpretation for the scope fixtures",
    "stepping": "24 for the drawings; 6, 12, 24 and 48 for parts; none for the scope fixtures",
    "needs": "Python 3, standard library; numpy to key a reader's construction strings",
@@ -149,7 +149,7 @@
     "eval/reader-kit/skill/ul-keyer-conformance/",
     "core/examples/plus.json"
    ],
-   "family": "the 1,575 conformance cases",
+   "family": "the 1,578 conformance cases",
    "grain": "the six grains, case by case",
    "stepping": "the stepping each case names",
    "needs": "Python 3, standard library; the keyer under test",
@@ -159,9 +159,9 @@
     "bridge/adapter.py --hash-only: a keyer that holds only the hashing step"
    ],
    "faults_caught": [
-    "the scale-block keyer: 1,476 of 1,575 cases differ, every one agreeing through structure and parting at scale",
-    "the network keyer: 5,280 connection attempts refused and counted, its 1,403 offered answers the same",
-    "the hashing-only keyer: 83 the same, 1,492 written as not offered"
+    "the scale-block keyer: 1,476 of 1,578 cases differ, every one agreeing through structure and parting at scale",
+    "the network keyer: 5,286 connection attempts refused and counted, its 1,406 offered answers the same",
+    "the hashing-only keyer: 83 the same, 1,495 written as not offered"
    ]
   },
   {
@@ -379,9 +379,9 @@
    "shown": "python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --module ul_keys.py --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl",
    "exit": 0,
    "holds": [
-    "run 1: same 1575 of 1575 cases",
-    "run 2: same 1575 of 1575 cases",
-    "the same on both runs: 1575 of 1575",
+    "run 1: same 1578 of 1578 cases",
+    "run 2: same 1578 of 1578 cases",
+    "the same on both runs: 1578 of 1578",
     "network attempts refused: 0"
    ]
   },
@@ -391,8 +391,8 @@
    "shown": "python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --command 'python3 -I bridge/adapter.py --hash-only' --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl",
    "exit": 0,
    "holds": [
-    "run 1: not offered 1492, same 83 of 1575 cases",
-    "the same on both runs: 1575 of 1575"
+    "run 1: not offered 1495, same 83 of 1578 cases",
+    "the same on both runs: 1578 of 1578"
    ]
   },
   {
@@ -529,8 +529,8 @@
    "shown": "python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --module bridge/planted/scale_block_moved.py --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl",
    "exit": 1,
    "holds": [
-    "run 1: differs 1476, same 99 of 1575 cases",
-    "run 2: differs 1476, same 99 of 1575 cases"
+    "run 1: differs 1476, same 102 of 1578 cases",
+    "run 2: differs 1476, same 102 of 1578 cases"
    ]
   },
   {
@@ -539,8 +539,8 @@
    "shown": "python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --module bridge/planted/reaches_for_the_network.py --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl",
    "exit": 0,
    "holds": [
-    "network attempts refused: 5280",
-    "same 1403 of 1575 cases"
+    "network attempts refused: 5286",
+    "same 1406 of 1578 cases"
    ]
   },
   {
@@ -591,8 +591,8 @@
  ],
  "carried_from_the_ul_agent_repository": {
   "ul_keys.py": {
-   "from": "tools/ul_keys_core.py, the portable keyer, as it is",
-   "sha256": "7a79fa733c0324928d350e80efb3fdee79f84ba8d363ecf9f5653183ed0294c6"
+   "from": "tools/ul_keys_core.py, the portable keyer, with one change made here on 26 Dec 2026 and routed back: parse() refuses a host written with `@along,across` or `^turn` and a placed feature with no `*size`, as KEYS.md's grammar writes them and tools/ul_keys.py refuses them; the release's fluency/ul_keys.py and the kit's ul_keys_portable.py are the same bytes",
+   "sha256": "6637a10659b6b7e84884286aa163310e16e07b44898b9b7a1293391a2ba6e4a1"
   },
   "sentinel/receive.py": {
    "from": "tools/ul_receive.py as it is from ul_agent's 410e91073 on, which sets sys.dont_write_bytecode, so the verifier it loads from its own folder leaves no byte-code cache there",
@@ -603,7 +603,7 @@
    "sha256": "7fb37c4323f59441a5993444a1fa32d8c3ed7ccd10d8feba47bfbeafe8063bd1"
   },
   "eval/reader-kit/": {
-   "from": "written by tools/ul_reader_kit.py build, its conformance cases from this release's fluency/records.jsonl, then three files changed and their SHA-256 written again in MANIFEST.json (its changed_after_the_build says which): score.py and skill/ul-keyer-conformance/scripts/run_conformance.py are dist/ul-reader-kit's as they are from ul_agent's 410e91073 on, and the skill's SKILL.md opens with the receiving check's first step",
+   "from": "written by tools/ul_reader_kit.py build, its conformance cases from this release's fluency/records.jsonl with three more inputs a keyer refuses, then four files changed and their SHA-256 written again in MANIFEST.json (its changed_after_the_build says which): ul_keys_portable.py is this folder's ul_keys.py, score.py and skill/ul-keyer-conformance/scripts/run_conformance.py are dist/ul-reader-kit's as they are from ul_agent's 410e91073 on, and the skill's SKILL.md opens with the receiving check's first step",
    "files": 177
   },
   "eval/controls/": {

@@ -1050,10 +1050,24 @@ def parse(construction: str) -> dict:
     # CHANGED 24 Dec 2026 (integration): the features are read apart at a `+` with any spacing around it, as
     # tools/ul_keys.py reads them (its _SEP), so a string written with loose spacing reads to the same
     # construction under both keyers; a canonical string reads exactly as before
-    out["features"] = [parse_token(t) for t in re.split(r"\s*\+\s*", out["desc"])]
+    toks = re.split(r"\s*\+\s*", out["desc"])
+    out["features"] = [parse_token(t) for t in toks]
+    # CHANGED 26 Dec 2026: the host carries no placement and no turn, and every placed feature carries its size,
+    # as KEYS.md's grammar writes them (host := kind[.style](settings)[*size]; placed := ...@along,across[^turn]*size)
+    # and tools/ul_keys.py refuses otherwise. A host written with `@along,across` or `^turn` had been read as if
+    # unplaced and the string normalised, and a placed feature with no `*size` had been read at size 1.
+    first = _TOKEN.match(toks[0].strip())
+    if first["along"] is not None or first["turn"] is not None:
+        mark = "`@along,across`" if first["along"] is not None else "`^turn`"
+        raise ValueError(f"the first feature is the host, measured from the origin in the direction `t`, so it "
+                         f"carries no {mark}; write the host first with no placement (its size may follow as "
+                         f"`*size`), then the features placed against it: {construction!r}")
     if any("placement" not in t for t in out["features"][1:]):
         raise ValueError(f"every feature after the host is placed against it, "
                          f"kind[.style](settings)@along,across[^turn]*size: {construction!r}")
+    if any(_TOKEN.match(t.strip())["size"] is None for t in toks[1:]):
+        raise ValueError(f"a placed feature carries its size against the host, `*size` (`*0` for a point, `*1` "
+                         f"for the host's own reach): {construction!r}")
     return out
 
 
