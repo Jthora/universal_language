@@ -5,8 +5,8 @@
 > **Note:** Some entries show geometric placeholder SVGs. Run `node docs/learning/generate-gallery.mjs` after building the WASM module to regenerate with real renders.
 
 The 42 counts the drawings in this folder: one SVG for each record of the [lexicon](../lexicon.md) in
-its v2 numbering. The generic Wave (lexicon §2.7) is drawn here by its distinguished form, the sine
-wave (022). Keys are scheme 1 at stepping 24, as in the lexicon; a record without a key here is a
+its v2 numbering. The generic Wave (lexicon §2.7) is drawn here by its distinguished form, the
+sinusoid (022). Keys are scheme 1 at stepping 24, as in the lexicon; a record without a key here is a
 next construction for the generator, or a drawing of an operation rather than of one construction.
 
 ### The empty surface (level 0)
@@ -44,7 +44,7 @@ next construction for the generator, or a drawing of an operation rather than of
 | 19 | Circle Enclosing the Empty Surface | ![Circle Enclosing the Empty Surface](019-circle-void.svg) | §3.2.6 | the Circle's key |
 | 20 | Circle as a Run | ![Circle as a Run](020-circle-process.svg) | §3.3.1 | the Circle's key |
 | 21 | Spiral | ![Spiral](021-spiral.svg) | §3.3.2 | `1.24-67T578-PXK55L-T295PXL5-XX5N-KVL7-8T9KCV` (two turns) |
-| 22 | Sine Wave (Periodic) | ![Sine Wave (Periodic)](022-sine-wave.svg) | §3.3.3, §2.7 | |
+| 22 | Sinusoid (Periodic) | ![Sinusoid (Periodic)](022-sine-wave.svg) | §3.3.3, §2.7 | |
 | 23 | Coinciding Points | ![Coinciding Points](023-coincident-points.svg) | §3.4.1 | the Point's key |
 
 ### Modification operations (level 2)

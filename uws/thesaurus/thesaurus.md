@@ -164,7 +164,7 @@ stepping of the continuous opening; a finer stepping gives more ranges.
 | V.2 | ○ (circle) | ~~ (a periodic wave) | → (a straight directed run) |
 | V.3 | 𝒮 (outward spiral) | ⌒⁺ (an expanding arc) | 𝒮⁻¹ (inward spiral) |
 | V.4 | 𝒮⁻¹ (inward spiral) | ◠↓ (a curve turning downward) | 𝒮 |
-| V.5 | ~ (sine wave) | ○ (circle), ◠◠◠ (repeated arcs) | ─ (constant) |
+| V.5 | ~ (sinusoid) | ○ (circle), ◠◠◠ (repeated arcs) | ─ (constant) |
 | V.6 | ⧖ (helix) | 𝒮→ (spiral + direction) | ○ (a cycle without advance) |
 
 ### Antonym Pairs

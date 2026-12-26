@@ -1,4 +1,4 @@
-# Source Critique — Where the Literature Doesn't Transfer, and Where I Over-Claimed
+# Source Critique — Where the Literature Doesn't Transfer, and Where an Earlier Reading Went Past Its Conditions
 
 **Date:** 2026-08-01
 **Motivation:** the previous cycles adopted findings from ~15 fields quickly, on the sound principle

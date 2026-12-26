@@ -1,4 +1,4 @@
-# AUTHORING — from a drawing to a verified entry
+# AUTHORING — from a drawing to an entry the harness reconstructs
 
 **Why this file exists:** a cold reader with no context authored a correct corpus entry using only
 this repository (note `060`), and reported that doing so required reading the test

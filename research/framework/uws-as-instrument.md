@@ -92,11 +92,11 @@ the definitions supply the differences.**
 ## 3. Existing drawings, located by junction configuration
 
 The ontology admits any existing drawing as an instance located in the space by its construction
-(`../../ONTOLOGY.md`, Drawings that already exist). One study has already located a very large body
+(`../../ONTOLOGY.md`, Drawings and sounds that already exist). One study has already located a very large body
 of existing drawings at a stated grain.
 
-**Changizi, Zhang, Ye & Shimojo (2006), *The American Naturalist*** — "The Structures of Letters and
-Symbols throughout Human History Are Selected to Match Those Found in Objects in Natural Scenes":
+**Changizi, Zhang, Ye & Shimojo (2006), *The American Naturalist* 167(5), E117–E139,
+doi:10.1086/502806**:
 
 - Sampled existing drawings from **over 100 sets**, as the study grouped them, plus two further
   classes of set (one of them outside writing), spanning human history.

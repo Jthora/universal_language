@@ -1091,7 +1091,7 @@ Two overlapping frames. The entity (love) is implicit in both — the circle enc
 
 ---
 
-### 10.2 Example 8: "Either the answer is true OR the answer is false."
+### 10.2 Example 8: "Either the answer is true OR the answer is not true."
 
 Exclusive disjunction — exactly one holds.
 
@@ -1102,7 +1102,7 @@ Assertion A: "The answer is true" → `predicate(e_answer, r_identity, e_truth)`
 - e_truth = ○{•} (a point inside a circle: the maximally symmetric enclosure of existence, which the Lexicon gives as truth, T2)
 - r_identity = 0° connection
 
-Assertion B: "The answer is false" → `predicate(e_answer, r_identity, negate(e_truth))`
+Assertion B: "The answer is not true" → `predicate(e_answer, r_identity, negate(e_truth))`
 - e_false = reflected ○{•} (negation of truth)
 
 **Combine:** `disjoin(a₁, a₂)` — adjacent frames.

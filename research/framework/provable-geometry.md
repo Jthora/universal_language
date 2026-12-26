@@ -251,7 +251,7 @@ itself completed in stages: a first version of the theorem here may well be comp
 class.* Whether human languages, or independently emerged agent protocols, are instances of the
 structure is a question about **contingent objects in the world**. Mathematics proves what the class
 contains and how it behaves; placing a particular system in it is measurement, in the way a drawing
-is located in the space by its construction (`../../ONTOLOGY.md`, Drawings that already exist).
+is located in the space by its construction (`../../ONTOLOGY.md`, Drawings and sounds that already exist).
 
 That is a narrow residue: **one question, at the end, about membership.** Everything upstream is
 proof.

@@ -226,7 +226,7 @@ boundary configuration.**
 | **Definitions used** | Wave: a run whose smooth turning alternates side to side. With an even number of lobes, as at the chosen two, a half-turn leaves it unchanged and its mirror differs; with an odd number, a mirror through the middle lobe leaves it unchanged. |
 | **What it produces** | alternation; repetition along a run (the number of lobes); handedness, at an even number of lobes |
 
-**The sine wave, the Wave the definitions single out by its harmonic content, is at Level 2
+**The sinusoid, the Wave the definitions single out by its harmonic content, is at Level 2
 (§3.3.3).**
 
 ---
@@ -416,14 +416,14 @@ The triangle, square and circle keys share the connectivity block `1.24-CP9C7K`:
 | **Definitions used** | The simplest curve that combines rotation with expansion. Other expanding curves sit beside it in the space. |
 | **What it produces** | turning while the distance from the centre grows; a hand (its mirror differs) |
 
-#### 3.3.3 — Periodic Curvature (Sine Wave)
+#### 3.3.3 — Periodic Curvature (Sinusoid)
 
 | | |
 |---|---|
 | **Construction** | ~: a Wave whose curvature alternates sign periodically |
 | **Σ_UL** | — (the alternating curvature is a geometric property; see §0.8) |
 | **Geometric** | A run whose direction oscillates. The simplest periodic function (a single Fourier component), with the least harmonic content. |
-| **Definitions used** | Among all periodic waves, the sine wave has the least harmonic content; other periodic waves sit beside it in the space. |
+| **Definitions used** | Among all periodic Waves, the sinusoid has the least harmonic content; the other periodic Waves sit beside it in the space. |
 | **What it produces** | alternation at one period: repetition along a run |
 
 ### 3.4 Point-on-Point Constructions

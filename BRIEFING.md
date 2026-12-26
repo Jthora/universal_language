@@ -149,8 +149,8 @@ the entire internet. That header was the cause of the whole incident. **The deci
 response nobody read.**
 
 **The habit that helps.** Give URLs you have fetched, negatives you have tested, and the scope of
-what you checked. Three misses in that exchange had one root: a statement made with more confidence
-than its checking supported.
+what you checked. Three misses in that exchange had one root: a statement that reached further
+than what had been checked.
 
 **And bring precedent to the resident model.** Note `073` shows that it cannot set up a cold
 reader, because anything it spawns inherits this project's framing through its harness. In a single

@@ -1,4 +1,4 @@
-# FAILURES
+# Predictions and what came out
 
 **Results where a prediction did not hold, kept as data with their numbers.** An entry is appended
 and never rescored. If the theory later changes, a new entry is appended. Newest at the bottom;
@@ -87,9 +87,9 @@ was not built in code, and F-022 reads the law against the framework.
 
 ## F-003 — The grounding bijection was matched by hand
 **Date:** 2026-08-01
-**Expected:** the mapping from geometric to semantic primitives is the unique structure-preserving
-bijection, and so forced rather than chosen.
-**What came out:** the semantic primitives were defined by role properties written to mirror the
+**Expected:** the mapping from the geometric primitives to a list of meaning roles is the unique
+structure-preserving bijection, and so forced rather than chosen.
+**What came out:** the meaning roles were defined by role properties written to mirror the
 geometric primitives already selected. A bijection between two lists matched by hand carries no
 necessity. The repo's own `independent-derivation.md`, written to address this, arrived at **4**
 sorts, a different count from the list it was meant to match.
@@ -99,7 +99,7 @@ sorts, a different count from the list it was meant to match.
 
 ## F-004 — Compositionality alone fixes no primitive count
 **Date:** 2026-08-01
-**Expected:** there is a forced number of semantic primitives, discoverable by sufficiently rigorous
+**Expected:** there is a forced number of meaning roles, discoverable by sufficiently rigorous
 derivation.
 **What came out:** Zadrozny (1994) proves bare compositionality formally vacuous: for *any*
 assignment of meanings to expressions, a re-encoding exists making it compositional.
@@ -513,9 +513,8 @@ is not structurally identical to `a`, recorded as a **bug**: code not matching t
 `catalog.yaml#1.0-76CNTKD2-6PV52588`.
 **What note 020 found:** the notation lives in the **constructive** framework (note 016), and
 constructive mathematics uses intuitionistic logic, where `A → ¬¬A` holds and **`¬¬A → A` is not a
-law.** *"If the intuitionistic law of negation introduction is replaced by the law of excluded
-middle or double negation elimination, a formal system for **classical** propositional or predicate
-logic results."* So the implementation behaves as an intuitionistic system should, and the
+law.** Replacing negation introduction by `A ∨ ¬A` or by `¬¬A → A` gives a formal system for
+**classical** propositional or predicate logic. So the implementation behaves as an intuitionistic system should, and the
 specification asked for a classical law: a negation that is *not* an involution is what this
 framework gives.
 **The escape hatch:** DNE can be proved case by case for decidable propositions, but

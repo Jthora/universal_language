@@ -16,7 +16,7 @@ subjects, never as the basis of meaning.
 
 ---
 
-# A. Companion wiki corpus (~51 pages crawled)
+## A. Companion wiki corpus (~51 pages crawled)
 
 Two background agents crawled `wiki.fusiongirl.app`. The site blocks scripted access and all
 `Special:` pages 403 even via fetch, so discovery was by search and in-page links, not a sitemap.
@@ -44,7 +44,7 @@ Raw per-page notes went to scratch files (session-local, not kept in the repo).
 | **A19** | Eric Weinstein / Geometric Unity | The wiki describes the link as *"philosophical rather than scientific."* | Background |
 | **A20** | ~25 UL-adjacent pages not yet fetched | Semantic Operator, Semantic Noether Principle, Semantic Conservation Law, Semantic Category/Morphism/Observer/Agency/Consciousness, Semantic Action Principle, **and the phonetics branch** (Semantic Acoustic Correspondence, Vocal Semantic Correspondence, Signal Manifold, Articulatory Polytope). | **Next reading**, the phonetics branch first: it is the sound rendering of the structure (ONTOLOGY: other renderings), and the repo has no counterpart yet |
 
-# B. Emergence Investigation (7 phases)
+## B. Emergence Investigation (7 phases)
 
 Data on where the same mathematical structure turns up across independent traditions, species and
 machines. The basis of the work stays the definitions (ONTOLOGY: Universal); these rows record where
@@ -75,7 +75,7 @@ the same mathematics appears.
 
 ---
 
-# C. Formal foundations — rewriting, equality, types
+## C. Formal foundations — rewriting, equality, types
 
 | ID | Thread | Finding | What it gives the work |
 |---|---|---|---|
@@ -90,7 +90,7 @@ the same mathematics appears.
 
 ---
 
-# D. Prior art — semantic representation
+## D. Prior art — semantic representation
 
 | ID | Thread | Finding | What it gives the work |
 |---|---|---|---|
@@ -106,7 +106,7 @@ the same mathematics appears.
 
 ---
 
-# E. Prior art — consistency, repair, belief change
+## E. Prior art — consistency, repair, belief change
 
 | ID | Thread | Finding | What it gives the work |
 |---|---|---|---|
@@ -128,7 +128,7 @@ the same mathematics appears.
 
 ---
 
-# F. Notation, comprehension, adoption
+## F. Notation, comprehension, adoption
 
 | ID | Thread | Finding | What it gives the work |
 |---|---|---|---|
@@ -152,7 +152,7 @@ the same mathematics appears.
 
 ---
 
-# G. Repo code audit (primary research)
+## G. Repo code audit (primary research)
 
 | ID | Finding | What it gives the work |
 |---|---|---|
@@ -168,7 +168,7 @@ the same mathematics appears.
 
 ---
 
-# H. Next constructions
+## H. Next constructions
 
 The work this register points to, stated once, here.
 

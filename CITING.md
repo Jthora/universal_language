@@ -10,7 +10,7 @@ do. The frame for every post is `ONTOLOGY.md`.
   first; never planet-wide, never shared-by-all-humans.
 - **Lead with what anyone can check, and invite them to check it.** That is how this work spreads:
   a reader who recomputes a result *knows* it, rather than having heard it.
-- **Speak with confidence about what is built.** It is machine-checked; say it plainly.
+- **Say plainly what is built.** It is machine-checked, and any copy reruns the check.
 - **Present open questions as problems to solve.** They are the most engaging thing here.
 - **Meet hard questions with evidence.** The repository is built for exactly that conversation.
 - **The geometry is the story.** It needs no frame borrowed from anywhere else.

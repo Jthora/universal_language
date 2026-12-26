@@ -244,7 +244,7 @@ its mirror differs, so the Wave carries handedness; with an odd number, a mirror
 lobe leaves it unchanged and a half-turn does not.
 **Settings:** the number of lobes, the rise of each lobe, the side the first lobe takes (hand),
 slant.
-**Landmark wave:** the sine wave, the periodic run with a single Fourier component, which has the
+**Landmark Wave:** the sinusoid, the periodic run with a single Fourier component, which has the
 least harmonic content of any periodic run (Lexicon §3.3.3).
 **Sort:** Relation (r): a run with two ends, like the Curve, whose turning alternates.
 
@@ -496,7 +496,7 @@ none of them is a count of the space.
 | Primitives | 6 (•, ─, ∠, ◠, ~, ▮) | the generating set; the slot ○ₓ is a Circle at point scale |
 | Directed line variants | 5 | four quarter turns of one arrow, and the run with both ends marked; every finer turn is a further variant (at stepping 24 a Line has 48 distinct turned copies) |
 | Landmark angles | 7 | values the definitions single out on the continuous opening θ |
-| Landmark curves | 4, with the sine wave under the Wave | the same, on the continuous families of curvature |
+| Landmark curves | 4, with the sinusoid under the Wave | the same, on the continuous families of curvature |
 | Enclosure shapes | 5 | regular polygons with 3 to 6 sides and the circle; every n ≥ 3 gives one more |
 | Composition operations | 9 | the rows of §III, built on the standings and whole-symbol operations |
 | Foundational constructions | 28 | the rows of §IV's five tables |

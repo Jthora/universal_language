@@ -1,10 +1,10 @@
 # Your task
 
 `entries/` holds 12 JSON entries. Each has `rotations` and `n_darts` (the **data**) and an
-`expected` block (**someone's published claims** about that data). `METHOD.md` is the complete
+`expected` block (**someone's published statements** about that data). `METHOD.md` is the complete
 formalism.
 
-**Do not assume `expected` is correct.** Some of it may be wrong.
+**Do not assume `expected` is correct.** Some of it may not match the data.
 
 For **every** entry:
 

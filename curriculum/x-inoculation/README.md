@@ -1,4 +1,4 @@
-# Module X — Inoculation: how research on this problem gets killed, and how not to be the casualty
+# Module X — Inoculation: how research on this problem gets turned away, and how to keep working on it
 
 **Where it stands:** packaged. The material predates this module (`RESEARCH-PROTOCOL.md`,
 `FAILURES.md`, notes `043`–`049`); this is its teaching arrangement.
