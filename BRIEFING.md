@@ -64,9 +64,9 @@ measured size; `GLOSSARY.md`.)
 Each register entry's exact reach is in its `scope:` line; `ruby tools/stats.rb` gives every count
 live, with what it counts.
 
-- **Evidence is a file that resolves in this checkout and runs.** `tools/check-claims.rb` computes
-  whether each entry's evidence is in-tree, external or absent, rather than reading it from the
-  author, and an entry rests on nothing less established than itself (`F-039`, note `075`).
+- **Evidence is a file that resolves in this checkout and runs.** `tools/check-catalog.rb` checks
+  that every path an entry's `checked_by`, `worked_in` and `rebuilt_as` name resolves here, and
+  reports a `repo:path` as external, rather than reading it from the author (`F-039`, note `075`).
 - **`FAILURES.md`** keeps every result where a prediction did not hold, as data with its numbers,
   appended and never rescored.
 - The progress bar: **`derived_orbits`**. It moves when derivation work is done and stays still

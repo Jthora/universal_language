@@ -286,10 +286,12 @@ opt-in `with ul_keys.self_standing():` writes it into the structure grain as
   construction built from a primitive by the ontology's operations (turn,
   mirror, size, the settings of one run, placement, repeat along a run, runs
   stacked whole or broken), with its `steps`, the operand keys, and
-  `keeps_size` when its size is part of the key (`fluency/data/constructions.json`); a fitted
+  `keeps_size` when its size is part of the key (the generator's constructions file, in the ul_agent
+  repository fluency/data/constructions.json); a fitted
   drawing by its sheet file and box, with the fit's `miss` unstepped and at
   each stepping, and its chosen settings (pen over size, square or round
-  ends, the sheet's up); a lattice point (`tools/space_at_grains.py`), one
+  ends, the sheet's up); a lattice point (from the lattice that the ul_agent
+  repository's tools/space_at_grains.py writes), one
   for every structure string the lattice writes at each stepping the bundle
   counts, with its `family`, the `point` as the lattice writes it (keyed from
   those settings, stepped once at each stepping), the `grid` its written
@@ -297,10 +299,11 @@ opt-in `with ul_keys.self_standing():` writes it into the structure grain as
   whose lattice holds them), its operand keys, and `chosen_at`, which gives
   for each stepping whose skeleton chose it the structure string it was
   chosen for and how many lattice points share that string there
-  (`fluency/data/lattice_skeletons/`); and the mirror image of a record with
+  (the skeletons, which the ul_agent repository keeps in
+  fluency/data/lattice_skeletons); and the mirror image of a record with
   handedness that the records held no construction of at the turn grain
   (`mirror`), with the key of the record it mirrors and the axis
-  (`fluency/data/mirror_images.json`);
+  (in the ul_agent repository, fluency/data/mirror_images.json);
 - `standings`: how each pair of its features stands;
 - `produces`: what the definitions produce for this construction, computed
   from it: `closed`, `regions` (inside and outside), `pieces`, `ends`,

@@ -51,8 +51,8 @@ primitives need teaching.
 - **Selection effect.** ISO comprehension studies are run on symbols *already suspected of being
   problematic*. Unproblematic symbols do not generate studies.
 
-**Reading at that reach:** pictures do not carry **reference** to arbitrary, culturally embedded
-objects to a first-time reader. Whether readers recover **structural** meaning without teaching is a
+**Reading at that reach** (research register F3-c): pictures do not carry **referential** meaning for
+arbitrary, culturally embedded objects to a first-time reader. Whether readers recover **structural** meaning without teaching is a
 cheap experiment, still to run.
 
 **F-012 takes this reach (F-012a).** The taught-notation reading rests on other grounds (music
@@ -75,9 +75,11 @@ Universal), and no human-language corpus measures that.
 hinders accurate representation of non-Indo-European linguistic elements." That line had been
 quoted approvingly two cycles earlier, just before the AMR proposal walked the same way.
 
-**Reading at that reach:** AMR is useful as a *stress test* (does UWS hold up on structures someone
-else designed?). Any coverage figure is reported as *"English coverage"*, with a non-English
-counterpart beside it: Chinese AMR and other cross-lingual AMR efforts exist and are next to check.
+**Reading at that reach** (research register D2-c): AMR, an English-only corpus with an English
+predicate lexicon and English annotators, is useful as a *stress test* (does UWS hold up on
+structures someone else designed?). Any coverage figure is reported as *"English coverage"*, with
+a non-English counterpart beside it: Chinese AMR and other cross-lingual AMR efforts exist and are
+next to check.
 
 ## 3. Concept drift detectors: supervised by design
 

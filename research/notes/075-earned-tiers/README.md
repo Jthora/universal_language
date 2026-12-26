@@ -5,7 +5,7 @@
 **Status:** closed
 **Thread:** executes the tier redesign the owner asked me to brainstorm before ruling; resolves
 `F-039`; turns on the propagation rule `065`/`067` imported and never ran at home.
-**Prompted by:** a cold reader's screening pass, which found a regex in `tools/check-claims.rb`.
+**Prompted by:** a cold reader's screening pass, which found a regex in `tools/check-claims.rb` (since removed; git history keeps it).
 Then the owner: *"brainstorm around the rule differently on the tiers first... for good measure"*,
 followed by *"use your best judgement on how to proceed; then execute."*
 

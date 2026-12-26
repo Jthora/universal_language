@@ -199,7 +199,9 @@ and how far it reaches beyond inside and outside, order, direction, ratio, conta
 The Cure needs invariants. Named so far: identity preservation, containment stability,
 non-contradiction. **The next construction is to write the first of them as a checkable predicate
 over the IR.** That gives the Cure its check phase, distinct from the existing graph validator;
-[who-has-our-problem.md](who-has-our-problem.md) §2 proposes inferring candidates Daikon-style.
+[who-has-our-problem.md](who-has-our-problem.md) §2 proposes inferring candidates Daikon-style: Daikon
+reports likely invariants, a candidate generator whose every proposal is then checked against the IR
+(research register E6-c).
 
 ### 3. What is drift, operationally?
 

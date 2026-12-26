@@ -127,8 +127,8 @@ in one kind of reader, beside the mathematics rather than under it.
 
 `spec/` holds what is built: first entry `grammar-core.md`, the derived grammar, every rule backed
 by a test. `research/` holds open questions and exploration. Work still ahead is stated once,
-as the next construction: a `predicted` entry in `catalog.yaml` with its `test`. There is no
-`design/` directory (note `060` traced a reference to one).
+as the next construction: a `predicted` entry in `catalog.yaml` with its `test`.
+There is no such directory as `design/` (note `060` traced a reference to one).
 
 ---
 
@@ -173,7 +173,7 @@ engineering item and a well-defined build.
    goes into `catalog.yaml` with how it was worked and where it holds.
 3. **A test is a file that runs.** A plan for a test is the next construction.
 4. **`spec/` describes only what exists.** Work ahead is the next construction, a `predicted` entry in `catalog.yaml`.
-   There is no `design/` tree.
+   There is no such tree as `design/`.
 5. **A finding is closed when the fix is applied, tested and propagation-scanned**, not when it is
    documented. A finding once sat "resolved" for four months without anyone applying it.
 6. **Check `ONTOLOGY.md` and `GLOSSARY.md` before introducing a term.** Defining a word twice is a

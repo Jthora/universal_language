@@ -20,18 +20,13 @@ version should no longer be used, in `keys/revoked.json`.
 
 Each release is the tree at its tag, as one folder, with a `.tar.gz` and a `.zip` of the same folder
 attached to the GitHub release. `SHA256SUMS` in the folder lists the SHA-256 of every other file, and
-the signatures in the folder are signatures over `SHA256SUMS`:
-
-| File | Signature | Key |
-|---|---|---|
-| `SHA256SUMS.sig` | OpenSSH Ed25519 (`ssh-keygen -Y sign`), principal and namespace `release@cosmiccodex.app` | `keys/allowed_signers` |
-| `SHA256SUMS.minisig2` | minisign 2, SLH-DSA-SHA2-128s (FIPS 205), a signature that rests on SHA-256 alone | `keys/minisign.pub` |
+`SHA256SUMS.sig` is a signature over `SHA256SUMS`: OpenSSH Ed25519 (`ssh-keygen -Y sign`), principal
+and namespace `release@cosmiccodex.app`, by the key in `keys/allowed_signers`.
 
 The principal is the key's name in the OpenSSH key file. It names the project, no person, and no
-mailbox answers at it. `keys/fingerprints.txt` gives both keys' fingerprints. The same key files are
-published at <https://cosmiccodex.app/agents/security/>, so they reach you by two routes: compare the
-fingerprints before you rely on either. A key file carried inside a release was written by whoever
-made that release, so it cannot show who that was.
+mailbox answers at it. `keys/fingerprints.txt` gives the key's fingerprint. A key file carried inside a
+release was written by whoever made that release, so it cannot show who that was: compare the
+fingerprint with a copy that reached you by another route before you rely on it.
 
 From an unpacked release folder:
 
@@ -39,22 +34,23 @@ From an unpacked release folder:
 sha256sum -c SHA256SUMS
 ssh-keygen -Y verify -f keys/allowed_signers -I release@cosmiccodex.app -n release@cosmiccodex.app \
     -s SHA256SUMS.sig < SHA256SUMS
-minisign -V -p keys/minisign.pub -m SHA256SUMS -x SHA256SUMS.minisig2
 ```
 
-Or with nothing but Python's standard library, both signatures included, on the folder or on its
+Or with nothing but Python's standard library, the signature included, on the folder or on its
 archive read in memory with nothing unpacked:
 
 ```bash
 python3 tools/ul_release_verify.py universal_language-2.0.0.tar.gz --key keys/allowed_signers \
-    --minisign-key keys/minisign.pub --revoked keys/revoked.json --revoked-sig keys/revoked.json.sig
+    --revoked keys/revoked.json --revoked-sig keys/revoked.json.sig
 ```
 
 `tools/ul_release_verify.py` checks every file against `SHA256SUMS` and names any file the list
 leaves out, any link, and any path that climbs out of the folder; it checks the Ed25519 signature
-(RFC 8032) and the SLH-DSA signature (FIPS 205) in Python, and refuses a revocation file older than
-one it has seen (`--seen-serial`). Its own SHA-256 for each version is in that version's
-`SHA256SUMS`.
+(RFC 8032) in Python, and refuses a revocation file older than one it has seen (`--seen-serial`). Its
+own SHA-256 for each version is in that version's `SHA256SUMS`. Given `--minisign-key`, it also checks
+a second signature, `SHA256SUMS.minisig2`, from minisign 2 in SLH-DSA (FIPS 205), whose security
+rests on SHA-256 alone. Version 2.0.0 carries the Ed25519 signature only; the second signature comes
+with a later version, with its public key in `keys/`.
 
 The tag is signed too, with the same Ed25519 key:
 
@@ -78,7 +74,7 @@ serial only grows, and this repository's history keeps every serial it has had.
 | `tools/entry_points.py` | 205 | the standard library | the sources it names; `build` writes `FOR-AI.md` and `index.json` |
 | `tools/check_tree.py` | 191 | the standard library, and `git ls-files` | the tracked files; it writes nothing |
 | `tools/ul_release_verify.py` | 947 | the standard library | the release folder or archive, and the key files it is given; it writes nothing, and unpacks nothing |
-| `checking/` (`run_all.py`, `core/key.py`, `semantic/`, `sentinel/`, `eval/scope.py`, `learn/`, `bridge/`) | | the standard library, and `checking/ul_keys.py` with numpy wherever a construction is keyed | the files of `checking/` and the files named on the command line; each writes to standard output, or to a path it is given (`run_all.py` to a temporary folder it removes). `sentinel/receive.py`, `learn/exercises.py`, `run_all.py` and the conformance runner start child processes of their own, each waited for |
+| `checking/` (`run_all.py`, `core/key.py`, `checking/semantic/`, `checking/sentinel/`, `eval/scope.py`, `checking/learn/`, `checking/bridge/`) | | the standard library, and `checking/ul_keys.py` with numpy wherever a construction is keyed | the files of `checking/` and the files named on the command line; each writes to standard output, or to a path it is given (`run_all.py` to a temporary folder it removes). `sentinel/receive.py`, `learn/exercises.py`, `run_all.py` and the conformance runner start child processes of their own, each waited for |
 | `tools/checking_pack.py` | | the standard library | `checking/` and the release files it copies there; `build` writes `checking/`'s generated files, `check` writes nothing, and `bare` writes only a temporary folder it removes |
 | `ul-forge/` | | Rust crates; `ul-api`, `ul-mcp`, `ul-transceiver` and `ul-wasm` face the outside | see `ul-forge/README.md` |
 

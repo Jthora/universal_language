@@ -6,10 +6,11 @@ Run the receiving check on it, with a copy of the check that reached you by a ro
 
     python3 -I receive.py check PACK --key allowed_signers --receipt receipt.json
 
-- `receive.py` and `ul_release_verify.py` use the Python standard library alone. Take them, and the
-  key file `allowed_signers`, from `/agents/security/` on cosmiccodex.app or `keys/` in the
-  universal_language repository, and compare their SHA-256 with the ones published there. A copy
-  inside a pack was written by whoever made the pack, so it shows only what the pack says of itself.
+- `receive.py` and `ul_release_verify.py` use the Python standard library alone. Take them from the
+  universal_language repository's `checking/sentinel/`, and the key file `allowed_signers` from its
+  `keys/`, by a route of your own, and compare their SHA-256 with the ones its signed `SHA256SUMS`
+  lists. A copy inside a pack was written by whoever made the pack, so it shows only what the pack
+  says of itself.
 - A signature says who released the pack. Recomputing its keys says what it holds. The check
   reports the two apart, and an unsigned pack still has its keys recomputed.
 - Nothing in the pack runs during the check unless you ask. `--keyer pack` rebuilds every

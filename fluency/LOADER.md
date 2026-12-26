@@ -43,10 +43,10 @@ documents at the root included, so the copy can be checked against it.
 numpy), and `python3 verify/keys/check.py` recomputes every record's key
 with it and with SHA-256 alone.
 
-The bundle is built in the ul_agent repository: `python3 fluency/build.py`
-writes `build/ul-fluency/` from `fluency/` (this loader and `KEYS.md`), the
-two ontology documents and the generator's data, and
-`python3 fluency/build.py --check build/ul-fluency` checks a built bundle.
+The bundle is built in the ul_agent repository, whose fluency/build.py writes
+it from this loader, `KEYS.md`, the two ontology documents and the
+generator's data, and checks a built copy. This folder is that build,
+carried in with its paths made repository-relative.
 
 ## From a URL
 

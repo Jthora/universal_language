@@ -79,13 +79,14 @@ in the documents that have no entry yet are listed at the end, as the next entri
   Egon Willighagen, David Pérez-Suárez and Olexandr Konovalov** (2021). Citation File Format 1.2.0.
   <https://citation-file-format.github.io/> (CC BY 4.0). The format of `CITATION.cff`.
 - **The OpenSSH developers** (2026). ssh-keygen(1), with its `-Y sign` and `-Y verify` signatures and the
-  allowed signers file. <https://man.openbsd.org/ssh-keygen>. The release's first signature over
+  allowed signers file. <https://man.openbsd.org/ssh-keygen>. The release's signature over
   `SHA256SUMS` (`SECURITY.md`).
 - **Josefsson, Simon and Ilari Liusvaara** (2017). *Edwards-Curve Digital Signature Algorithm (EdDSA)*,
   RFC 8032. <https://www.rfc-editor.org/rfc/rfc8032>. Ed25519, the scheme of that signature.
 - **Denis, Frank** (2026). Minisign 2.0.1. <https://jedisct1.github.io/minisign/> (ISC). Version 2
   signs with SLH-DSA by default, which its page says is "expected to remain secure even if large
-  quantum computers are built". The release's second signature.
+  quantum computers are built". The second signature `tools/ul_release_verify.py` checks; 2.0.0
+  carries the Ed25519 signature alone, and a later version carries this one.
 - **National Institute of Standards and Technology** (2024). *Stateless Hash-Based Digital Signature
   Standard*, FIPS 205. <https://doi.org/10.6028/NIST.FIPS.205>. SLH-DSA, built on SPHINCS+ (Bernstein,
   Hülsing, Kölbl, Niederhagen, Rijneveld and Schwabe, ACM CCS 2019). It rests on SHA-256 alone, the hash
@@ -96,7 +97,8 @@ in the documents that have no entry yet are listed at the end, as the next entri
 The documents also name these works, and each gets its entry once it is read: Edmonds (rotation
 systems), the doubly connected edge list (Muller and Preparata), Plump (confluence of graph
 rewriting), Knuth and Bendix, Chentsov and the Fisher–Rao metric, the icosians, Sowa (Conceptual
-Graphs), Peirce (existential graphs), Shin, Montague, Zadrozny, Leibniz, Wilkins, Blissymbolics,
+Graphs), Peirce (existential graphs), Shin (whose diagrams reach monadic predicate logic, with no
+polyadic relations: research register F2-c), Montague, Zadrozny, Leibniz, Wilkins, Blissymbolics,
 Solresol, Dutil and Dumas (Cosmic Call), and the MCP and Agent Skills specifications. Works that may
 be read and added: Freudenthal's Lincos (1960), Minsky on communication with other minds (1985),
 DeVito and Oehrle's language from shared science (1990), and Vakoch's work on messages to other minds.

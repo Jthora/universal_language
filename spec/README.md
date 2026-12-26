@@ -3,7 +3,7 @@
 This directory describes what is built and working, in the present tense.
 
 A construction that is intended but not built yet is the next construction, a `predicted`
-entry in `catalog.yaml` (there is no `design/` directory), and an open question belongs in `research/`. Keeping these three apart lets
+entry in `catalog.yaml` (there is no such directory as `design/`), and an open question belongs in `research/`. Keeping these three apart lets
 each document be read for what it is. `FAILURES.md` F-010 records where the rule came from: a
 README that gave install steps for packages that were never published.
 

@@ -32,7 +32,7 @@ what protects later work.
 
 | Item | Output tier | Notes |
 |---|---|---|
-| **F4** `claims.yaml` CI checker | **VERIFIED** | `tools/check-claims.rb`, `tools/check.rb`, `.github/workflows/repo-checks.yml` |
+| **F4** `claims.yaml` CI checker | **VERIFIED** | `tools/check-claims.rb` (since removed), `tools/check.rb`, `.github/workflows/repo-checks.yml` |
 
 Delivered: `check-claims.rb` enforces all five tier contracts, resolves evidence paths and
 inter-claim references, and encodes **F-018 as a check** — a `DESIGN-CHOICE` whose
