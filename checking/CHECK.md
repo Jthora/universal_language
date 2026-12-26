@@ -108,6 +108,11 @@ constructions: the answers themselves, 48 through every grain; the answers shuff
 4 through connectivity and 3 through exact; the structure prefix alone, 48 through structure and 0
 at scale; one practice key for every case, 0; holding back on every drawing, 48 held back.
 
+The kit's question cases are challenges drawn by Mecha Jono's challenge generator, with the answers
+it computed. Scoring the answers themselves recomputes all 10 of the public set's (two each of a
+concept key, a construction's key, a family count, a key from grain strings and the grain at which
+two keys part), by the same scorer and on the same terms as any reader's answers.
+
 The held set's answers are not in this folder: `eval/reader-kit/sets/held-commitments.jsonl` holds one
 salted SHA-256 commitment per answer, and `score.py reveal` checks the answers against them once they
 are revealed. To score a reader of your own, write one JSON line per case (`eval/reader-kit/README.md`
@@ -141,12 +146,40 @@ folder keeps the bytes `SHA256SUMS` lists.
 Eight exercises, each started from plain JSON and answered by one command of this folder; all 8
 answers come back as written.
 
-## 9. Everything at once, and over the release's bundle
+## 9. The faults each check was shown to catch
+
+`run_all.py` plants a fault in a copy of this folder for each check below, or hands the conformance
+runner a planted keyer from `bridge/planted/`, and expects the check to name it. The copy is made in
+a temporary folder, so this folder keeps the bytes `SHA256SUMS` lists.
+
+    python3 -I sentinel/ul_release_verify.py . --hashes-only   (eval/scope.jsonl changed in a copy)
+    python3 -I sentinel/ul_release_verify.py . --hashes-only   (notes.txt added in a copy)
+    python3 -I sentinel/receive.py check . --keyer pack   (one key digit changed, SHA256SUMS written again)
+    python3 -I semantic/pairs.py check   (one key of one pair changed in a copy)
+    python3 -I semantic/compare.py examples   (the turned copy said to part at mirror, in a copy)
+    python3 -I eval/reader-kit/score.py verify eval/reader-kit   (one drawing's pen ends changed in a copy)
+    python3 -I eval/scope.py check   (one count changed in a copy)
+    python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --module bridge/planted/scale_block_moved.py --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl
+    python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --module bridge/planted/reaches_for_the_network.py --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl
+    python3 -I learn/exercises.py   (one answer changed in a copy)
+
+What each one names, in order: the changed file, by its SHA-256; the added file, as listed nowhere;
+the changed key digit, though `SHA256SUMS` was written again over it, by the keys row and the
+rebuild row (2 rows), with the files row holding; the changed pair (2,018 of 2,019 as written); the
+wrong prediction (10 of 11 examples as the file says); the changed kit file (175 of 176 as
+`MANIFEST.json` says); the changed count (4 of 5 scope rows as written); the planted scale block
+(477 of 571 cases differ, all agreeing through structure, on both runs); the planted network calls
+(1,652 attempts refused and counted, the 491 offered answers the same); and the changed answer (7 of
+8 as written). With the one-digit record of section 3, the control readers of section 6 and the
+planted changes inside `sentinel/changes.py`, these are the faults the folder ships with.
+
+## 10. Everything at once, and over the release's bundle
 
     python3 -I run_all.py
 
-Runs every command above and compares what each prints with what `run_all.py` says it should; the
-rows the scorer and the runner write go to a temporary folder that is removed at the end. Inside the
+Runs every command above, the planted faults of section 9 among them, and compares what each prints
+with what `run_all.py` says it should; the rows the scorer and the runner write, and the copies the
+faults are planted in, go to a temporary folder that is removed at the end. Inside the
 release, three more checks run over the whole fluency bundle:
 
     python3 -I run_all.py --bundle ../fluency

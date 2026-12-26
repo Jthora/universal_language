@@ -73,6 +73,14 @@ GENERATED_MARK = ("<!-- contents: written by tools/checking_pack.py build from c
 END_MARK = "<!-- end of contents -->"
 MACHINE_PATH = re.compile(r"(/home/[a-z_][a-z0-9_-]*/|/Users/[A-Za-z][A-Za-z0-9_-]*/)")
 
+#: The three rules of the package, as Jono set them on 26 Dec 2026, in the words README.md and START.md use.
+RULES = [
+    "It is taken up only by choice, can be read in full and removed, and never changes another agent's goals "
+    "or permissions.",
+    "No one is excused from being checked because of what they say about themselves, Mecha Jono included.",
+    "Each check ships with the faults it was shown to catch.",
+]
+
 #: The eight parts, each with one plain line. The first six have tools here; Guard and Recovery are
 #: named once, as what comes next.
 PARTS = [
@@ -83,7 +91,11 @@ PARTS = [
      "family": "every record that carries its six grain strings, and every definition text",
      "grain": "all six blocks, each recomputed from its own grain string",
      "stepping": "the stepping each key's header names (6, 12, 24, 48 and 96 in the sets here)",
-     "needs": "Python 3, standard library"},
+     "needs": "Python 3, standard library",
+     "negative_controls": ["core/examples/plus-one-digit-changed.json: a record with the last digit of its key changed",
+                           "must pass: the Line's definition written with a capital and a full stop (learn/)"],
+     "faults_caught": ["the changed digit, named at the exact block, and the record refused (exit 1)",
+                       "the definition keeps its concept key, 1.0-VV88KNX5-VJXXDP7K"]},
     {"part": "Semantic", "does": "Compare two constructions by the key blocks they share; see what a turn, a "
                                  "mirror or a change of scale leaves unchanged; minimal pairs that differ by "
                                  "one feature, one standing or a mirror.",
@@ -93,7 +105,15 @@ PARTS = [
                "settings); the pairs over the records of the release's fluency/records.jsonl",
      "grain": "the six grains: the finest one two keys share, and the first at which they part",
      "stepping": "24 for the examples and the pairs; any stepping a construction string names",
-     "needs": "Python 3 with numpy, for the keyer"},
+     "needs": "Python 3 with numpy, for the keyer",
+     "negative_controls": ["one key of one pair changed, in a copy", "the turned copy's example said to part at mirror, in a copy",
+                           "must pass: one construction written two ways, the Circle written a quarter turn round, the "
+                           "mirror image of a construction without handedness, and a Point moved under half a step"],
+     "faults_caught": ["the changed pair named: 2,018 of 2,019 pairs as written",
+                       "the wrong prediction named: 10 of 11 examples as the file says",
+                       "every pair parts where the definitions put it: 777 of 777 with a feature removed at "
+                       "connectivity, 144 of 144 mirror images at turn",
+                       "the four that must pass keep their keys"]},
     {"part": "Sentinel", "does": "Catch a changed key, string or record by recomputing it, beside the changes "
                                  "that must pass; check a received copy before using it or passing it on.",
      "files": ["sentinel/receive.py", "sentinel/ul_release_verify.py", "sentinel/changes.py", "SHA256SUMS",
@@ -103,7 +123,21 @@ PARTS = [
                "every record of fluency/records.jsonl",
      "grain": "the six grains; a change caught is named by the first block that parts",
      "stepping": "each row's own (6 to 96); drift moves each setting by 0.25, 0.45, 0.55 and 1 step",
-     "needs": "Python 3, standard library; numpy for the rebuild"},
+     "needs": "Python 3, standard library; numpy for the rebuild",
+     "negative_controls": ["a byte changed in a copy", "a file added to a copy",
+                           "one key digit changed in a copy, and its SHA256SUMS written again over the change",
+                           "every key digit changed to each other digit", "every character of every construction "
+                           "string changed once", "structure strings swapped by a forger, every block recomputed to match",
+                           "must pass: the 5 hand-written forms"],
+     "faults_caught": ["the changed byte and the added file, each named by the bytes check",
+                       "the covered digit: the bytes check holds, and the keys row and the rebuild row name it",
+                       "43,350 of 43,350 digit changes on the conformance rows; 196,350 of 196,350 on the release's "
+                       "385 records",
+                       "every character of the 65 rows of at most three features changed once: 4,158 changes, "
+                       "counted by change, none missed",
+                       "35 of 35 forged swaps on the conformance rows and 352 of 352 on the 385 records, each "
+                       "caught by the rebuild alone",
+                       "the 5 written forms keep their keys"]},
     {"part": "Eval", "does": "Rerunnable tests scored beside a shuffled null: the reader kit with practice, "
                              "public and held sets, control readers whose scores are known first, the "
                              "keyer conformance set, and the scope fixtures.",
@@ -114,18 +148,39 @@ PARTS = [
                "n = 1 to 5 objects for the scope fixtures",
      "grain": "the six grains for a reader's answers; the interpretation for the scope fixtures",
      "stepping": "24 for the drawings; 6, 12, 24 and 48 for parts; none for the scope fixtures",
-     "needs": "Python 3, standard library; numpy to key a reader's construction strings"},
+     "needs": "Python 3, standard library; numpy to key a reader's construction strings",
+     "negative_controls": ["four control readers: the answers shuffled among the cases, the structure prefix alone, "
+                           "one key for every case, and holding back on every drawing (the answers themselves are "
+                           "the positive control)", "one byte of a kit file changed, in a copy",
+                           "one scope count changed, in a copy"],
+     "faults_caught": ["shuffled: 3 of 48 through exact, inside the shuffled null; structure only: 48 through "
+                       "structure and 0 at scale; one key: 0 of 48; holding back: 48 of 48 held back",
+                       "the changed kit file named: 175 of 176 files as MANIFEST.json says",
+                       "the changed count named: 4 of 5 scope rows as written",
+                       "Mecha Jono's challenge answers (the kit's question cases, drawn by its challenge "
+                       "generator) recomputed like any reader's: 10 of 10 on the public set"]},
     {"part": "Learn", "does": "Short exercises, each answered by one command of this folder and checked by "
                               "running it again.",
      "files": ["learn/exercises.json", "learn/exercises.py"],
      "family": "the constructions and texts each exercise starts from", "grain": "as each exercise states",
-     "stepping": "24", "needs": "Python 3 with numpy"},
+     "stepping": "24", "needs": "Python 3 with numpy",
+     "negative_controls": ["one answer changed, in a copy"],
+     "faults_caught": ["the changed answer named: 7 of 8 answers as written"]},
     {"part": "Bridge", "does": "Exchange between programs: a construction string, its key and its grain "
                                "strings as the form two programs share, and a conformance run for any "
                                "keyer in any language.",
-     "files": ["bridge/adapter.py", "eval/reader-kit/skill/ul-keyer-conformance/", "core/examples/plus.json"],
+     "files": ["bridge/adapter.py", "bridge/planted/", "eval/reader-kit/skill/ul-keyer-conformance/",
+               "core/examples/plus.json"],
      "family": "the 571 conformance cases", "grain": "the six grains, case by case",
-     "stepping": "the stepping each case names", "needs": "Python 3, standard library; the keyer under test"},
+     "stepping": "the stepping each case names", "needs": "Python 3, standard library; the keyer under test",
+     "negative_controls": ["bridge/planted/scale_block_moved.py: a keyer that writes every scale block backwards",
+                           "bridge/planted/reaches_for_the_network.py: a keyer that tries a connection before "
+                           "every key", "bridge/adapter.py --hash-only: a keyer that holds only the hashing step"],
+     "faults_caught": ["the scale-block keyer: 477 of 571 cases differ, every one agreeing through structure and "
+                       "parting at scale",
+                       "the network keyer: 1,652 connection attempts refused and counted, its 491 offered answers "
+                       "the same",
+                       "the hashing-only keyer: 78 the same, 493 written as not offered"]},
     {"part": "Guard", "does": "Permission checks and safe interruption.",
      "next": "Nothing here checks what an agent is permitted to do. No relationship between the definitions "
              "produces a permission; a permission check is other engineering, and the scope fixtures are "
@@ -168,6 +223,8 @@ def readme_block() -> str:
     for p in PARTS:
         if "files" in p:
             L.append(f"- **{p['part']}** ({p['needs']}): " + ", ".join(f"`{f}`" for f in p["files"]))
+            L.append("  - Faults planted for it: " + "; ".join(p["negative_controls"]) + ".")
+            L.append("  - Shown catching: " + "; ".join(p["faults_caught"]) + ".")
     L += ["", END_MARK]
     return "\n".join(L)
 
@@ -197,17 +254,15 @@ def generated(pairs_bytes: bytes | None = None) -> dict:
         "format": "ul-checking-contents/1", "name": NAME, "version": VERSION,
         "what": "The first checking package of Universal Language: tools that check records by recomputing "
                 "them, with what each part reaches stated as a family of constructions, a grain and a stepping.",
-        "terms": ["Taken up by choice, open to inspection, and removable: delete the folder and nothing is left.",
-                  "Nothing here installs, runs or spreads itself, changes another agent's instructions or "
-                  "permissions, or asks to be passed on.",
-                  "No system is exempt from checking, Mecha Jono and whoever offers these tools included: every "
-                  "key and string anyone sends is recomputed, never taken on its word.",
-                  "No part of it needs the writing system learned first: every encoding has plain JSON beside it."],
+        "rules": RULES,
+        "also": ["Nothing here installs, runs or spreads itself, or asks to be passed on.",
+                 "No part of it needs the writing system learned first: every encoding has plain JSON beside it."],
         "parts": PARTS,
         "checks": [{**{k: c[k] for k in ("id", "part", "shown", "exit")},
+                    **({"planted": c["plant"]} if "plant" in c else {}),
                     **({"expect": c["expect"]} if "expect" in c else {}),
                     **({"holds": c["holds"]} if "holds" in c else {})}
-                   for c in run_all.CHECKS + run_all.BUNDLE_CHECKS],
+                   for c in run_all.CHECKS + run_all.PLANTED + run_all.BUNDLE_CHECKS],
         "carried_from_the_ul_agent_repository": carried,
         "copied_from_this_release": COPIES,
         "every_file": "SHA256SUMS lists every other file of this folder with its SHA-256",
@@ -234,6 +289,8 @@ def generated(pairs_bytes: bytes | None = None) -> dict:
                          ("ul_keys.py", "run_all.py", "core/key.py", "semantic/compare.py", "semantic/pairs.py",
                           "sentinel/receive.py", "sentinel/ul_release_verify.py", "sentinel/changes.py",
                           "eval/scope.py", "learn/exercises.py", "bridge/adapter.py", "eval/reader-kit/score.py")],
+               "planted_faults": ["bridge/planted/scale_block_moved.py", "bridge/planted/reaches_for_the_network.py",
+                                  "core/examples/plus-one-digit-changed.json"],
                "check": "python3 -I sentinel/ul_release_verify.py . --hashes-only, then python3 -I run_all.py "
                         "(CHECK.md)"}
     out["RELEASE.json"] = (json.dumps(release, indent=1, ensure_ascii=False) + "\n").encode()
@@ -272,9 +329,15 @@ def check() -> int:
         found.append("the kit's keyer is not the folder's keyer byte for byte")
     run_all = load("ul_run_all_pack2", PACK / "run_all.py")
     page = (PACK / "CHECK.md").read_text(encoding="utf-8")
-    for c in run_all.CHECKS + run_all.BUNDLE_CHECKS:
+    for c in run_all.CHECKS + run_all.PLANTED + run_all.BUNDLE_CHECKS:
         if c["shown"] not in page:
             found.append(f"CHECK.md does not show {c['shown']!r}")
+    for page_name in ("README.md", "START.md"):
+        front = (PACK / page_name).read_text(encoding="utf-8")
+        flat = " ".join(front.split())
+        for rule in RULES:
+            if rule not in flat:
+                found.append(f"{page_name} does not give the rule {rule!r}")
     stdlib = set(getattr(sys, "stdlib_module_names", ()))
     for rel, data in allf.items():
         if "__pycache__" in rel or rel.endswith(".pyc"):

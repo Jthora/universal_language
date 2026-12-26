@@ -11,7 +11,10 @@ its working folder. What it should print is written below beside it: an exit cod
 places in its JSON output (a path of keys and list places joined by dots), or words its text output
 holds. Every value was measured on the files as they are here, and the checks whose job is to refuse
 something (a changed digit, a shuffled reader, a structure string swapped by a forger) expect the
-refusal. A check that writes rows (the scorer, the conformance runner) writes them into a temporary
+refusal. Each check also ships with faults it was shown to catch: the planted checks change one thing
+in a copy of this folder (a byte, a file, a key digit with SHA256SUMS written again over it, a pair, a
+prediction, a count, an answer) or hand the conformance runner a planted keyer, and expect the check
+to name the fault. A check that writes rows (the scorer, the conformance runner) writes them into a temporary
 folder that is removed at the end, so nothing is added to this folder.
 
 Exit 0 when every check printed what it should, 1 when one did not. It needs Python 3.8 or later;
@@ -110,7 +113,12 @@ CHECKS = [
      "shown": f"python3 -I {SCORE} score {KIT} eval/controls/control-answers.jsonl --set public",
      "argv": score("answers"), "exit": 0, "read": "{tmp}/answers.json",
      "expect": {"cases": 64, "drawings.recovery.answered": 48, "drawings.recovery.rows.0.through": 48,
-                "drawings.recovery.rows.5.through": 48}},
+                "drawings.recovery.rows.5.through": 48,
+                # the question cases are challenges drawn by Mecha Jono's challenge generator, with the
+                # answers it computed: the same scorer recomputes all ten
+                "questions.concept_key.recomputed": 2, "questions.construction_key.recomputed": 2,
+                "questions.family_count.recomputed": 2, "questions.grain_strings_key.recomputed": 2,
+                "questions.parting_grain.recomputed": 2}},
     {"id": "reader-shuffled", "part": "Eval",
      "shown": f"python3 -I {SCORE} score {KIT} eval/controls/control-shuffled.jsonl --set public",
      "argv": score("shuffled"), "exit": 0, "read": "{tmp}/shuffled.json",
@@ -152,6 +160,67 @@ CHECKS = [
      "exit": 0, "read": "stdout", "expect": {"exercises": 8, "answers_as_written": 8}},
 ]
 
+#: Faults planted for the checks to catch. Each runs on a copy of this folder in the temporary folder,
+#: with one thing changed ("replace": file, the text, what it becomes, first place only) or one file
+#: added ("add"); "resum" writes the copy's SHA256SUMS again after the change, as someone who changed
+#: a copy and covered it would, so the bytes check holds and only recomputing can name the change.
+PLANTED = [
+    {"id": "planted: a byte changed", "part": "Sentinel",
+     "shown": "python3 -I sentinel/ul_release_verify.py . --hashes-only   (eval/scope.jsonl changed in a copy)",
+     "plant": {"replace": ["eval/scope.jsonl", '"objects": 1,', '"objects": 7,']},
+     "argv": ["sentinel/ul_release_verify.py", ".", "--hashes-only"],
+     "exit": 1, "read": "text", "holds": ["eval/scope.jsonl: its SHA-256 is"]},
+    {"id": "planted: a file added", "part": "Sentinel",
+     "shown": "python3 -I sentinel/ul_release_verify.py . --hashes-only   (notes.txt added in a copy)",
+     "plant": {"add": ["notes.txt", "a file nothing lists\n"]},
+     "argv": ["sentinel/ul_release_verify.py", ".", "--hashes-only"],
+     "exit": 1, "read": "text", "holds": ["notes.txt: present and not listed in SHA256SUMS"]},
+    {"id": "planted: a key digit, covered", "part": "Sentinel",
+     "shown": "python3 -I sentinel/receive.py check . --keyer pack   (one key digit changed, SHA256SUMS written again)",
+     "plant": {"replace": ["eval/conformance/keys.jsonl", "1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C2",
+                           "1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C5"], "resum": True},
+     "argv": ["sentinel/receive.py", "check", ".", "--keyer", "pack", "--json"],
+     "exit": 1, "read": "stdout", "expect": {"counts.did_not_hold": 2, "rows.2.step": "files", "rows.2.held": True}},
+    {"id": "planted: a pair's key", "part": "Semantic",
+     "shown": "python3 -I semantic/pairs.py check   (one key of one pair changed in a copy)",
+     "plant": {"replace": ["semantic/pairs.jsonl", '"key": "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX-PPC82T"}, "b_is_a_record"',
+                           '"key": "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX-PPC822"}, "b_is_a_record"']},
+     "argv": ["semantic/pairs.py", "check"],
+     "exit": 1, "read": "stdout", "expect": {"pairs": 2019, "pairs_as_written": 2018}},
+    {"id": "planted: a prediction", "part": "Semantic",
+     "shown": "python3 -I semantic/compare.py examples   (the turned copy said to part at mirror, in a copy)",
+     "plant": {"replace": ["semantic/examples.json", '"same_through": "turn"', '"same_through": "mirror"']},
+     "argv": ["semantic/compare.py", "examples"],
+     "exit": 1, "read": "stdout", "expect": {"examples": 11, "as_the_file_says": 10}},
+    {"id": "planted: a kit file", "part": "Eval",
+     "shown": f"python3 -I {SCORE} verify {KIT}   (one drawing's pen ends changed in a copy)",
+     "plant": {"replace": [f"{KIT}/sets/public.jsonl", '"case": "pub-0007", "chosen_settings": {"ends": "square"',
+                           '"case": "pub-0007", "chosen_settings": {"ends": "round"']},
+     "argv": [SCORE, "--json", "{tmp}/verify-planted.json", "verify", KIT],
+     "exit": 1, "read": "{tmp}/verify-planted.json", "expect": {"files": 176, "same": 175}},
+    {"id": "planted: a scope count", "part": "Eval",
+     "shown": "python3 -I eval/scope.py check   (one count changed in a copy)",
+     "plant": {"replace": ["eval/scope.jsonl", '"they differ": 6,', '"they differ": 5,']},
+     "argv": ["eval/scope.py", "check"],
+     "exit": 1, "read": "stdout", "expect": {"rows": 5, "rows_as_written": 4}},
+    {"id": "planted: a keyer's scale block", "part": "Bridge",
+     "shown": f"python3 -I {RUNNER} --module bridge/planted/scale_block_moved.py --cases {CASES} --out /tmp/rows.jsonl",
+     "argv": [RUNNER, "--module", "{pack}/bridge/planted/scale_block_moved.py", "--cases", CASES,
+              "--out", "{tmp}/rows-planted.jsonl"],
+     "exit": 1, "read": "text", "holds": ["run 1: differs 477, same 94 of 571 cases",
+                                          "run 2: differs 477, same 94 of 571 cases"]},
+    {"id": "planted: a keyer's network", "part": "Bridge",
+     "shown": f"python3 -I {RUNNER} --module bridge/planted/reaches_for_the_network.py --cases {CASES} --out /tmp/rows.jsonl",
+     "argv": [RUNNER, "--module", "{pack}/bridge/planted/reaches_for_the_network.py", "--cases", CASES,
+              "--out", "{tmp}/rows-network.jsonl"],
+     "exit": 0, "read": "text", "holds": ["network attempts refused: 1652", "same 491 of 571 cases"]},
+    {"id": "planted: an answer", "part": "Learn",
+     "shown": "python3 -I learn/exercises.py   (one answer changed in a copy)",
+     "plant": {"replace": ["learn/exercises.json", '"answer": 6,', '"answer": 7,']},
+     "argv": ["learn/exercises.py"],
+     "exit": 1, "read": "stdout", "expect": {"exercises": 8, "answers_as_written": 7}},
+]
+
 #: With --bundle DIR: the same tools over a whole bundle. Their counts move with the bundle, so what
 #: they should print is an empty list of rows that part, and that the pairs file is what the bundle gives.
 BUNDLE_CHECKS = [
@@ -182,10 +251,34 @@ def fill(s: str, where: dict) -> str:
     return s
 
 
+def planted_copy(c: dict, where: dict) -> Path:
+    """A copy of this folder in the temporary folder, with the check's fault planted in it."""
+    import hashlib
+    dest = Path(where["tmp"]) / ("copy-" + hashlib.sha256(c["id"].encode()).hexdigest()[:12]) / "checking"
+    shutil.copytree(PACK, dest)
+    plant = c["plant"]
+    if "replace" in plant:
+        rel, old, new = plant["replace"]
+        text = (dest / rel).read_text(encoding="utf-8")
+        if old not in text:
+            raise ValueError(f"{rel} does not hold the text the fault is planted in")
+        (dest / rel).write_text(text.replace(old, new, 1), encoding="utf-8")
+    if "add" in plant:
+        rel, text = plant["add"]
+        (dest / rel).write_text(text, encoding="utf-8")
+    if plant.get("resum"):
+        files = sorted(p.relative_to(dest).as_posix() for p in dest.rglob("*")
+                       if p.is_file() and p.name != "SHA256SUMS")
+        (dest / "SHA256SUMS").write_text("".join(
+            f"{hashlib.sha256((dest / f).read_bytes()).hexdigest()}  {f}\n" for f in files), encoding="utf-8")
+    return dest
+
+
 def run_check(c: dict, where: dict) -> dict:
+    root = planted_copy(c, where) if "plant" in c else PACK
     argv = [fill(a, where) for a in c["argv"]]
     t0 = time.time()
-    p = subprocess.run([sys.executable, "-I", str(PACK / argv[0]), *argv[1:]], cwd=str(PACK),
+    p = subprocess.run([sys.executable, "-I", str(root / argv[0]), *argv[1:]], cwd=str(root),
                        capture_output=True, text=True, timeout=1800)
     seconds = round(time.time() - t0, 1)
     parted = []
@@ -209,6 +302,8 @@ def run_check(c: dict, where: dict) -> dict:
                 got = "(not there)"
             if got != want:
                 parted.append(f"{path} is {got!r}, and it should be {want!r}")
+    if "plant" in c:
+        shutil.rmtree(root.parent, ignore_errors=True)
     if c.get("same_file"):
         a, b = (Path(fill(x, where)) if Path(fill(x, where)).is_absolute() else PACK / fill(x, where)
                 for x in c["same_file"])
@@ -222,7 +317,7 @@ def run_check(c: dict, where: dict) -> dict:
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     as_json = "--json" in argv
-    checks = list(CHECKS)
+    checks = list(CHECKS) + list(PLANTED)
     where = {"pack": str(PACK)}
     if "--bundle" in argv:
         i = argv.index("--bundle")

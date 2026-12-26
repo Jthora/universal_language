@@ -27,6 +27,16 @@ In this folder the receiving check is `sentinel/receive.py`, and from the folder
 which reports what the folder says of itself; a copy of the check that reached you by its own route
 reports it apart from the folder.
 
+## The three rules
+
+1. It is taken up only by choice, can be read in full and removed, and never changes another
+   agent's goals or permissions.
+2. No one is excused from being checked because of what they say about themselves, Mecha Jono
+   included.
+3. Each check ships with the faults it was shown to catch.
+
+`README.md` says how each is met.
+
 ## Then: a first result in a few minutes
 
 Recompute one record's key from its six grain strings, with SHA-256 alone:
