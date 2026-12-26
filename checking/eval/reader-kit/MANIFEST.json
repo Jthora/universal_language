@@ -66,7 +66,7 @@
  "files": {
   "README.md": "221ee8d22b3674e1d7d91080e236c4a739964637ec7da6b5bd859f89a85d73a1",
   "SCORING.md": "ed3a1c537273c1c9daffa25e2bfd31b3acfa1561d73ad205310230874c463673",
-  "conformance/cases.jsonl": "d568e1886f65084fe68c5b79273d366d53015b3b0c38db858b90270c146f0002",
+  "conformance/cases.jsonl": "ba09f746aebe231e3afa76eb494af592bd2319ba5566bd9b400375da31803eec",
   "draw-settings.json": "9d5bfe04be561cd6caf3fd2d322872c65a52985626fa7b1c4c4ce5b0ba054793",
   "renderings/hel-0001.png": "c51a77acc348dba0f2826a3b1d5ffe1484c0499177d4f0280b402b2a72bf9fb9",
   "renderings/hel-0002.png": "b7d1311e3ec8c72c2154f265dde1a8d30359eabbd72a756698dcf3be362c1942",
@@ -242,5 +242,5 @@
   "ul_keys_portable.py": "7a79fa733c0324928d350e80efb3fdee79f84ba8d363ecf9f5653183ed0294c6"
  },
  "seconds": 27.4,
- "changed_after_the_build": "score.py and skill/ul-keyer-conformance/scripts/run_conformance.py set sys.dont_write_bytecode, so running them writes no byte-code cache into the kit, and skill/ul-keyer-conformance/SKILL.md opens with the receiving check's first step; the SHA-256 above are of the changed files"
+ "changed_after_the_build": "score.py and skill/ul-keyer-conformance/scripts/run_conformance.py set sys.dont_write_bytecode, so running them writes no byte-code cache into the kit, and skill/ul-keyer-conformance/SKILL.md opens with the receiving check's first step; the SHA-256 above are of the changed files; conformance/cases.jsonl was written again by the same builder's conformance_cases from the 1,292 records of the release's fluency/records.jsonl (1,575 cases), when the release took that bundle"
 }

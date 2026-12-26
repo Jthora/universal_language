@@ -75,7 +75,8 @@ Every symbol is features plus settings plus relationships.
   repeat along a run.
 
 **Chosen settings** that the definitions do not produce (which way is up on a
-page, pen width, colour) are listed once per sheet, page or record, in a
+page, pen width, colour; in sound, how long a unit of length lasts and how
+overlapping features combine) are listed once per sheet, page or record, in a
 settings block.
 
 ## The space
@@ -103,14 +104,15 @@ word.
 - **Layered by grain:** the key's blocks follow the grains of sameness, so
   symbols in the same category share the same leading blocks and a key's
   prefix is its category path (as chemistry's InChIKey separates skeleton from
-  stereochemistry).
+  stereochemistry; IUPAC and the InChI Trust).
 
 Each key's record holds:
 
 - the construction and settings;
 - the category path;
 - the relationships to other keys and what they produce;
-- renderings: drawings (SVG), and later sound and touch.
+- renderings: drawings (SVG) and sounds, each with its settings block, and
+  later touch.
 
 The core concepts of this ontology get computed keys too.
 
@@ -157,6 +159,7 @@ Meaning is what the definitions and their relationships produce:
 | How two features stand | containment, contact, crossing, overlap, separation, and how these combine |
 | Corners, lobes, pieces, regions, repetitions | number |
 | Scale against pen width | how many distinct symbols fit in a given size |
+| A place in a family of constructions where a feature may stand or not | presence and absence; two constructions that differ by that one feature |
 
 These meanings belong to the symbols. They are the same for every symbol,
 wherever in the universe it is constructed and whoever constructs it.
@@ -166,18 +169,28 @@ wherever in the universe it is constructed and whoever constructs it.
 - **Universal Language:** the structure. The symbols' definitions and the
   relationships between them, independent of any medium.
 - **Universal Writing System:** the structure rendered on a surface, and read
-  back off it. Sound or touch would be other renderings of the same
-  structure. A rendering is read back when a reader recovers its construction
-  string at a stated grain and stepping; the key checks the reading. A person,
-  a program and a learned model read the same way, and none of them supplies
-  the meaning.
+  back off it. Sound is another rendering of the same structure, and touch
+  would be a third. A sound rendering names in its settings block how a run
+  becomes sound, which end sounds first and how long a unit of length lasts;
+  under it a turn, a mirror and a change of scale become operations on the
+  sound, and a reader with no shared clock recovers it at the scale grain. A
+  rendering is read back when a reader recovers its construction string at a
+  stated grain and stepping; the key checks the reading. A person, a program
+  and a learned model read the same way, and none of them supplies the
+  meaning. Transliterating means converting another notation's drawings into
+  construction strings, and rendering one construction in several media;
+  human languages enter only as English descriptions written from a record.
+  A reader's range is what it can render and read back, at which grain and
+  stepping. A range is recorded with its reader and never enters a key's
+  category path. The part of the space a human voice can speak is one
+  reader's range.
 - **UQPL:** the structure run as computation. A program is a chain of
   constructions, and what it computes is what the relationships between the
   definitions produce. Quantum is its discipline: nothing is copied or erased
   for free.
 - **Cosmic Codex:** the published presentation of the work.
 
-## Drawings that already exist
+## Drawings and sounds that already exist
 
 - **Jono's hand-drawn sheets** are his drawn exploration of the space. Each
   drawing is an instance, placed by its construction, with its key and fitted
@@ -186,6 +199,11 @@ wherever in the universe it is constructed and whoever constructs it.
 - **Any other existing drawing** (from any script, sign system or tradition)
   may appear only as an instance located in the space by its construction and
   key. Its human meaning, name and category are never used.
+- **Sounds that already exist** (speech, the calls of other beings, the
+  sounds of machines and of any medium) enter the same way: each is an
+  instance, located in the space by the construction whose rendering
+  re-sounds it under a stated settings block, with its key. What it is called
+  and what it is taken to mean are never used.
 - **Other systems of representation** (human languages, notations, learned
   models, other proposed universal languages) may be studied beside UL in
   comparison studies. A comparison study sets their structure beside UL's and
@@ -198,8 +216,8 @@ wherever in the universe it is constructed and whoever constructs it.
 2. Build constructions and grow the generator.
 3. Categorize by construction, at a stated grain, under computed keys.
 4. Explore what each relationship produces.
-5. Locate existing drawings in the space: the fitter finds the settings that
-   redraw them.
+5. Locate existing drawings and sounds in the space: the fitter finds the
+   settings that redraw or re-sound them.
 6. Write up what was built and what it produces. Work still ahead is stated
    once, where it belongs, as the next construction.
 

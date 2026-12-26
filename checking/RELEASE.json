@@ -10,7 +10,7 @@
   },
   {
    "path": "run_all.py",
-   "sha256": "6b808ec6591e2e1743792ee21986f8079019376c91fd5f04344c25dd6106611c"
+   "sha256": "cd115822e777eef2b27a6214ac0c96ddda82934607ca0ae7703795162fe4c165"
   },
   {
    "path": "core/key.py",

@@ -57,9 +57,9 @@
     "must pass: one construction written two ways, the Circle written a quarter turn round, the mirror image of a construction without handedness, and a Point moved under half a step"
    ],
    "faults_caught": [
-    "the changed pair named: 2,018 of 2,019 pairs as written",
+    "the changed pair named: 36,900 of 36,901 pairs as written",
     "the wrong prediction named: 10 of 11 examples as the file says",
-    "every pair parts where the definitions put it: 777 of 777 with a feature removed at connectivity, 144 of 144 mirror images at turn",
+    "every pair parts where the definitions put it: 2,522 of 2,522 with a feature removed at connectivity; of the 901 mirror images, 900 at turn and one, of four Waves, at structure",
     "the four that must pass keep their keys"
    ]
   },
@@ -90,9 +90,9 @@
    "faults_caught": [
     "the changed byte and the added file, each named by the bytes check",
     "the covered digit: the bytes check holds, and the keys row and the rebuild row name it",
-    "43,350 of 43,350 digit changes on the conformance rows; 196,350 of 196,350 on the release's 385 records",
+    "43,350 of 43,350 digit changes on the conformance rows; 658,920 of 658,920 on the release's 1,292 records",
     "every character of the 65 rows of at most three features changed once: 4,158 changes, counted by change, none missed",
-    "35 of 35 forged swaps on the conformance rows and 352 of 352 on the 385 records, each caught by the rebuild alone",
+    "35 of 35 forged swaps on the conformance rows and 1,252 of 1,252 on the 1,292 records, each caught by the rebuild alone",
     "the 5 written forms keep their keys"
    ]
   },
@@ -106,7 +106,7 @@
     "eval/scope.py",
     "eval/scope.jsonl"
    ],
-   "family": "the kit's 192 cases (three sets of 64: 48 renderings of 12 constructions, 6 drawings of runs the generator does not build yet, 10 questions); 571 conformance cases; one predicate over n = 1 to 5 objects for the scope fixtures",
+   "family": "the kit's 192 cases (three sets of 64: 48 renderings of 12 constructions, 6 drawings of runs the generator does not build yet, 10 questions); 1,575 conformance cases; one predicate over n = 1 to 5 objects for the scope fixtures",
    "grain": "the six grains for a reader's answers; the interpretation for the scope fixtures",
    "stepping": "24 for the drawings; 6, 12, 24 and 48 for parts; none for the scope fixtures",
    "needs": "Python 3, standard library; numpy to key a reader's construction strings",
@@ -149,7 +149,7 @@
     "eval/reader-kit/skill/ul-keyer-conformance/",
     "core/examples/plus.json"
    ],
-   "family": "the 571 conformance cases",
+   "family": "the 1,575 conformance cases",
    "grain": "the six grains, case by case",
    "stepping": "the stepping each case names",
    "needs": "Python 3, standard library; the keyer under test",
@@ -159,9 +159,9 @@
     "bridge/adapter.py --hash-only: a keyer that holds only the hashing step"
    ],
    "faults_caught": [
-    "the scale-block keyer: 477 of 571 cases differ, every one agreeing through structure and parting at scale",
-    "the network keyer: 1,652 connection attempts refused and counted, its 491 offered answers the same",
-    "the hashing-only keyer: 78 the same, 493 written as not offered"
+    "the scale-block keyer: 1,476 of 1,575 cases differ, every one agreeing through structure and parting at scale",
+    "the network keyer: 5,280 connection attempts refused and counted, its 1,403 offered answers the same",
+    "the hashing-only keyer: 83 the same, 1,492 written as not offered"
    ]
   },
   {
@@ -260,12 +260,12 @@
    "shown": "python3 -I semantic/pairs.py check",
    "exit": 0,
    "expect": {
-    "pairs": 2019,
-    "pairs_as_written": 2019,
-    "by_kind.one feature removed": 777,
-    "by_kind.mirror image": 144,
-    "by_kind.another standing": 1098,
-    "same_through_by_kind.mirror image.mirror": 144
+    "pairs": 36901,
+    "pairs_as_written": 36901,
+    "by_kind.one feature removed": 2522,
+    "by_kind.mirror image": 901,
+    "by_kind.another standing": 33478,
+    "same_through_by_kind.mirror image.mirror": 900
    }
   },
   {
@@ -379,9 +379,9 @@
    "shown": "python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --module ul_keys.py --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl",
    "exit": 0,
    "holds": [
-    "run 1: same 571 of 571 cases",
-    "run 2: same 571 of 571 cases",
-    "the same on both runs: 571 of 571",
+    "run 1: same 1575 of 1575 cases",
+    "run 2: same 1575 of 1575 cases",
+    "the same on both runs: 1575 of 1575",
     "network attempts refused: 0"
    ]
   },
@@ -391,8 +391,8 @@
    "shown": "python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --command 'python3 -I bridge/adapter.py --hash-only' --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl",
    "exit": 0,
    "holds": [
-    "run 1: not offered 493, same 78 of 571 cases",
-    "the same on both runs: 571 of 571"
+    "run 1: not offered 1492, same 83 of 1575 cases",
+    "the same on both runs: 1575 of 1575"
    ]
   },
   {
@@ -468,8 +468,8 @@
     ]
    },
    "expect": {
-    "pairs": 2019,
-    "pairs_as_written": 2018
+    "pairs": 36901,
+    "pairs_as_written": 36900
    }
   },
   {
@@ -529,8 +529,8 @@
    "shown": "python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --module bridge/planted/scale_block_moved.py --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl",
    "exit": 1,
    "holds": [
-    "run 1: differs 477, same 94 of 571 cases",
-    "run 2: differs 477, same 94 of 571 cases"
+    "run 1: differs 1476, same 99 of 1575 cases",
+    "run 2: differs 1476, same 99 of 1575 cases"
    ]
   },
   {
@@ -539,8 +539,8 @@
    "shown": "python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --module bridge/planted/reaches_for_the_network.py --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl",
    "exit": 0,
    "holds": [
-    "network attempts refused: 1652",
-    "same 491 of 571 cases"
+    "network attempts refused: 5280",
+    "same 1403 of 1575 cases"
    ]
   },
   {

@@ -62,11 +62,12 @@ run (connectivity parts), and a Point moved under half a step and past it. All 1
 says. `compare.py compare A B`, `turn A DEGREES`, `mirror A` and `scale A FACTOR` do the same for
 any construction.
 
-`semantic/pairs.jsonl` holds 2,019 minimal pairs over the 385 records of the release's
-`fluency/records.jsonl`, at stepping 24: 777 with one feature removed (none shares a block, since what
-touches what changes), 144 mirror images (all 144 share through mirror and part at turn), and 1,098
-with one pair of features standing another way (422 of them keep the same connectivity). The check
-keys both constructions of every pair again; all 2,019 are as written.
+`semantic/pairs.jsonl` holds 36,901 minimal pairs over the 1,292 records of the release's
+`fluency/records.jsonl`, at stepping 24: 2,522 with one feature removed (none shares a block, since
+what touches what changes), 901 mirror images (900 share through mirror and part at turn; one, a
+construction of four Waves, shares connectivity and parts at structure), and 33,478 with one pair of
+features standing another way (23,980 of them keep the same connectivity). The check keys both
+constructions of every pair again; all 36,901 are as written.
 
 ## 5. Sentinel: changes caught by recomputing
 
@@ -127,14 +128,14 @@ differing in 6. The check counts every row again.
     python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --module ul_keys.py --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl
     python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --command 'python3 -I bridge/adapter.py --hash-only' --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl
 
-The conformance set holds 571 cases: the 385 records' construction strings, 20 written another way,
-72 sets of parts at steppings 6, 12, 24 and 48, 8 sets of grain strings, 70 definition texts and 16
-inputs a keyer refuses. The runner hands each case to a keyer in a child process with an empty home,
+The conformance set holds 1,575 cases: the 1,292 records' construction strings, 20 written another
+way, 164 sets of parts at steppings 6, 12, 24 and 48, 8 sets of grain strings, 75 definition texts and
+16 inputs a keyer refuses. The runner hands each case to a keyer in a child process with an empty home,
 `PATH` alone from the environment and, where the machine allows it, no network interface, and runs
-the set twice. The folder's keyer gives the same answer on 571 of 571 cases, both times. Any program
+the set twice. The folder's keyer gives the same answer on 1,575 of 1,575 cases, both times. Any program
 in any language takes the cases one JSON line at a time on standard input (`--command`);
 `bridge/adapter.py --hash-only` is such a program with the standard library alone, and gives the same
-78 answers it computes (the grain strings and the definitions), with the other 493 written as not
+83 answers it computes (the grain strings and the definitions), with the other 1,492 written as not
 offered. Give `--module` or `--command` your own keyer; `score.py conformance /tmp/rows.jsonl` reads the
 rows. The `--out` file is the one file the runner writes: any path outside this folder serves, so the
 folder keeps the bytes `SHA256SUMS` lists.
@@ -165,11 +166,11 @@ a temporary folder, so this folder keeps the bytes `SHA256SUMS` lists.
 
 What each one names, in order: the changed file, by its SHA-256; the added file, as listed nowhere;
 the changed key digit, though `SHA256SUMS` was written again over it, by the keys row and the
-rebuild row (2 rows), with the files row holding; the changed pair (2,018 of 2,019 as written); the
+rebuild row (2 rows), with the files row holding; the changed pair (36,900 of 36,901 as written); the
 wrong prediction (10 of 11 examples as the file says); the changed kit file (175 of 176 as
 `MANIFEST.json` says); the changed count (4 of 5 scope rows as written); the planted scale block
-(477 of 571 cases differ, all agreeing through structure, on both runs); the planted network calls
-(1,652 attempts refused and counted, the 491 offered answers the same); and the changed answer (7 of
+(1,476 of 1,575 cases differ, all agreeing through structure, on both runs); the planted network calls
+(5,280 attempts refused and counted, the 1,403 offered answers the same); and the changed answer (7 of
 8 as written). With the one-digit record of section 3, the control readers of section 6 and the
 planted changes inside `sentinel/changes.py`, these are the faults the folder ships with.
 
@@ -191,7 +192,7 @@ They are these:
     python3 -I semantic/pairs.py make ../fluency/records.jsonl /tmp/pairs.jsonl
 
 Their counts move with the bundle, so what each should print is an empty list of rows that part
-from their keys, and the pairs written again are `semantic/pairs.jsonl` byte for byte. For the 385 records of this release,
+from their keys, and the pairs written again are `semantic/pairs.jsonl` byte for byte. For the 1,292 records of this release,
 every key recomputes from its grain strings and from its construction. From the release's root,
 `python3 tools/checking_pack.py bare --bundle` copies this folder, and `fluency/` beside it, into an
 empty folder and runs all of it there, with no network interface, and then checks that the run added

@@ -113,10 +113,10 @@ PARTS = [
      "negative_controls": ["one key of one pair changed, in a copy", "the turned copy's example said to part at mirror, in a copy",
                            "must pass: one construction written two ways, the Circle written a quarter turn round, the "
                            "mirror image of a construction without handedness, and a Point moved under half a step"],
-     "faults_caught": ["the changed pair named: 2,018 of 2,019 pairs as written",
+     "faults_caught": ["the changed pair named: 36,900 of 36,901 pairs as written",
                        "the wrong prediction named: 10 of 11 examples as the file says",
-                       "every pair parts where the definitions put it: 777 of 777 with a feature removed at "
-                       "connectivity, 144 of 144 mirror images at turn",
+                       "every pair parts where the definitions put it: 2,522 of 2,522 with a feature removed at "
+                       "connectivity; of the 901 mirror images, 900 at turn and one, of four Waves, at structure",
                        "the four that must pass keep their keys"]},
     {"part": "Sentinel", "does": "Catch a changed key, string or record by recomputing it, beside the changes "
                                  "that must pass; check a received copy before using it or passing it on.",
@@ -135,11 +135,11 @@ PARTS = [
                            "must pass: the 5 hand-written forms"],
      "faults_caught": ["the changed byte and the added file, each named by the bytes check",
                        "the covered digit: the bytes check holds, and the keys row and the rebuild row name it",
-                       "43,350 of 43,350 digit changes on the conformance rows; 196,350 of 196,350 on the release's "
-                       "385 records",
+                       "43,350 of 43,350 digit changes on the conformance rows; 658,920 of 658,920 on the release's "
+                       "1,292 records",
                        "every character of the 65 rows of at most three features changed once: 4,158 changes, "
                        "counted by change, none missed",
-                       "35 of 35 forged swaps on the conformance rows and 352 of 352 on the 385 records, each "
+                       "35 of 35 forged swaps on the conformance rows and 1,252 of 1,252 on the 1,292 records, each "
                        "caught by the rebuild alone",
                        "the 5 written forms keep their keys"]},
     {"part": "Eval", "does": "Rerunnable tests scored beside a shuffled null: the reader kit with practice, "
@@ -148,7 +148,7 @@ PARTS = [
      "files": ["eval/reader-kit/", "eval/controls/", "eval/conformance/keys.jsonl", "eval/scope.py",
                "eval/scope.jsonl"],
      "family": "the kit's 192 cases (three sets of 64: 48 renderings of 12 constructions, 6 drawings of runs "
-               "the generator does not build yet, 10 questions); 571 conformance cases; one predicate over "
+               "the generator does not build yet, 10 questions); 1,575 conformance cases; one predicate over "
                "n = 1 to 5 objects for the scope fixtures",
      "grain": "the six grains for a reader's answers; the interpretation for the scope fixtures",
      "stepping": "24 for the drawings; 6, 12, 24 and 48 for parts; none for the scope fixtures",
@@ -175,16 +175,16 @@ PARTS = [
                                "keyer in any language.",
      "files": ["bridge/adapter.py", "bridge/planted/", "eval/reader-kit/skill/ul-keyer-conformance/",
                "core/examples/plus.json"],
-     "family": "the 571 conformance cases", "grain": "the six grains, case by case",
+     "family": "the 1,575 conformance cases", "grain": "the six grains, case by case",
      "stepping": "the stepping each case names", "needs": "Python 3, standard library; the keyer under test",
      "negative_controls": ["bridge/planted/scale_block_moved.py: a keyer that writes every scale block backwards",
                            "bridge/planted/reaches_for_the_network.py: a keyer that tries a connection before "
                            "every key", "bridge/adapter.py --hash-only: a keyer that holds only the hashing step"],
-     "faults_caught": ["the scale-block keyer: 477 of 571 cases differ, every one agreeing through structure and "
+     "faults_caught": ["the scale-block keyer: 1,476 of 1,575 cases differ, every one agreeing through structure and "
                        "parting at scale",
-                       "the network keyer: 1,652 connection attempts refused and counted, its 491 offered answers "
+                       "the network keyer: 5,280 connection attempts refused and counted, its 1,403 offered answers "
                        "the same",
-                       "the hashing-only keyer: 78 the same, 493 written as not offered"]},
+                       "the hashing-only keyer: 83 the same, 1,492 written as not offered"]},
     {"part": "Guard", "does": "Permission checks and safe interruption.",
      "next": "Nothing here checks what an agent is permitted to do. No relationship between the definitions "
              "produces a permission; a permission check is other engineering, and the scope fixtures are "
