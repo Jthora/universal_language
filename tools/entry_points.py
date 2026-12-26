@@ -98,7 +98,7 @@ def index() -> dict:
         "doi": "10.5281/zenodo.15050731",
         "repository": "https://github.com/Jthora/universal_language",
         "website": "https://cosmiccodex.app",
-        "author": {"name": "Jordan Traña", "alias": "Jono Tho'ra", "github": "Jthora"},
+        "author": {"name": "Jono Tho'ra", "github": "Jthora"},
         "citation": "CITATION.cff",
         "references": "REFERENCES.md",
         "read_first": ["ONTOLOGY.md", "ONTOLOGY-AI-ADDENDUM.md", "fluency/LOADER.md"],

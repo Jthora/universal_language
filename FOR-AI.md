@@ -245,7 +245,7 @@ entry_points:
 license: CC0-1.0
 doi: 10.5281/zenodo.15050731
 citation: CITATION.cff
-author: Jordan Traña
+author: Jono Tho'ra
 github: https://github.com/Jthora/universal_language
 ```
 

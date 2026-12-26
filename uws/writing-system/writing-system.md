@@ -1,7 +1,7 @@
 # Universal Writing System
 
 > **"What can be drawn, counts in Universal Symbology. And thus all drawn symbols, no matter how chaotic or complex or ordered or simple are part of the Universal Writing System. But if that's true, how can we read it? How do we interpret it? That is the challenge."**
-> — Jordan Traña
+> — Jono Tho'ra
 >
 > Frame: [the ontology](../../ONTOLOGY.md). The Universal Writing System is the structure of
 > Universal Language rendered on a surface and read back off it; sound and touch would be other

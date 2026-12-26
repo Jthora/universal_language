@@ -3,7 +3,7 @@
 > Universal means the universe itself: Universal Language is the language that emerges naturally anywhere the mathematics is the same. Six primitives (Point, Line, Angle, Curve, Wave, and Enclosure, whose ideal is the Circle) are the generating set of symbol features; every possible symbol is in the space by construction; symbols are grouped by how they are constructed and identified by computed keys; meaning is what the relationships between the definitions produce.
 
 Repository: https://github.com/Jthora/universal_language
-Author: Jordan Traña (Jthora) · DOI: 10.5281/zenodo.15050731 · License: CC0 1.0 (public domain)
+Author: Jono Tho'ra (Jthora) · DOI: 10.5281/zenodo.15050731 · License: CC0 1.0 (public domain)
 Current as of 2026-11-15. The published presentation is the Cosmic Codex: cosmiccodex.app and wiki.cosmiccodex.app. The wiki usually receives changes first, and they flow back to this repository.
 
 ## Universal

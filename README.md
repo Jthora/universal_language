@@ -213,5 +213,5 @@ Git history is the archive; the working tree is present tense.
 
 ---
 
-**Author:** Jordan Traña ([Jthora](https://github.com/Jthora)) · CC0-1.0 ·
+**Author:** Jono Tho'ra ([Jthora](https://github.com/Jthora)) · CC0-1.0 ·
 Published as a defensive publication to establish prior art.
