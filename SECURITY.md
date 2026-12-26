@@ -78,6 +78,8 @@ serial only grows, and this repository's history keeps every serial it has had.
 | `tools/entry_points.py` | 198 | the standard library | the sources it names; `build` writes `FOR-AI.md` and `index.json` |
 | `tools/check_tree.py` | 186 | the standard library, and `git ls-files` | the tracked files; it writes nothing |
 | `tools/ul_release_verify.py` | 947 | the standard library | the release folder or archive, and the key files it is given; it writes nothing, and unpacks nothing |
+| `checking/` (`run_all.py`, `core/key.py`, `semantic/`, `sentinel/`, `eval/scope.py`, `learn/`, `bridge/`) | | the standard library, and `checking/ul_keys.py` with numpy wherever a construction is keyed | the files of `checking/` and the files named on the command line; each writes to standard output, or to a path it is given (`run_all.py` to a temporary folder it removes). `sentinel/receive.py`, `learn/exercises.py`, `run_all.py` and the conformance runner start child processes of their own, each waited for |
+| `tools/checking_pack.py` | | the standard library | `checking/` and the release files it copies there; `build` writes `checking/`'s generated files, `check` writes nothing, and `bare` writes only a temporary folder it removes |
 | `ul-forge/` | | Rust crates; `ul-api`, `ul-mcp`, `ul-transceiver` and `ul-wasm` face the outside | see `ul-forge/README.md` |
 
 None of the Python files opens a network connection, reads a key from the environment, or starts a

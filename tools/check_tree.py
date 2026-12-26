@@ -18,7 +18,8 @@ layout reads:
   - fluency/index.json's SHA-256 for every file it lists matches the file;
   - FOR-AI.md and index.json are current with tools/entry_points.py.
 format reads every tracked Markdown page outside research/notes/:
-  - the page opens with one level-1 heading, and holds no second one;
+  - the page opens with one level-1 heading, and holds no second one (a front-matter block before
+    it, as an Agent Skills SKILL.md has, is read past);
   - every row of a table has as many cells as the table's header;
   - every code fence is closed;
   - every relative link names a file or folder that exists.
@@ -127,6 +128,10 @@ def fmt(files: list[str]) -> list[str]:
         if not p.endswith(".md") or p.startswith(HISTORY) or "/node_modules/" in p:
             continue
         lines = (ROOT / p).read_text(encoding="utf-8", errors="replace").splitlines()
+        if lines and lines[0].strip() == "---" and "---" in (x.strip() for x in lines[1:]):
+            # a front-matter block (an Agent Skills SKILL.md opens with one) is read past
+            close = next(i for i, x in enumerate(lines[1:], 1) if x.strip() == "---")
+            lines = [""] * (close + 1) + lines[close + 1:]
         fenced, h1, first = False, [], None
         header_cells = None
         for i, line in enumerate(lines, 1):

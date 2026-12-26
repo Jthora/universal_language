@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""Run every check on CHECK.md from this folder, and compare what each one prints with what it should.
+
+    python3 -I run_all.py                    the checks that need nothing but this folder
+    python3 -I run_all.py --bundle DIR       and the checks over a fluency bundle's records.jsonl
+                                             (inside the universal_language release: --bundle ../fluency)
+    python3 -I run_all.py --json             one JSON object instead of one line a check
+
+Each check is one command of this folder, run as python3 -I in a child process with this folder as
+its working folder. What it should print is written below beside it: an exit code, and values at
+places in its JSON output (a path of keys and list places joined by dots), or words its text output
+holds. Every value was measured on the files as they are here, and the checks whose job is to refuse
+something (a changed digit, a shuffled reader, a structure string swapped by a forger) expect the
+refusal. A check that writes rows (the scorer, the conformance runner) writes them into a temporary
+folder that is removed at the end, so nothing is added to this folder.
+
+Exit 0 when every check printed what it should, 1 when one did not. It needs Python 3.8 or later;
+the checks that key constructions need numpy. It writes only to standard output and the temporary
+folder, and opens no network connection; the conformance runner and the receiving check start child
+processes of their own, each with no network where the machine allows it.
+"""
+from __future__ import annotations
+
+import sys
+
+sys.dont_write_bytecode = True
+
+import json  # noqa: E402
+import shutil  # noqa: E402
+import subprocess  # noqa: E402
+import tempfile  # noqa: E402
+import time  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+PACK = Path(__file__).resolve().parent
+PLUS = "v1 n24 z1 t0 | seg() + seg()@0.5,0^90*1"
+PLUS_KEY = "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX-KLC6PV"
+KIT = "eval/reader-kit"
+SCORE = f"{KIT}/score.py"
+RUNNER = f"{KIT}/skill/ul-keyer-conformance/scripts/run_conformance.py"
+CASES = f"{KIT}/conformance/cases.jsonl"
+
+
+def score(control: str) -> list:
+    return [SCORE, "--json", f"{{tmp}}/{control}.json", "score", KIT, f"eval/controls/control-{control}.jsonl",
+            "--set", "public"]
+
+
+#: id, part, the command as CHECK.md shows it, the arguments run, and what it should print.
+#: "read" is where the values are read: "stdout" (JSON), a file the command wrote, or "text".
+CHECKS = [
+    {"id": "files", "part": "Sentinel",
+     "shown": "python3 -I sentinel/ul_release_verify.py . --hashes-only",
+     "argv": ["sentinel/ul_release_verify.py", ".", "--hashes-only"],
+     "exit": 0, "read": "text", "holds": ["files, each matching its line in SHA256SUMS, and no other file"]},
+    {"id": "receive", "part": "Sentinel",
+     "shown": "python3 -I sentinel/receive.py check . --keyer pack",
+     "argv": ["sentinel/receive.py", "check", ".", "--keyer", "pack", "--json"],
+     "exit": 0, "read": "stdout", "expect": {"counts.did_not_hold": 0, "counts.held": 12, "counts.not_checked": 3}},
+    {"id": "key-from-grain-strings", "part": "Core",
+     "shown": "python3 -I core/key.py records eval/conformance/keys.jsonl",
+     "argv": ["core/key.py", "records", "eval/conformance/keys.jsonl"],
+     "exit": 0, "read": "stdout", "expect": {"keys_recomputed": 85, "blocks_recomputed": 510,
+                                            "concept_keys_recomputed": 6}},
+    {"id": "one-record", "part": "Core",
+     "shown": "python3 -I core/key.py records core/examples/plus.json",
+     "argv": ["core/key.py", "records", "core/examples/plus.json"],
+     "exit": 0, "read": "stdout", "expect": {"keys_recomputed": 1}},
+    {"id": "one-digit-changed", "part": "Core",
+     "shown": "python3 -I core/key.py records core/examples/plus-one-digit-changed.json",
+     "argv": ["core/key.py", "records", "core/examples/plus-one-digit-changed.json"],
+     "exit": 1, "read": "stdout", "expect": {"keys_recomputed": 0}},
+    {"id": "concept-key", "part": "Core",
+     "shown": "python3 -I core/key.py concept 'a location with no extent'",
+     "argv": ["core/key.py", "concept", "a location with no extent"],
+     "exit": 0, "read": "stdout", "expect": {"key": "1.0-D57VD8LT-NKCX67PP"}},
+    {"id": "key-a-construction", "part": "Semantic",
+     "shown": f"python3 -I ul_keys.py string '{PLUS}'",
+     "argv": ["ul_keys.py", "string", PLUS],
+     "exit": 0, "read": "stdout", "expect": {"key": PLUS_KEY, "construction": PLUS}},
+    {"id": "compare-examples", "part": "Semantic",
+     "shown": "python3 -I semantic/compare.py examples",
+     "argv": ["semantic/compare.py", "examples"],
+     "exit": 0, "read": "stdout", "expect": {"examples": 11, "as_the_file_says": 11}},
+    {"id": "minimal-pairs", "part": "Semantic",
+     "shown": "python3 -I semantic/pairs.py check",
+     "argv": ["semantic/pairs.py", "check"],
+     "exit": 0, "read": "stdout", "expect": {"pairs": 2019, "pairs_as_written": 2019,
+                                            "by_kind.one feature removed": 777, "by_kind.mirror image": 144,
+                                            "by_kind.another standing": 1098,
+                                            "same_through_by_kind.mirror image.mirror": 144}},
+    {"id": "changes", "part": "Sentinel",
+     "shown": "python3 -I sentinel/changes.py eval/conformance/keys.jsonl --features-at-most 3",
+     "argv": ["sentinel/changes.py", "eval/conformance/keys.jsonl", "--features-at-most", "3"],
+     "exit": 0, "read": "stdout", "expect": {
+         "rows": 85, "rows_the_characters_and_drift_sections_read": 65,
+         "recompute.from_grain_strings": 85, "recompute.from_construction": 85,
+         "digits.changes": 43350, "digits.caught": 43350,
+         "characters.changes": 4158, "characters.held": True,
+         "drift.moves": 2824, "drift.as_rounding_predicts": 2715,
+         "written.written_forms": 5, "written.same_key": 5,
+         "swapped.rows_with_a_partner_of_the_same_connectivity": 35,
+         "swapped.forged_rows_the_blocks_check_passes": 35, "swapped.forged_rows_the_rebuild_catches": 35,
+         "held": True}},
+    {"id": "kit-files", "part": "Eval",
+     "shown": f"python3 -I {SCORE} verify {KIT}",
+     "argv": [SCORE, "--json", "{tmp}/verify.json", "verify", KIT],
+     "exit": 0, "read": "{tmp}/verify.json", "expect": {"files": 176, "same": 176, "differ": []}},
+    {"id": "reader-answers", "part": "Eval",
+     "shown": f"python3 -I {SCORE} score {KIT} eval/controls/control-answers.jsonl --set public",
+     "argv": score("answers"), "exit": 0, "read": "{tmp}/answers.json",
+     "expect": {"cases": 64, "drawings.recovery.answered": 48, "drawings.recovery.rows.0.through": 48,
+                "drawings.recovery.rows.5.through": 48}},
+    {"id": "reader-shuffled", "part": "Eval",
+     "shown": f"python3 -I {SCORE} score {KIT} eval/controls/control-shuffled.jsonl --set public",
+     "argv": score("shuffled"), "exit": 0, "read": "{tmp}/shuffled.json",
+     "expect": {"drawings.recovery.answered": 48, "drawings.recovery.rows.0.through": 4,
+                "drawings.recovery.rows.5.through": 3}},
+    {"id": "reader-structure-only", "part": "Eval",
+     "shown": f"python3 -I {SCORE} score {KIT} eval/controls/control-structure-only.jsonl --set public",
+     "argv": score("structure-only"), "exit": 0, "read": "{tmp}/structure-only.json",
+     "expect": {"drawings.recovery.rows.1.through": 48, "drawings.recovery.rows.2.through": 0}},
+    {"id": "reader-one-key", "part": "Eval",
+     "shown": f"python3 -I {SCORE} score {KIT} eval/controls/control-one-key.jsonl --set public",
+     "argv": score("one-key"), "exit": 0, "read": "{tmp}/one-key.json",
+     "expect": {"drawings.recovery.rows.0.through": 0}},
+    {"id": "reader-hold-back", "part": "Eval",
+     "shown": f"python3 -I {SCORE} score {KIT} eval/controls/control-hold-back.jsonl --set public",
+     "argv": score("hold-back"), "exit": 0, "read": "{tmp}/hold-back.json",
+     "expect": {"drawings.recovery.answered": 0, "drawings.recovery.abstained": 48}},
+    {"id": "scope", "part": "Eval",
+     "shown": "python3 -I eval/scope.py check",
+     "argv": ["eval/scope.py", "check"],
+     "exit": 0, "read": "stdout", "expect": {"rows_as_written": 5, "counts.2.interpretations": 8,
+                                            "counts.2.not every holds": 7, "counts.2.not any holds": 1,
+                                            "counts.2.they differ": 6}},
+    {"id": "conformance", "part": "Bridge",
+     "shown": f"python3 -I {RUNNER} --module ul_keys.py --cases {CASES} --out /tmp/rows.jsonl",
+     "argv": [RUNNER, "--module", "{pack}/ul_keys.py", "--cases", CASES, "--out", "{tmp}/rows.jsonl"],
+     "exit": 0, "read": "text", "holds": ["run 1: same 571 of 571 cases", "run 2: same 571 of 571 cases",
+                                          "the same on both runs: 571 of 571", "network attempts refused: 0"]},
+    {"id": "conformance-hash-only", "part": "Bridge",
+     "shown": f"python3 -I {RUNNER} --command 'python3 -I bridge/adapter.py --hash-only' --cases {CASES} "
+              f"--out /tmp/rows.jsonl",
+     "argv": [RUNNER, "--command", "python3 -I {pack}/bridge/adapter.py --hash-only", "--cases", CASES,
+              "--out", "{tmp}/rows-hash-only.jsonl"],
+     "exit": 0, "read": "text", "holds": ["run 1: not offered 493, same 78 of 571 cases",
+                                          "the same on both runs: 571 of 571"]},
+    {"id": "exercises", "part": "Learn",
+     "shown": "python3 -I learn/exercises.py",
+     "argv": ["learn/exercises.py"],
+     "exit": 0, "read": "stdout", "expect": {"exercises": 8, "answers_as_written": 8}},
+]
+
+#: With --bundle DIR: the same tools over a whole bundle. Their counts move with the bundle, so what
+#: they should print is an empty list of rows that part, and that the pairs file is what the bundle gives.
+BUNDLE_CHECKS = [
+    {"id": "bundle-keys", "part": "Core",
+     "shown": "python3 -I core/key.py records ../fluency/records.jsonl",
+     "argv": ["core/key.py", "records", "{bundle}/records.jsonl"],
+     "exit": 0, "read": "stdout", "expect": {"did_not_hold": []}},
+    {"id": "bundle-changes", "part": "Sentinel",
+     "shown": "python3 -I sentinel/changes.py ../fluency/records.jsonl --only recompute,digits,written,swapped",
+     "argv": ["sentinel/changes.py", "{bundle}/records.jsonl", "--only", "recompute,digits,written,swapped"],
+     "exit": 0, "read": "stdout", "expect": {"held": True, "recompute.did_not_hold": []}},
+    {"id": "bundle-pairs", "part": "Semantic",
+     "shown": "python3 -I semantic/pairs.py make ../fluency/records.jsonl /tmp/pairs.jsonl",
+     "argv": ["semantic/pairs.py", "make", "{bundle}/records.jsonl", "{tmp}/pairs.jsonl"],
+     "exit": 0, "read": "stdout", "expect": {"did_not_hold": []}, "same_file": ["{tmp}/pairs.jsonl", "semantic/pairs.jsonl"]},
+]
+
+
+def at(doc, path: str):
+    for step in path.split("."):
+        doc = doc[int(step)] if isinstance(doc, list) else doc[step]
+    return doc
+
+
+def fill(s: str, where: dict) -> str:
+    for k, v in where.items():
+        s = s.replace("{" + k + "}", v)
+    return s
+
+
+def run_check(c: dict, where: dict) -> dict:
+    argv = [fill(a, where) for a in c["argv"]]
+    t0 = time.time()
+    p = subprocess.run([sys.executable, "-I", str(PACK / argv[0]), *argv[1:]], cwd=str(PACK),
+                       capture_output=True, text=True, timeout=1800)
+    seconds = round(time.time() - t0, 1)
+    parted = []
+    if p.returncode != c["exit"]:
+        parted.append(f"exit {p.returncode}, and it should exit {c['exit']}")
+    if c["read"] == "text":
+        for words in c.get("holds", []):
+            if words not in p.stdout:
+                parted.append(f"its output does not hold {words!r}")
+    else:
+        try:
+            text = p.stdout if c["read"] == "stdout" else Path(fill(c["read"], where)).read_text(encoding="utf-8")
+            doc = json.loads(text)
+        except (OSError, ValueError) as e:
+            doc = None
+            parted.append(f"no JSON to read ({type(e).__name__})")
+        for path, want in (c.get("expect") or {}).items() if doc is not None else ():
+            try:
+                got = at(doc, path)
+            except (KeyError, IndexError, TypeError, ValueError):
+                got = "(not there)"
+            if got != want:
+                parted.append(f"{path} is {got!r}, and it should be {want!r}")
+    if c.get("same_file"):
+        a, b = (Path(fill(x, where)) if Path(fill(x, where)).is_absolute() else PACK / fill(x, where)
+                for x in c["same_file"])
+        if not (a.exists() and b.exists() and a.read_bytes() == b.read_bytes()):
+            parted.append(f"{c['same_file'][0]} is not {c['same_file'][1]} byte for byte")
+    return {"check": c["id"], "part": c["part"], "command": c["shown"], "seconds": seconds,
+            "printed_what_it_should": not parted, "parted": parted,
+            **({"stderr": p.stderr[-600:]} if parted and p.stderr else {})}
+
+
+def main(argv=None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    as_json = "--json" in argv
+    checks = list(CHECKS)
+    where = {"pack": str(PACK)}
+    if "--bundle" in argv:
+        i = argv.index("--bundle")
+        bundle = Path(argv[i + 1])
+        where["bundle"] = str(bundle if bundle.is_absolute() else (Path.cwd() / bundle).resolve())
+        checks += BUNDLE_CHECKS
+    tmp = tempfile.mkdtemp(prefix="ul-checking-")
+    where["tmp"] = tmp
+    rows = []
+    try:
+        for c in checks:
+            r = run_check(c, where)
+            rows.append(r)
+            if not as_json:
+                mark = "printed what it should" if r["printed_what_it_should"] else "DID NOT print what it should"
+                print(f"{r['part']:9} {r['check']:24} {mark} ({r['seconds']} s)")
+                for line in r["parted"]:
+                    print(f"          {line}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    held = sum(r["printed_what_it_should"] for r in rows)
+    if as_json:
+        print(json.dumps({"checks": len(rows), "printed_what_they_should": held, "rows": rows}, indent=1,
+                         ensure_ascii=False))
+    else:
+        print(f"{held} of {len(rows)} checks printed what they should")
+    return 0 if held == len(rows) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

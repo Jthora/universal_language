@@ -1,0 +1,150 @@
+{
+ "about": "Each example sets two constructions side by side and says, from the definitions, the finest grain they share (same_through) and the first grain at which their keys part (parts_at). The keys are what the keyer in this folder computes; semantic/compare.py examples computes them again and compares. Constructions are written as construction strings or as parts in the reading form (a JSON list, y up). Stepping 24: a ratio steps by 1/24 of the host's reach and an angle by 3.75 degrees.",
+ "examples": [
+  {
+   "id": "written-two-ways",
+   "op": "compare",
+   "words": "Two equal straight runs crossing at their middles, written as a construction string and as parts: one construction, so one key.",
+   "a": "v1 n24 z1 t0 | seg() + seg()@0.5,0^90*1",
+   "b": "[{\"kind\": \"seg\", \"p\": [0, 1, 0, -1]}, {\"kind\": \"seg\", \"p\": [-1, 0, 1, 0]}]",
+   "expect": {
+    "same_through": "exact",
+    "parts_at": null,
+    "a_key": "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX-KLC6PV",
+    "b_key": "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX-KLC6PV"
+   }
+  },
+  {
+   "id": "circle-written-turned",
+   "op": "compare",
+   "words": "The Circle written a quarter turn round on the page: every turn leaves it unchanged, so it reads back to the one string at t0.",
+   "a": "v1 n24 z1 t0 | ell(ratio=1)",
+   "b": "v1 n24 z1 t90 | ell(ratio=1)",
+   "expect": {
+    "same_through": "exact",
+    "parts_at": null,
+    "a_key": "1.24-CP9C7K-2PTP82-P686NJP8-5D2L-C9DK-TX6XXJ",
+    "b_key": "1.24-CP9C7K-2PTP82-P686NJP8-5D2L-C9DK-TX6XXJ"
+   }
+  },
+  {
+   "id": "turned",
+   "op": "turn",
+   "amount": 30,
+   "words": "An Angle with a Point beside it, turned 30 degrees on the page: the same up to turning, so the first five blocks stay and the exact block changes.",
+   "a": "v1 n24 z1 t90 | lobe.angled(opening=90) + dot()@0.25,1.25*0",
+   "expect": {
+    "same_through": "turn",
+    "parts_at": "exact",
+    "a_key": "1.24-7JTDV5-9K286D-P76857LP-TKDT-N56X-K852NC",
+    "b_key": "1.24-7JTDV5-9K286D-P76857LP-TKDT-N56X-NXLJVN"
+   },
+   "b_construction": "v1 n24 z1 t120 | lobe.angled(opening=90) + dot()@0.25,1.25*0"
+  },
+  {
+   "id": "mirrored",
+   "op": "mirror",
+   "words": "The same construction mirrored: the Point stands on the Angle's other side, which no turn reaches (handedness), so the first four blocks stay and the turn block changes.",
+   "a": "v1 n24 z1 t90 | lobe.angled(opening=90) + dot()@0.25,1.25*0",
+   "expect": {
+    "same_through": "mirror",
+    "parts_at": "turn",
+    "a_key": "1.24-7JTDV5-9K286D-P76857LP-TKDT-N56X-K852NC",
+    "b_key": "1.24-7JTDV5-9K286D-P76857LP-TKDT-KVJ6-DP82N8"
+   },
+   "b_construction": "v1 n24 z1 t270 | lobe.angled(opening=90) + dot()@0.25,-1.25*0"
+  },
+  {
+   "id": "mirrored-no-handedness",
+   "op": "mirror",
+   "words": "Two equal runs crossing at their middles, mirrored: four mirrors leave it unchanged, so its mirror image is itself.",
+   "a": "v1 n24 z1 t0 | seg() + seg()@0.5,0^90*1",
+   "expect": {
+    "same_through": "exact",
+    "parts_at": null,
+    "a_key": "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX-KLC6PV",
+    "b_key": "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX-KLC6PV"
+   },
+   "b_construction": "v1 n24 z1 t0 | seg() + seg()@0.5,0^90*1"
+  },
+  {
+   "id": "scaled",
+   "op": "scale",
+   "amount": 2,
+   "words": "The Angle and its Point at twice the size: the same up to scale, so the first three blocks stay and the mirror block, which carries the size, changes.",
+   "a": "v1 n24 z1 t90 | lobe.angled(opening=90) + dot()@0.25,1.25*0",
+   "expect": {
+    "same_through": "scale",
+    "parts_at": "mirror",
+    "a_key": "1.24-7JTDV5-9K286D-P76857LP-TKDT-N56X-K852NC",
+    "b_key": "1.24-7JTDV5-9K286D-P76857LP-V87V-TPTJ-6XKD79"
+   },
+   "b_construction": "v1 n24 z2 t90 | lobe.angled(opening=90) + dot()@0.25,1.25*0"
+  },
+  {
+   "id": "feature-removed",
+   "op": "compare",
+   "words": "A Point at the centre of a Circle, and the Circle alone: one feature present and absent. The features differ, so the keys share no block.",
+   "a": "v1 n24 z1 t0 | ell(ratio=1) + dot()@0,0*0",
+   "b": "v1 n24 z1 t0 | ell(ratio=1)",
+   "expect": {
+    "same_through": null,
+    "parts_at": "connectivity",
+    "a_key": "1.24-T2NX65-5VT8CP-2298V8DX-X7L8-V5TD-VD98VJ",
+    "b_key": "1.24-CP9C7K-2PTP82-P686NJP8-5D2L-C9DK-TX6XXJ"
+   }
+  },
+  {
+   "id": "inside-and-apart",
+   "op": "compare",
+   "words": "A Point at the centre of a Circle, and a Point outside it (lengths are in units of the host's reach, here the Circle's diameter, so 1 along lies past the run): neither touches the run, so connectivity is the same; inside and apart are two standings, so the structure block parts.",
+   "a": "v1 n24 z1 t0 | ell(ratio=1) + dot()@0,0*0",
+   "b": "v1 n24 z1 t0 | ell(ratio=1) + dot()@1,0*0",
+   "expect": {
+    "same_through": "connectivity",
+    "parts_at": "structure",
+    "a_key": "1.24-T2NX65-5VT8CP-2298V8DX-X7L8-V5TD-VD98VJ",
+    "b_key": "1.24-T2NX65-975CX9-PPV5VDNN-92KX-5TNV-2T67D7"
+   }
+  },
+  {
+   "id": "inside-and-on",
+   "op": "compare",
+   "words": "A Point at the centre of a Circle, and a Point on its run (half the diameter along): the second touches the run, so the connectivity block parts.",
+   "a": "v1 n24 z1 t0 | ell(ratio=1) + dot()@0,0*0",
+   "b": "v1 n24 z1 t0 | ell(ratio=1) + dot()@0.5,0*0",
+   "expect": {
+    "same_through": null,
+    "parts_at": "connectivity",
+    "a_key": "1.24-T2NX65-5VT8CP-2298V8DX-X7L8-V5TD-VD98VJ",
+    "b_key": "1.24-7DDV6L-K8L62N-8C255J9L-CT85-XVCL-NJ25D9"
+   }
+  },
+  {
+   "id": "under-half-a-step",
+   "op": "compare",
+   "words": "A Point placed 0.01 of the host's reach off the Line's middle: under half a step (1/48), so stepping returns it to the same construction.",
+   "a": "v1 n24 z1 t0 | seg() + dot()@0.5,0*0",
+   "b": "v1 n24 z1 t0 | seg() + dot()@0.51,0*0",
+   "expect": {
+    "same_through": "exact",
+    "parts_at": null,
+    "a_key": "1.24-7257KX-9K8TK8-2NL9T6TL-TVCV-6DXL-NVC56D",
+    "b_key": "1.24-7257KX-9K8TK8-2NL9T6TL-TVCV-6DXL-NVC56D"
+   }
+  },
+  {
+   "id": "past-half-a-step",
+   "op": "compare",
+   "words": "The same Point moved 0.03 of the reach: past half a step, so it steps to the next setting, one step from the middle. The features and how they stand are unchanged (the structure block stays), and the settings the scale block carries, placement along the run among them, change from there down.",
+   "a": "v1 n24 z1 t0 | seg() + dot()@0.5,0*0",
+   "b": "v1 n24 z1 t0 | seg() + dot()@0.53,0*0",
+   "expect": {
+    "same_through": "structure",
+    "parts_at": "scale",
+    "a_key": "1.24-7257KX-9K8TK8-2NL9T6TL-TVCV-6DXL-NVC56D",
+    "b_key": "1.24-7257KX-9K8TK8-975V75JC-TLK8-NTNV-DKN7V5"
+   }
+  }
+ ]
+}

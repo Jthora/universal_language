@@ -1,0 +1,57 @@
+{
+ "format": "ul-release/1",
+ "name": "ul-checking",
+ "version": "2.0.0",
+ "inside": "the universal_language release of the same version, as its checking/ folder; that release's SHA256SUMS lists this folder's SHA256SUMS and every file here, and its signatures cover them",
+ "tools": [
+  {
+   "path": "ul_keys.py",
+   "sha256": "7a79fa733c0324928d350e80efb3fdee79f84ba8d363ecf9f5653183ed0294c6"
+  },
+  {
+   "path": "run_all.py",
+   "sha256": "902439ab8a0d04d663ad6099f9109c38e2afb56f53ebdd905beaca605383caeb"
+  },
+  {
+   "path": "core/key.py",
+   "sha256": "13e008cc3cffb3202ae9fe82e60983fa6e9f8180a2ddbb609f2f7840a5f58ad7"
+  },
+  {
+   "path": "semantic/compare.py",
+   "sha256": "1328cc1bd762e46f58b8384637cf1220ba4e431bfff6e3579f2b7a19a8e6989f"
+  },
+  {
+   "path": "semantic/pairs.py",
+   "sha256": "6f3cd919fe7323895fe6fbb81db44e3114fdd50e86468fae76ce70cf463a14b4"
+  },
+  {
+   "path": "sentinel/receive.py",
+   "sha256": "c03f19b9a3b71f4d9d8b4d2d076ecf0bb1cbc58d1988a4051d1622879d74db5f"
+  },
+  {
+   "path": "sentinel/ul_release_verify.py",
+   "sha256": "105e719cede341591df932a651a28a33f08f0bc1ae8aa07e5d366ce9876b9163"
+  },
+  {
+   "path": "sentinel/changes.py",
+   "sha256": "d8e6df7949a274d457cede0d2617c5b8c0f22fd7bd66e1d9ca13a8b7ca79acbf"
+  },
+  {
+   "path": "eval/scope.py",
+   "sha256": "b8d4d0c7722f7f6a9932e9871389a03e5fe456d8b464d1256d61d31879e0e642"
+  },
+  {
+   "path": "learn/exercises.py",
+   "sha256": "32f2f2ac0dc2a3664240fe754f12d8c939aaba3f1fe194fcdcfccdf06f9b5ddd"
+  },
+  {
+   "path": "bridge/adapter.py",
+   "sha256": "4303f9774924e8bb3ab122c22276e19d50eb31b747c4cdbad8ccabd2aea59c69"
+  },
+  {
+   "path": "eval/reader-kit/score.py",
+   "sha256": "0e8223c7f6d3b412a288c247afa2599bad595d9ce37f8baa13e792452204a5f2"
+  }
+ ],
+ "check": "python3 -I sentinel/ul_release_verify.py . --hashes-only, then python3 -I run_all.py (CHECK.md)"
+}

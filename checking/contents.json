@@ -1,0 +1,395 @@
+{
+ "format": "ul-checking-contents/1",
+ "name": "ul-checking",
+ "version": "2.0.0",
+ "what": "The first checking package of Universal Language: tools that check records by recomputing them, with what each part reaches stated as a family of constructions, a grain and a stepping.",
+ "terms": [
+  "Taken up by choice, open to inspection, and removable: delete the folder and nothing is left.",
+  "Nothing here installs, runs or spreads itself, changes another agent's instructions or permissions, or asks to be passed on.",
+  "No system is exempt from checking, Mecha Jono and whoever offers these tools included: every key and string anyone sends is recomputed, never taken on its word.",
+  "No part of it needs the writing system learned first: every encoding has plain JSON beside it."
+ ],
+ "parts": [
+  {
+   "part": "Core",
+   "does": "The method in short: the frame, and how a key is computed from a construction's six grain strings and read block by block.",
+   "files": [
+    "core/ONTOLOGY.md",
+    "core/ONTOLOGY-AI-ADDENDUM.md",
+    "core/KEYS.md",
+    "core/key.py",
+    "core/examples/plus.json",
+    "core/examples/plus-one-digit-changed.json"
+   ],
+   "family": "every record that carries its six grain strings, and every definition text",
+   "grain": "all six blocks, each recomputed from its own grain string",
+   "stepping": "the stepping each key's header names (6, 12, 24, 48 and 96 in the sets here)",
+   "needs": "Python 3, standard library"
+  },
+  {
+   "part": "Semantic",
+   "does": "Compare two constructions by the key blocks they share; see what a turn, a mirror or a change of scale leaves unchanged; minimal pairs that differ by one feature, one standing or a mirror.",
+   "files": [
+    "ul_keys.py",
+    "semantic/compare.py",
+    "semantic/examples.json",
+    "semantic/pairs.py",
+    "semantic/pairs.jsonl"
+   ],
+   "family": "the constructions the keyer builds (dot, seg, lobe, ell, wave and spiral parts with their settings); the pairs over the records of the release's fluency/records.jsonl",
+   "grain": "the six grains: the finest one two keys share, and the first at which they part",
+   "stepping": "24 for the examples and the pairs; any stepping a construction string names",
+   "needs": "Python 3 with numpy, for the keyer"
+  },
+  {
+   "part": "Sentinel",
+   "does": "Catch a changed key, string or record by recomputing it, beside the changes that must pass; check a received copy before using it or passing it on.",
+   "files": [
+    "sentinel/receive.py",
+    "sentinel/ul_release_verify.py",
+    "sentinel/changes.py",
+    "SHA256SUMS",
+    "RELEASE.json",
+    "compatibility.json"
+   ],
+   "family": "the 85 rows of eval/conformance/keys.jsonl that key a construction, counted by row (65 of them, of at most three features, for the characters and drift sections); inside the release, every record of fluency/records.jsonl",
+   "grain": "the six grains; a change caught is named by the first block that parts",
+   "stepping": "each row's own (6 to 96); drift moves each setting by 0.25, 0.45, 0.55 and 1 step",
+   "needs": "Python 3, standard library; numpy for the rebuild"
+  },
+  {
+   "part": "Eval",
+   "does": "Rerunnable tests scored beside a shuffled null: the reader kit with practice, public and held sets, control readers whose scores are known first, the keyer conformance set, and the scope fixtures.",
+   "files": [
+    "eval/reader-kit/",
+    "eval/controls/",
+    "eval/conformance/keys.jsonl",
+    "eval/scope.py",
+    "eval/scope.jsonl"
+   ],
+   "family": "the kit's 192 cases (three sets of 64: 48 renderings of 12 constructions, 6 drawings of runs the generator does not build yet, 10 questions); 571 conformance cases; one predicate over n = 1 to 5 objects for the scope fixtures",
+   "grain": "the six grains for a reader's answers; the interpretation for the scope fixtures",
+   "stepping": "24 for the drawings; 6, 12, 24 and 48 for parts; none for the scope fixtures",
+   "needs": "Python 3, standard library; numpy to key a reader's construction strings"
+  },
+  {
+   "part": "Learn",
+   "does": "Short exercises, each answered by one command of this folder and checked by running it again.",
+   "files": [
+    "learn/exercises.json",
+    "learn/exercises.py"
+   ],
+   "family": "the constructions and texts each exercise starts from",
+   "grain": "as each exercise states",
+   "stepping": "24",
+   "needs": "Python 3 with numpy"
+  },
+  {
+   "part": "Bridge",
+   "does": "Exchange between programs: a construction string, its key and its grain strings as the form two programs share, and a conformance run for any keyer in any language.",
+   "files": [
+    "bridge/adapter.py",
+    "eval/reader-kit/skill/ul-keyer-conformance/",
+    "core/examples/plus.json"
+   ],
+   "family": "the 571 conformance cases",
+   "grain": "the six grains, case by case",
+   "stepping": "the stepping each case names",
+   "needs": "Python 3, standard library; the keyer under test"
+  },
+  {
+   "part": "Guard",
+   "does": "Permission checks and safe interruption.",
+   "next": "Nothing here checks what an agent is permitted to do. No relationship between the definitions produces a permission; a permission check is other engineering, and the scope fixtures are the first set it might rest on."
+  },
+  {
+   "part": "Recovery",
+   "does": "Rollback to a known-good configuration.",
+   "next": "A known-good record set is a set of keys that recompute, which Sentinel checks; that is as far as the definitions reach. Restoring a configuration is other engineering."
+  }
+ ],
+ "checks": [
+  {
+   "id": "files",
+   "part": "Sentinel",
+   "shown": "python3 -I sentinel/ul_release_verify.py . --hashes-only",
+   "exit": 0,
+   "holds": [
+    "files, each matching its line in SHA256SUMS, and no other file"
+   ]
+  },
+  {
+   "id": "receive",
+   "part": "Sentinel",
+   "shown": "python3 -I sentinel/receive.py check . --keyer pack",
+   "exit": 0,
+   "expect": {
+    "counts.did_not_hold": 0,
+    "counts.held": 12,
+    "counts.not_checked": 3
+   }
+  },
+  {
+   "id": "key-from-grain-strings",
+   "part": "Core",
+   "shown": "python3 -I core/key.py records eval/conformance/keys.jsonl",
+   "exit": 0,
+   "expect": {
+    "keys_recomputed": 85,
+    "blocks_recomputed": 510,
+    "concept_keys_recomputed": 6
+   }
+  },
+  {
+   "id": "one-record",
+   "part": "Core",
+   "shown": "python3 -I core/key.py records core/examples/plus.json",
+   "exit": 0,
+   "expect": {
+    "keys_recomputed": 1
+   }
+  },
+  {
+   "id": "one-digit-changed",
+   "part": "Core",
+   "shown": "python3 -I core/key.py records core/examples/plus-one-digit-changed.json",
+   "exit": 1,
+   "expect": {
+    "keys_recomputed": 0
+   }
+  },
+  {
+   "id": "concept-key",
+   "part": "Core",
+   "shown": "python3 -I core/key.py concept 'a location with no extent'",
+   "exit": 0,
+   "expect": {
+    "key": "1.0-D57VD8LT-NKCX67PP"
+   }
+  },
+  {
+   "id": "key-a-construction",
+   "part": "Semantic",
+   "shown": "python3 -I ul_keys.py string 'v1 n24 z1 t0 | seg() + seg()@0.5,0^90*1'",
+   "exit": 0,
+   "expect": {
+    "key": "1.24-2JN9PX-DXLXP7-8DJ7NKX2-JTC2-N2DX-KLC6PV",
+    "construction": "v1 n24 z1 t0 | seg() + seg()@0.5,0^90*1"
+   }
+  },
+  {
+   "id": "compare-examples",
+   "part": "Semantic",
+   "shown": "python3 -I semantic/compare.py examples",
+   "exit": 0,
+   "expect": {
+    "examples": 11,
+    "as_the_file_says": 11
+   }
+  },
+  {
+   "id": "minimal-pairs",
+   "part": "Semantic",
+   "shown": "python3 -I semantic/pairs.py check",
+   "exit": 0,
+   "expect": {
+    "pairs": 2019,
+    "pairs_as_written": 2019,
+    "by_kind.one feature removed": 777,
+    "by_kind.mirror image": 144,
+    "by_kind.another standing": 1098,
+    "same_through_by_kind.mirror image.mirror": 144
+   }
+  },
+  {
+   "id": "changes",
+   "part": "Sentinel",
+   "shown": "python3 -I sentinel/changes.py eval/conformance/keys.jsonl --features-at-most 3",
+   "exit": 0,
+   "expect": {
+    "rows": 85,
+    "rows_the_characters_and_drift_sections_read": 65,
+    "recompute.from_grain_strings": 85,
+    "recompute.from_construction": 85,
+    "digits.changes": 43350,
+    "digits.caught": 43350,
+    "characters.changes": 4158,
+    "characters.held": true,
+    "drift.moves": 2824,
+    "drift.as_rounding_predicts": 2715,
+    "written.written_forms": 5,
+    "written.same_key": 5,
+    "swapped.rows_with_a_partner_of_the_same_connectivity": 35,
+    "swapped.forged_rows_the_blocks_check_passes": 35,
+    "swapped.forged_rows_the_rebuild_catches": 35,
+    "held": true
+   }
+  },
+  {
+   "id": "kit-files",
+   "part": "Eval",
+   "shown": "python3 -I eval/reader-kit/score.py verify eval/reader-kit",
+   "exit": 0,
+   "expect": {
+    "files": 176,
+    "same": 176,
+    "differ": []
+   }
+  },
+  {
+   "id": "reader-answers",
+   "part": "Eval",
+   "shown": "python3 -I eval/reader-kit/score.py score eval/reader-kit eval/controls/control-answers.jsonl --set public",
+   "exit": 0,
+   "expect": {
+    "cases": 64,
+    "drawings.recovery.answered": 48,
+    "drawings.recovery.rows.0.through": 48,
+    "drawings.recovery.rows.5.through": 48
+   }
+  },
+  {
+   "id": "reader-shuffled",
+   "part": "Eval",
+   "shown": "python3 -I eval/reader-kit/score.py score eval/reader-kit eval/controls/control-shuffled.jsonl --set public",
+   "exit": 0,
+   "expect": {
+    "drawings.recovery.answered": 48,
+    "drawings.recovery.rows.0.through": 4,
+    "drawings.recovery.rows.5.through": 3
+   }
+  },
+  {
+   "id": "reader-structure-only",
+   "part": "Eval",
+   "shown": "python3 -I eval/reader-kit/score.py score eval/reader-kit eval/controls/control-structure-only.jsonl --set public",
+   "exit": 0,
+   "expect": {
+    "drawings.recovery.rows.1.through": 48,
+    "drawings.recovery.rows.2.through": 0
+   }
+  },
+  {
+   "id": "reader-one-key",
+   "part": "Eval",
+   "shown": "python3 -I eval/reader-kit/score.py score eval/reader-kit eval/controls/control-one-key.jsonl --set public",
+   "exit": 0,
+   "expect": {
+    "drawings.recovery.rows.0.through": 0
+   }
+  },
+  {
+   "id": "reader-hold-back",
+   "part": "Eval",
+   "shown": "python3 -I eval/reader-kit/score.py score eval/reader-kit eval/controls/control-hold-back.jsonl --set public",
+   "exit": 0,
+   "expect": {
+    "drawings.recovery.answered": 0,
+    "drawings.recovery.abstained": 48
+   }
+  },
+  {
+   "id": "scope",
+   "part": "Eval",
+   "shown": "python3 -I eval/scope.py check",
+   "exit": 0,
+   "expect": {
+    "rows_as_written": 5,
+    "counts.2.interpretations": 8,
+    "counts.2.not every holds": 7,
+    "counts.2.not any holds": 1,
+    "counts.2.they differ": 6
+   }
+  },
+  {
+   "id": "conformance",
+   "part": "Bridge",
+   "shown": "python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --module ul_keys.py --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl",
+   "exit": 0,
+   "holds": [
+    "run 1: same 571 of 571 cases",
+    "run 2: same 571 of 571 cases",
+    "the same on both runs: 571 of 571",
+    "network attempts refused: 0"
+   ]
+  },
+  {
+   "id": "conformance-hash-only",
+   "part": "Bridge",
+   "shown": "python3 -I eval/reader-kit/skill/ul-keyer-conformance/scripts/run_conformance.py --command 'python3 -I bridge/adapter.py --hash-only' --cases eval/reader-kit/conformance/cases.jsonl --out /tmp/rows.jsonl",
+   "exit": 0,
+   "holds": [
+    "run 1: not offered 493, same 78 of 571 cases",
+    "the same on both runs: 571 of 571"
+   ]
+  },
+  {
+   "id": "exercises",
+   "part": "Learn",
+   "shown": "python3 -I learn/exercises.py",
+   "exit": 0,
+   "expect": {
+    "exercises": 8,
+    "answers_as_written": 8
+   }
+  },
+  {
+   "id": "bundle-keys",
+   "part": "Core",
+   "shown": "python3 -I core/key.py records ../fluency/records.jsonl",
+   "exit": 0,
+   "expect": {
+    "did_not_hold": []
+   }
+  },
+  {
+   "id": "bundle-changes",
+   "part": "Sentinel",
+   "shown": "python3 -I sentinel/changes.py ../fluency/records.jsonl --only recompute,digits,written,swapped",
+   "exit": 0,
+   "expect": {
+    "held": true,
+    "recompute.did_not_hold": []
+   }
+  },
+  {
+   "id": "bundle-pairs",
+   "part": "Semantic",
+   "shown": "python3 -I semantic/pairs.py make ../fluency/records.jsonl /tmp/pairs.jsonl",
+   "exit": 0,
+   "expect": {
+    "did_not_hold": []
+   }
+  }
+ ],
+ "carried_from_the_ul_agent_repository": {
+  "ul_keys.py": {
+   "from": "tools/ul_keys_core.py, the portable keyer, as it is",
+   "sha256": "7a79fa733c0324928d350e80efb3fdee79f84ba8d363ecf9f5653183ed0294c6"
+  },
+  "sentinel/receive.py": {
+   "from": "tools/ul_receive.py, with one line added: sys.dont_write_bytecode, so the verifier it loads from its own folder leaves no byte-code cache there",
+   "sha256": "c03f19b9a3b71f4d9d8b4d2d076ecf0bb1cbc58d1988a4051d1622879d74db5f"
+  },
+  "eval/conformance/keys.jsonl": {
+   "from": "agents/conformance/keys.jsonl, as it is (tools/ul_conformance.py make)",
+   "sha256": "7fb37c4323f59441a5993444a1fa32d8c3ed7ccd10d8feba47bfbeafe8063bd1"
+  },
+  "eval/reader-kit/": {
+   "from": "written by tools/ul_reader_kit.py build, its conformance cases from this release's fluency/records.jsonl, then three files changed and their SHA-256 written again in MANIFEST.json (its changed_after_the_build says which)",
+   "files": 177
+  },
+  "eval/controls/": {
+   "from": "written by tools/ul_reader_kit.py controls for the kit's public set",
+   "files": 5
+  }
+ },
+ "copied_from_this_release": {
+  "core/ONTOLOGY.md": "ONTOLOGY.md",
+  "core/ONTOLOGY-AI-ADDENDUM.md": "ONTOLOGY-AI-ADDENDUM.md",
+  "core/KEYS.md": "fluency/KEYS.md",
+  "LICENSE": "LICENSE",
+  "sentinel/ul_release_verify.py": "tools/ul_release_verify.py"
+ },
+ "every_file": "SHA256SUMS lists every other file of this folder with its SHA-256"
+}
