@@ -72,11 +72,11 @@ serial only grows, and this repository's history keeps every serial it has had.
 
 | File | Lines | What it loads | What it reads and writes |
 |---|---:|---|---|
-| `fluency/ul_keys.py` | 1,518 | the Python standard library and numpy | the construction it is given on the command line, or a records file it is given; it writes to standard output only |
+| `fluency/ul_keys.py` | 1,836 | the Python standard library and numpy | the construction it is given on the command line, or a records file it is given; it writes to standard output only |
 | `verify/keys/check.py` | 104 | the standard library, and `fluency/ul_keys.py` | `fluency/records.jsonl`, or the records file it is given; standard output only |
 | `verify/*/check.py` (four more) | 163 to 486 | the standard library; numpy and Pillow for `composite-rule` | `composite-rule` reads the three sheet images in its own folder, `generator-layers` reads `uws/register/derivation-register.json`, and the other two compute from nothing but their own code; each writes to standard output only |
-| `tools/entry_points.py` | 198 | the standard library | the sources it names; `build` writes `FOR-AI.md` and `index.json` |
-| `tools/check_tree.py` | 186 | the standard library, and `git ls-files` | the tracked files; it writes nothing |
+| `tools/entry_points.py` | 205 | the standard library | the sources it names; `build` writes `FOR-AI.md` and `index.json` |
+| `tools/check_tree.py` | 191 | the standard library, and `git ls-files` | the tracked files; it writes nothing |
 | `tools/ul_release_verify.py` | 947 | the standard library | the release folder or archive, and the key files it is given; it writes nothing, and unpacks nothing |
 | `checking/` (`run_all.py`, `core/key.py`, `semantic/`, `sentinel/`, `eval/scope.py`, `learn/`, `bridge/`) | | the standard library, and `checking/ul_keys.py` with numpy wherever a construction is keyed | the files of `checking/` and the files named on the command line; each writes to standard output, or to a path it is given (`run_all.py` to a temporary folder it removes). `sentinel/receive.py`, `learn/exercises.py`, `run_all.py` and the conformance runner start child processes of their own, each waited for |
 | `tools/checking_pack.py` | | the standard library | `checking/` and the release files it copies there; `build` writes `checking/`'s generated files, `check` writes nothing, and `bare` writes only a temporary folder it removes |

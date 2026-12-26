@@ -8,8 +8,10 @@ the same key, so nothing has to be registered: the key is content.
 
 It is the key path of ul_agent's `tools/ul_keys.py`, with the generator's path
 geometry from `tools/symbol_dials.py` copied in beside it, so it needs no
-OpenCV, no SciPy and no display. For every construction it writes the same
-string and the same key as those tools. Fitting a drawing from an image, what
+OpenCV, no SciPy and no display. For every construction it builds it writes
+the same string and the same key as those tools, and a setting it does not
+build yet it refuses by name rather than key the construction without it
+(PARTS, below). Fitting a drawing from an image, what
 a record says a construction produces, and its SVG stay with the full tools.
 In ul_agent this file is `tools/ul_keys_core.py`; `dist/ul-keys/` holds the
 same file as `ul_keys_portable.py`.
@@ -20,10 +22,17 @@ PARTS, the reading form (loose units, y up; the first part need not be the host)
     seg     [x1, y1, x2, y2]                                the Line
     lobe    [mouth x, mouth y, half width, rise, faces]     "style": "angled" (the Angle), "curved"
                                                             (the Curve) or "flat"; "closed", "solid",
-                                                            "roundness" for a flat lobe
+                                                            "roundness" for a flat lobe, "bend" for an
+                                                            angled one (degrees each arm turns)
     ell     [x, y, half width, half height, turn]           the Enclosure; equal halves are the Circle
-    wave    [x, y, lobe half width, rise, runs]             the Wave: "style", "lobes", "hand", "slant"
+    wave    [x, y, lobe half width, rise, runs]             the Wave: "style", "lobes", "hand", "slant",
+                                                            "tail" (where each end stops)
     spiral  [x, y, radius, turns, direction]                "hand"
+
+  A part carries only these fields, and "weight" for any run. A field this
+  file does not build is refused by name (ValueError, exit 2), never dropped:
+  a lobe's "slant", a flat wave's "roundness" and "out" (ink taken out of ink)
+  are keyed by tools/ul_keys.py and are the next constructions to add here.
 
 THE CONSTRUCTION STRING (scheme 1):
 
@@ -40,10 +49,12 @@ THE CONSTRUCTION STRING (scheme 1):
   host's reach and `t` the host's direction on the page, 90 pointing up. A
   string written by hand is read back to the one canonical string its
   features give before it is keyed, so every way of writing one construction
-  gives one key.
+  gives one key. A setting no kind carries is refused, as tools/ul_keys.py
+  refuses it; a setting another kind carries is read back away, as there; and
+  a setting this file does not build yet (see PARTS) is refused by name.
 
-STEPPING n: ratios are stepped at 1/n and angles at 90/n degrees before they
-are written. At n = 24 that is 1/24 and 3.75 degrees.
+STEPPING n: ratios are stepped at 1/n and angles (a bend among them) at 90/n
+degrees before they are written. At n = 24 that is 1/24 and 3.75 degrees.
 
 THE KEY:
 
@@ -76,7 +87,10 @@ case-folded, whitespace collapsed, trailing . ; : dropped).
 `check` takes a whole key or a prefix of one. It exits 0 when every block it
 was given is recomputed, and 1 when one is not, and says the finest grain at
 which the two agree. Every command exits 2, with the reason, when it cannot
-read what it was given.
+read what it was given, or when it carries a setting this file does not build
+yet. `--no-size-point` before the command writes a placed run stepped to no
+size as the Point it becomes, as tools/ul_keys.py's switch of that name does;
+the fluency bundle's index.json names the switches it was built with.
 """
 from __future__ import annotations
 
@@ -152,14 +166,60 @@ def _pt(v) -> np.ndarray:
 # ── the generator's paths, in raster coordinates (y down) ────────────────────
 #
 # Copied from tools/symbol_dials.py, whose fitter keeps OpenCV; the paths use numpy alone.
+# CHANGED 25 Dec 2026: the angled lobe's `bend` (`arm`) and the wave's `tail` (`_split`, `_from`), as
+# symbol_dials.py draws them, so the bundle of 1,292 records at stepping 24 recomputes here.
 
-def lobe_path(M, a, rise, d, style, closed=False, roundness=0.0) -> np.ndarray:
+BEND_MAX = 180.0   # an arm bent further than a half circle is not drawn (symbol_dials.BEND_MAX)
+TAIL_MAX = 1.0     # an end runs on at most to the next crest, or back at most to its own (symbol_dials.TAIL_MAX)
+
+
+def bent(part: dict) -> bool:
+    """An angled lobe whose part gives `bend` carries it as a sixth setting."""
+    return part["kind"] == "lobe" and part.get("style") == "angled" and part.get("bend") is not None
+
+
+def tailed(part: dict) -> bool:
+    """A wave whose part gives `tail` carries it as a seventh setting."""
+    return part["kind"] == "wave" and part.get("tail") is not None
+
+
+def arm(P, Q, M, u, bend: float) -> np.ndarray:
+    """A run from P to Q that turns `bend` degrees on its way: one circle arc on
+    the chord PQ, bowing away from the axis through M along u, or towards it
+    when `bend` is negative. A bend of 0 is the straight run; a bend of 180 is
+    the half circle on the chord."""
+    b = math.radians(max(-BEND_MAX, min(BEND_MAX, float(bend))))
+    v = np.asarray(Q, float) - np.asarray(P, float)
+    L = float(np.linalg.norm(v))
+    if L < 1e-9 or abs(b) < 1e-4:
+        return np.array([P, Q], float)
+    vh = v / L
+    nrm = np.array([-vh[1], vh[0]])
+    q = (np.asarray(P, float) + np.asarray(Q, float)) / 2
+    off = (q - M) - float((q - M) @ u) * u
+    if float(nrm @ off) < 0:
+        nrm = -nrm
+    sgn = 1.0 if b > 0 else -1.0
+    hb = abs(b) / 2
+    R = L / (2 * math.sin(hb))
+    k = max(3, int(math.ceil(math.degrees(abs(b)) / 6.0)) + 1)
+    return np.array([q + vh * (R * math.sin(f)) + sgn * nrm * (R * (math.cos(f) - math.cos(hb)))
+                     for f in np.linspace(-hb, hb, k)])
+
+
+def lobe_path(M, a, rise, d, style, closed=False, roundness=0.0, bend=0.0) -> np.ndarray:
     """The lobe: feet at M -/+ a across, crest `rise * a` out along d.
 
     `roundness` belongs to the flat style: 0 is a square corner, 1 a corner
     rounded as far as the lobe allows. A flat lobe at full roundness and a rise
     of one or more is the curved lobe, so flat and curved are the two ends of
     one dial.
+
+    `bend` belongs to the angled style: how many degrees each arm turns on its
+    way from foot to crest, as one circle arc bowing outward (inward when
+    negative). 0 is the Angle's straight arms. When the corner between the
+    arms' tangents reaches 180 at a rise of one or less, the lobe is the
+    curved lobe, so angled and curved are two ends of one dial too.
     """
     a, rise = abs(a), abs(rise)
     u = vec(d)
@@ -168,7 +228,11 @@ def lobe_path(M, a, rise, d, style, closed=False, roundness=0.0) -> np.ndarray:
     if rise < 0.02:
         pts = [f1, f2]
     elif style == "angled":
-        pts = [f1, M + h * u, f2]
+        C = M + h * u
+        if abs(bend) < 1e-3:
+            pts = [f1, C, f2]
+        else:
+            pts = list(arm(f1, C, M, u, bend)) + list(arm(C, f2, M, u, bend))[1:]
     elif style == "flat":
         rho = min(max(roundness, 0.0), 1.0) * min(a, h)
         if rho < 1e-6:
@@ -192,19 +256,67 @@ def lobe_path(M, a, rise, d, style, closed=False, roundness=0.0) -> np.ndarray:
     return np.array(pts, float)
 
 
-def wave_paths(C, a, rise, d, style, hand, lobes, slant=0.0) -> list:
+def _split(P: np.ndarray, h: np.ndarray, level: float) -> tuple:
+    """A path cut where its height first reaches `level`, walking from its first
+    point: (the stretch before, the stretch after), each holding the cut."""
+    for i in range(len(P)):
+        if h[i] >= level - 1e-9:
+            if i == 0:
+                return P[:1], P
+            f = (level - h[i - 1]) / max(h[i] - h[i - 1], 1e-12)
+            X = P[i - 1] + f * (P[i] - P[i - 1])
+            return np.vstack([P[:i], X]), np.vstack([X, P[i:]])
+    return P, P[-1:]
+
+
+def _from(P: np.ndarray, at) -> np.ndarray:
+    """The path turned, if need be, to begin at its end nearer `at`."""
+    return P if np.linalg.norm(P[0] - at) <= np.linalg.norm(P[-1] - at) else P[::-1]
+
+
+def wave_paths(C, a, rise, d, style, hand, lobes, slant=0.0, tail=0.0) -> list:
     """Lobes laid end to end along d, crests on alternating sides.
 
     `slant` leans every crest along the run: 0 is the upright wave, and with a
     slant the stroke between two crests runs diagonally.
+
+    `tail` says where each end of the run stops, as a share of the crest
+    height. 0 stops it on the line through the feet. A positive tail runs each
+    end on past its last foot, into the lobe that would come next, until it
+    stands that share of a crest height on the far side; a negative tail stops
+    each end short, on its own end lobe, where it first stands that share of a
+    crest height off the line. Both ends take the same tail.
     """
     u = vec(d)
     t = np.array([-u[1], u[0]])
+    a = abs(a)
     side = d + 90.0 * hand
-    out = []
+    lobe = lambda k: (C + (2 * k - (lobes - 1)) * a * u, side + 180.0 * k)
+    pieces = []
     for k in range(lobes):
-        M = C + (2 * k - (lobes - 1)) * abs(a) * u
-        q = lobe_path(M, a, rise, side + 180.0 * k, style) - C
+        M, s = lobe(k)
+        pieces.append(lobe_path(M, a, rise, s, style))
+    tail = max(-TAIL_MAX, min(TAIL_MAX, float(tail)))
+    H = abs(rise) * a
+    if abs(tail) > 1e-6 and abs(rise) >= 0.02 and H > 1e-9:
+        level = abs(tail) * H
+        for end in (0, 1):                        # the run's first end, then its last
+            k, step = (0, -1) if end == 0 else (lobes - 1, 1)
+            M, s = lobe(k)
+            free = M + step * a * u               # the end lobe's foot at the end of the run
+            if tail > 0:                          # run on into the lobe that would come next
+                Mv, sv = lobe(k + step)
+                V = _from(lobe_path(Mv, a, rise, sv, style), free)
+                before, _ = _split(V, (V - Mv) @ vec(sv), level)
+                pieces.insert(0 if end == 0 else len(pieces), before)
+            else:                                 # stop short on the end lobe itself
+                i = 0 if end == 0 else len(pieces) - 1
+                P = _from(pieces[i], free)
+                _, after = _split(P, (P - M) @ vec(s), level)
+                pieces[i] = after
+    out = []
+    for P in pieces:
+        q = P - C
         along, across = q @ u, q @ t
         out.append(C + np.outer(along + slant * across, u) + np.outer(across, t))
     return out
@@ -231,13 +343,15 @@ def paths(part: dict, p: np.ndarray) -> list:
         return [(np.array([[p[0], p[1]], [p[2], p[3]]]), False, False)]
     if k == "lobe":
         return [(lobe_path(p[:2], p[2], p[3] / RU, p[4], part["style"], part.get("closed", False),
-                           abs(p[5]) / RU if part["style"] == "flat" else 0.0),
+                           abs(p[5]) / RU if part["style"] == "flat" else 0.0,
+                           p[5] if bent(part) else 0.0),
                  False, part.get("solid", False))]
     if k == "ell":
         return [(ell_path(p[:2], p[2], p[3], p[4]), True, part.get("solid", False))]
     if k == "wave":
         return [(q, False, False) for q in wave_paths(p[:2], p[2], p[3] / RU, p[4], part.get("style", "curved"),
-                                                       part.get("hand") or 1, part.get("lobes", 2), p[5] / RU)]
+                                                       part.get("hand") or 1, part.get("lobes", 2), p[5] / RU,
+                                                       p[6] / RU if tailed(part) else 0.0)]
     if k == "spiral":
         return [(spiral_path(p[:2], p[2], p[3] / RU, p[4], part.get("hand") or 1), False, False)]
     return []
@@ -248,15 +362,17 @@ def paths(part: dict, p: np.ndarray) -> list:
 # A feature is a dict in raster coordinates (y down), directions on the page:
 #   dot     c, r
 #   seg     e0, e1
-#   lobe    m (mouth), a (half the mouth), rise, d (faces), style, roundness, closed, solid
+#   lobe    m (mouth), a (half the mouth), rise, d (faces), style, roundness, bend, closed, solid
 #   ell     c, a >= b, rot (direction of the long axis), solid
-#   wave    c, a (each lobe's half width), rise, d (runs), style, hand, lobes, slant
+#   wave    c, a (each lobe's half width), rise, d (runs), style, hand, lobes, slant, tail
 #   spiral  c, r, turns, d, hand
 
 def normal(f: dict) -> dict | None:
     """One construction, one form: a lobe or a wave with no rise is a seg, a flat
     lobe rounded as far as it goes with a rise of one or more is the curved lobe,
-    an ellipse's `a` is its long half. None for a run of no length."""
+    an angled lobe whose arms bend until the crest's corner is gone, at a rise
+    of one or less, is the curved lobe, an ellipse's `a` is its long half. None
+    for a run of no length."""
     f = dict(f)
     k = f["kind"]
     if k == "dot":
@@ -288,11 +404,27 @@ def normal(f: dict) -> dict | None:
                     f["style"] = "curved"
             if f["style"] != "flat":
                 f.pop("roundness", None)
+            if f["style"] == "angled":
+                b = max(-BEND_MAX, min(BEND_MAX, float(f.get("bend", 0.0) or 0.0)))
+                if abs(b) < 1e-9:
+                    f.pop("bend", None)
+                elif abs(opening(f["rise"]) + b - 180.0) < 1e-6 and f["rise"] <= 1.0 + 1e-9:
+                    f["style"] = "curved"           # no corner left: one arc through feet and crest
+                    f.pop("bend", None)
+                else:
+                    f["bend"] = b
+            else:
+                f.pop("bend", None)
         else:
             f["style"] = f.get("style", "curved")
             f["hand"] = 1 if (f.get("hand") or 1) > 0 else -1
             f["lobes"] = int(f.get("lobes", 2))
             f["slant"] = float(f.get("slant", 0.0))
+            tl = max(-TAIL_MAX, min(TAIL_MAX, float(f.get("tail", 0.0) or 0.0)))
+            if abs(tl) < 1e-9:
+                f.pop("tail", None)
+            else:
+                f["tail"] = tl
         return f
     if k == "ell":
         a, b = abs(float(f["a"])), abs(float(f["b"]))
@@ -308,6 +440,85 @@ def normal(f: dict) -> dict | None:
                  hand=1 if (f.get("hand") or 1) > 0 else -1)
         return f if f["r"] > 1e-12 else None
     raise ValueError(f"unknown feature kind {k!r}")
+
+
+# ── what a feature may carry, and what this file does not build yet ──────────
+#
+# CHANGED 25 Dec 2026: a setting or a part's field this file cannot name, or one that tools/ul_keys.py keys and
+# this file does not build yet, is refused with its name (ValueError, so the command line exits 2). Before, the
+# string reader and the parts reader passed over it, and a construction keyed without it, as the angled lobe's
+# `bend` and the wave's `tail` were keyed before they were built here.
+
+KINDS = ("dot", "seg", "lobe", "ell", "wave", "spiral")
+STYLES = {"lobe": ("angled", "curved", "flat"), "wave": ("angled", "curved", "flat")}
+#: The settings each kind carries in a scheme-1 construction string, as tools/ul_keys.py's SETTINGS_OF lists
+#: them. A setting no kind carries is refused, as there; a setting another kind carries is read back away, as
+#: there (`seg(ratio=2)` is the Line).
+SETTINGS_OF = {
+    "dot": ("out",),
+    "seg": ("out",),
+    "lobe": ("bend", "closed", "opening", "out", "rise", "roundness", "slant", "solid", "weight"),
+    "ell": ("out", "ratio", "solid"),
+    "wave": ("hand", "lobes", "opening", "out", "rise", "roundness", "slant", "tail", "weight"),
+    "spiral": ("hand", "out", "turns"),
+}
+FLAGS = ("closed", "out", "solid")
+ALL_SETTINGS = tuple(sorted({s for v in SETTINGS_OF.values() for s in v}))
+#: The fields a part carries beside `kind` and `p`, in the reading form and in the dials' form.
+PART_FIELDS = ("bend", "closed", "hand", "lobes", "out", "r", "roundness", "slant", "solid", "style", "tail",
+               "weight")
+#: What tools/ul_keys.py keys and this file does not build yet: each is refused when the feature would carry it.
+NOT_BUILT = {
+    "out": "ink taken out of the ink beneath it (tools/ul_keys.py keys it with --taken-out)",
+    "slant": "a lobe's crest moved along its mouth (tools/ul_keys.py keys it)",
+    "roundness": "a flat wave's rounded corners (tools/ul_keys.py keys it)",
+}
+_NUM = re.compile(r"-?(?:\d+(?:\.\d*)?|\.\d+)")
+
+
+def _nonzero(v) -> bool:
+    if v is None or v is False:
+        return False
+    if v is True:
+        return True
+    return abs(float(v)) >= 1e-9
+
+
+def not_built(kind: str, style, get) -> str | None:
+    """The one setting of a feature that tools/ul_keys.py would carry and this
+    file does not build yet, or None. `get(name)` gives the setting as written
+    (None when it is not there)."""
+    if _nonzero(get("out")):
+        return "out"
+    if kind == "lobe" and _nonzero(get("slant")):
+        return "slant"
+    if kind == "wave" and (style or "curved") == "flat" and _nonzero(get("roundness")):
+        return "roundness"
+    return None
+
+
+def _refuse_not_built(name: str, where: str) -> ValueError:
+    return ValueError(f"{where}: `{name}` is {NOT_BUILT[name]}, and this file does not build it yet. It is refused "
+                      "rather than keyed without it; building it here is the next construction to add, and "
+                      "tools/ul_keys.py keys the construction meanwhile")
+
+
+def check_part_fields(part: dict, where: str) -> None:
+    """A part's fields, each one this file reads and builds. ValueError names
+    the first that is not."""
+    k = part.get("kind")
+    if k not in KINDS:
+        raise ValueError(f"{where}: the kind {k!r} is not a feature kind; the kinds are {', '.join(KINDS)}")
+    for name in part:
+        if name not in ("kind", "p") and name not in PART_FIELDS:
+            raise ValueError(f"{where}: `{name}` is not a field of a part, and this file reads no field it cannot "
+                             f"name. A part carries kind, p and {', '.join(PART_FIELDS)}")
+    if k in STYLES and part.get("style", "curved") not in STYLES[k]:
+        raise ValueError(f"{where}: {part.get('style')!r} is not a style of {k}; its styles are "
+                         f"{', '.join(STYLES[k])}")
+    nb = not_built(k, part.get("style"), part.get)
+    if nb:
+        raise _refuse_not_built(nb, where)
 
 
 def to_dials(f: dict) -> tuple:
@@ -329,6 +540,9 @@ def to_dials(f: dict) -> tuple:
         p = [f["m"][0], f["m"][1], f["a"], f["rise"] * RU, f["d"]]
         if f["style"] == "flat":
             p.append(f.get("roundness", 0.0) * RU)
+        elif f.get("bend"):
+            part["bend"] = f["bend"]
+            p.append(f["bend"])
         return part, np.array(p)
     if k == "ell":
         if f.get("solid"):
@@ -336,7 +550,11 @@ def to_dials(f: dict) -> tuple:
         return part, np.array([f["c"][0], f["c"][1], f["a"], f["b"], f["rot"]])
     if k == "wave":
         part.update(style=f["style"], hand=f["hand"], lobes=f["lobes"])
-        return part, np.array([f["c"][0], f["c"][1], f["a"], f["rise"] * RU, f["d"], f["slant"] * RU])
+        p = [f["c"][0], f["c"][1], f["a"], f["rise"] * RU, f["d"], f["slant"] * RU]
+        if f.get("tail"):
+            part["tail"] = f["tail"]
+            p.append(f["tail"] * RU)
+        return part, np.array(p)
     if k == "spiral":
         part["hand"] = f["hand"]
         return part, np.array([f["c"][0], f["c"][1], f["r"], f["turns"] * RU, f["d"]])
@@ -344,7 +562,9 @@ def to_dials(f: dict) -> tuple:
 
 
 def from_dials(part: dict, p) -> dict | None:
-    """The dials' part and settings vector (raster coordinates) as a feature."""
+    """The dials' part and settings vector (raster coordinates) as a feature.
+    ValueError for a part with a field this file does not build (see PARTS)."""
+    check_part_fields(part, f"a {part.get('kind')!r} part in the dials' form")
     k = part["kind"]
     p = [float(v) for v in p]
     w = {"weight": part["weight"]} if part.get("weight", 1.0) not in (1.0, None) and k != "dot" else {}
@@ -357,11 +577,15 @@ def from_dials(part: dict, p) -> dict | None:
              "closed": part.get("closed", False), "solid": part.get("solid", False)}
         if f["style"] == "flat":
             f["roundness"] = abs(p[5]) / RU if len(p) > 5 else part.get("roundness", 0.0)
+        elif f["style"] == "angled" and part.get("bend") is not None:
+            f["bend"] = p[5] if len(p) > 5 else float(part["bend"])
     elif k == "ell":
         f = {"kind": "ell", "c": p[:2], "a": p[2], "b": p[3], "rot": p[4], "solid": part.get("solid", False)}
     elif k == "wave":
         f = {"kind": "wave", "style": part.get("style", "curved"), "c": p[:2], "a": p[2], "rise": p[3] / RU, "d": p[4],
              "hand": part.get("hand") or 1, "lobes": part.get("lobes", 2), "slant": p[5] / RU if len(p) > 5 else 0.0}
+        if part.get("tail") is not None:
+            f["tail"] = p[6] / RU if len(p) > 6 else float(part["tail"])
     elif k == "spiral":
         f = {"kind": "spiral", "c": p[:2], "r": p[2], "turns": p[3] / RU, "d": p[4], "hand": part.get("hand") or 1}
     else:
@@ -373,11 +597,13 @@ def from_dials(part: dict, p) -> dict | None:
 def from_reading(parts: list) -> list:
     """Parts in the reading form the dials start from (loose units, y UP):
     dot [x, y(, r)]; seg [x1, y1, x2, y2]; lobe [mouth x, mouth y, half width,
-    rise, faces] with style/closed/solid/roundness; ell [x, y, half width, half
-    height, turn]; wave [x, y, lobe half width, rise, runs] with
-    style/lobes/hand/slant; spiral [x, y, radius, turns, direction] with hand."""
+    rise, faces] with style/closed/solid/roundness/bend; ell [x, y, half width,
+    half height, turn]; wave [x, y, lobe half width, rise, runs] with
+    style/lobes/hand/slant/tail; spiral [x, y, radius, turns, direction] with
+    hand. ValueError for a part with a field this file does not build."""
     out = []
-    for part in parts:
+    for i, part in enumerate(parts):
+        check_part_fields(part, f"part {i} ({part.get('kind')!r})")
         k, q = part["kind"], [float(v) for v in part["p"]]
         up = lambda x, y: [x, -y]
         if k == "dot":
@@ -387,14 +613,14 @@ def from_reading(parts: list) -> list:
         elif k == "lobe":
             f = {"kind": "lobe", "style": part.get("style", "curved"), "m": up(q[0], q[1]), "a": q[2], "rise": q[3],
                  "d": q[4], "closed": part.get("closed", False), "solid": part.get("solid", False),
-                 "roundness": part.get("roundness", 0.0)}
+                 "roundness": part.get("roundness", 0.0), "bend": part.get("bend", 0.0)}
         elif k == "ell":
             f = {"kind": "ell", "c": up(q[0], q[1]), "a": q[2], "b": q[3], "rot": q[4] if len(q) > 4 else 0.0,
                  "solid": part.get("solid", False)}
         elif k == "wave":
             f = {"kind": "wave", "style": part.get("style", "curved"), "c": up(q[0], q[1]), "a": q[2], "rise": q[3],
                  "d": q[4], "hand": part.get("hand") or 1, "lobes": part.get("lobes", 2),
-                 "slant": part.get("slant", q[5] if len(q) > 5 else 0.0)}
+                 "slant": part.get("slant", q[5] if len(q) > 5 else 0.0), "tail": part.get("tail", 0.0)}
         elif k == "spiral":
             f = {"kind": "spiral", "c": up(q[0], q[1]), "r": q[2], "turns": q[3], "d": q[4], "hand": part.get("hand") or 1}
         else:
@@ -555,6 +781,12 @@ def qa(v: float, n: int, mod: float = 360.0) -> float:
     return (k * st) % 360.0 % mod
 
 
+def qs(v: float, n: int) -> float:
+    """A signed angle stepped at 90/n degrees: an angled lobe's bend."""
+    st = 90.0 / n
+    return math.floor(v / st + 0.5) * st
+
+
 def opening(rise: float) -> float:
     return 2.0 * math.degrees(math.atan(1.0 / rise))
 
@@ -596,6 +828,8 @@ def settings(f: dict, n: int, hand=None) -> list:
             s.append(("opening", fmt(qa(opening(f["rise"]), n))))
         else:
             s.append(("rise", fmt(qr(f["rise"], n))))
+    if k == "lobe" and f.get("bend") and qs(f["bend"], n) != 0.0:
+        s.append(("bend", fmt(qs(f["bend"], n))))
     if k == "lobe":
         if f["style"] == "flat":
             s.append(("roundness", fmt(qr(f.get("roundness", 0.0), n))))
@@ -610,6 +844,8 @@ def settings(f: dict, n: int, hand=None) -> list:
     elif k == "wave":
         s += [("hand", str(hand if hand is not None else f["hand"])), ("lobes", str(f["lobes"])),
               ("slant", fmt(qr(f["slant"], n)))]
+        if f.get("tail") and qr(f["tail"], n) != 0.0:
+            s.append(("tail", fmt(qr(f["tail"], n))))
     elif k == "spiral":
         s += [("hand", str(hand if hand is not None else f["hand"])), ("turns", fmt(qr(f["turns"], n)))]
     if f.get("weight", 1.0) != 1.0:
@@ -647,6 +883,30 @@ def _extent(F: list) -> float:
     return _diameter(np.vstack([points(f) for f in F])) if F else 0.0
 
 
+#: Opt-in, as tools/ul_keys.py's (`--no-size-point`, or `no_size_point(True)`): a placed run stepped to no
+#: size is written as the Point it becomes. Off by default. The fluency bundle names the switch it was built
+#: with in index.json (`scheme.switches`). CHANGED 25 Dec 2026: copied in, so the bundle's constructions key
+#: here at every stepping it counts.
+NO_SIZE_POINT = False
+
+
+def no_size_point(on: bool = True) -> bool:
+    """Switch the run stepped to no size, written as a Point, on or off for
+    this process. Returns the setting before."""
+    global NO_SIZE_POINT
+    prev, NO_SIZE_POINT = NO_SIZE_POINT, bool(on)
+    return prev
+
+
+def _no_size_as_point(g: dict, U: float, n: int) -> dict:
+    """A placed run whose size against the host's reach U steps to 0 at
+    stepping n, as the Point it becomes at the run's middle, when the switch is
+    on; the feature as it is otherwise."""
+    if NO_SIZE_POINT and g["kind"] != "dot" and qr(reach(g) / U, n) == 0.0:
+        return {"kind": "dot", "c": middle(g), "r": 0.0}
+    return g
+
+
 def _write(F: list, i: int, D: float, var: dict, U: float, n: int) -> str:
     u, left = vec(D), vec(D + 90.0)
     A = var["start"]
@@ -658,6 +918,7 @@ def _write(F: list, i: int, D: float, var: dict, U: float, n: int) -> str:
     for j, g in enumerate(F):
         if j == i:
             continue
+        g = _no_size_as_point(g, U, n)
         v = middle(g) - A
         turn, hand = placed_turn(g, D, n)
         tok = own_token(g, n, hand) + f"@{fmt(qr(float(v @ u) / U, n))},{fmt(qr(float(v @ left) / U, n))}"
@@ -711,16 +972,48 @@ _TOKEN = re.compile(r"^(?P<kind>[a-z]+)(?:\.(?P<style>[a-z]+))?\((?P<set>[^)]*)\
 
 
 def parse_token(tok: str) -> dict:
+    """One feature token, `kind[.style](settings)[@along,across][^turn][*size]`,
+    its kind, style and settings read as tools/ul_keys.py reads them.
+    ValueError for a token that tool refuses, and for a setting this file does
+    not build yet (see PARTS)."""
     m = _TOKEN.match(tok.strip())
     if not m:
         raise ValueError(f"not a feature token: {tok!r}")
+    kind, style, where = m["kind"], m["style"], repr(tok.strip())
+    if kind not in KINDS:
+        raise ValueError(f"{where}: `{kind}` is not a feature kind; the kinds are {', '.join(KINDS)}")
+    if kind in STYLES and style not in STYLES[kind]:
+        raise ValueError(f"{where}: a {kind} is written with one of its styles, {', '.join(STYLES[kind])}, "
+                         f"as `{kind}.curved(rise=1)`")
+    if kind not in STYLES and style is not None:
+        raise ValueError(f"{where}: a {kind} has no style; write `{kind}(...)`")
     s = {}
-    for item in filter(None, m["set"].split(",")):
-        if "=" in item:
-            a, b = item.split("=", 1)
-            s[a] = b
-        else:
-            s[item] = True
+    for item in filter(None, (x.strip() for x in m["set"].split(","))):
+        name, eq, value = item.partition("=")
+        name, value = name.strip(), value.strip()
+        if name not in ALL_SETTINGS:
+            raise ValueError(f"{where}: `{name}` is not a setting of any feature kind. The settings a {kind} "
+                             f"carries: {', '.join(SETTINGS_OF[kind])}")
+        if name in FLAGS:
+            s[name] = True
+            continue
+        if not eq:
+            raise ValueError(f"{where}: `{name}` takes a value")
+        if not _NUM.fullmatch(value):
+            raise ValueError(f"{where}: `{name}` takes a number, and `{value}` is not one")
+        v = float(value)
+        if name == "hand" and value not in ("1", "-1"):
+            raise ValueError(f"{where}: `hand` is 1 or -1")
+        if name == "lobes" and (v != int(v) or v < 1):
+            raise ValueError(f"{where}: `lobes` is a whole number of one or more")
+        if name == "opening" and v <= 0:
+            raise ValueError(f"{where}: `opening` is more than 0 degrees")
+        s[name] = value
+    if kind in ("lobe", "wave") and "rise" not in s and "opening" not in s:
+        raise ValueError(f"{where}: a {kind} needs its rise or its opening")
+    nb = not_built(kind, style, s.get)
+    if nb:
+        raise _refuse_not_built(nb, where)
     out = {"kind": m["kind"], "style": m["style"], "settings": s,
            "size": float(m["size"]) if m["size"] is not None else 1.0}
     if m["along"] is not None:
@@ -737,7 +1030,19 @@ def parse(construction: str) -> dict:
         raise ValueError(f"not a scheme-{SCHEME} construction string: {construction!r}")
     out = {"n": STEPPING, "z": 1.0, "t": 0.0}
     for fld in fields[1:]:
-        out[fld[0]] = int(fld[1:]) if fld[0] == "n" else float(fld[1:])
+        # CHANGED 25 Dec 2026: a header field this file cannot name is refused, as tools/ul_keys.py refuses it,
+        # rather than read past (a `t0` carried as `*0` had read as the default turn)
+        letter, value = fld[0], fld[1:]
+        if letter not in "nzt" or not value:
+            raise ValueError(f"`{fld}` is not a header field; the header holds the stepping n, the size z and the "
+                             f"page turn t: {construction!r}")
+        if letter == "n" and not re.fullmatch(r"\d+", value):
+            raise ValueError(f"the stepping `{fld}` is not a whole number of one or more: {construction!r}")
+        if letter != "n" and not _NUM.fullmatch(value):
+            raise ValueError(f"`{fld}`: the {'size' if letter == 'z' else 'page turn'} is a number: {construction!r}")
+        if letter == "z" and float(value) <= 0:
+            raise ValueError(f"the size `{fld}` is the host's reach, more than 0: {construction!r}")
+        out[letter] = int(value) if letter == "n" else float(value)
     if out["n"] < 1 or not (math.isfinite(out["z"]) and math.isfinite(out["t"])):
         raise ValueError(f"the stepping n is a whole number from 1 up, and the size z and turn t are finite: "
                          f"{construction!r}")
@@ -777,7 +1082,8 @@ def build(tok: dict, anchor, D: float, R: float, host: bool) -> dict:
                       {"kind": "seg", "e0": A - R / 2 * u, "e1": A + R / 2 * u})
     if k == "lobe":
         f = normal({"kind": "lobe", "style": st, "m": A, "a": 1.0, "rise": rise, "d": D, "closed": "closed" in s,
-                    "solid": "solid" in s, "roundness": float(s.get("roundness", 0.0)), **w})
+                    "solid": "solid" in s, "roundness": float(s.get("roundness", 0.0)),
+                    "bend": float(s.get("bend", 0.0)), **w})
         if f["kind"] == "lobe":
             f["a"] = R / _unit(f)
         return f
@@ -787,7 +1093,8 @@ def build(tok: dict, anchor, D: float, R: float, host: bool) -> dict:
                        "solid": "solid" in s})
     if k == "wave":
         f = normal({"kind": "wave", "style": st, "c": A, "a": 1.0, "rise": rise, "d": D, "hand": hand,
-                    "lobes": int(s.get("lobes", 2)), "slant": float(s.get("slant", 0.0)), **w})
+                    "lobes": int(s.get("lobes", 2)), "slant": float(s.get("slant", 0.0)),
+                    "tail": float(s.get("tail", 0.0)), **w})
         if f["kind"] == "wave":
             f["a"] = R / _unit(f)
             if host:
@@ -1426,7 +1733,7 @@ def check_records(lines, limit: int = 20) -> dict:
     """Recompute every record in the lines of a records.jsonl file: its key and
     canonical string from its construction string, its grain strings, and its
     key again from its own grain strings by hashing alone."""
-    n_records = same = from_strings = with_strings = 0
+    n_records = same = from_strings = with_strings = refused = 0
     differ = []
     for line in lines:
         line = line.strip()
@@ -1434,7 +1741,13 @@ def check_records(lines, limit: int = 20) -> dict:
             continue
         r = json.loads(line)
         n_records += 1
-        k = key_of_string(r["construction"])
+        try:
+            k = key_of_string(r["construction"])
+        except ValueError as e:                  # refused by name, never keyed without what it names
+            refused += 1
+            if len(differ) < limit:
+                differ.append({"key": r["key"], "construction": r["construction"], "refused": str(e)})
+            continue
         ok = k["key"] == r["key"] and k["construction"] == r["construction"]
         G = r.get("grain_strings")
         if G is not None:
@@ -1448,7 +1761,7 @@ def check_records(lines, limit: int = 20) -> dict:
                            "computed_key": k["key"], "computed_construction": k["construction"]})
     return {"records": n_records, "key_and_string_recomputed": same,
             "records_with_grain_strings": with_strings, "key_from_grain_strings": from_strings,
-            "differ": differ}
+            "refused": refused, "differ": differ}
 
 
 # ── command line ─────────────────────────────────────────────────────────────
@@ -1456,6 +1769,9 @@ def check_records(lines, limit: int = 20) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="ul_keys_portable.py", description=__doc__.split("\n")[0],
                                  epilog=__doc__.split("\n\n", 1)[1], formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--no-size-point", action="store_true",
+                    help="before the command: a placed run stepped to no size is written as the Point it becomes, "
+                         "as tools/ul_keys.py --no-size-point writes it (off by default)")
     sub = ap.add_subparsers(dest="cmd")
     a = sub.add_parser("key", help="key a construction given as parts in reading form (y up)")
     a.add_argument("parts", help="JSON list of parts, or @file.json")
@@ -1472,6 +1788,8 @@ def main(argv=None) -> int:
     a = sub.add_parser("concept", help="the concept key of a definition text")
     a.add_argument("text")
     o = ap.parse_args(argv)
+    if o.no_size_point:
+        no_size_point(True)
 
     def load(s):
         if not s.startswith("@"):

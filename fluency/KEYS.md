@@ -46,7 +46,12 @@ Each grain's string is computed from the next finer one:
 4. **scale**: the mirror string without the size `z`.
 5. **structure**: the features the scale string rebuilds, each written as its
    kind and style (and `closed`, `solid`, `lobes`), with how every pair of
-   them stands, under the ordering of features that writes first.
+   them stands, under the ordering of features that writes first. The
+   keyer finds that ordering exactly for any number of features: it fills
+   the positions one at a time, gives each row the smallest values the
+   features still free can give it, follows every tie, and follows once two
+   choices that a symmetry of the table already found carries one onto the
+   other. One structure, however its features are listed, writes one string.
 6. **connectivity**: the structure reduced to what touches what. Each feature
    is a point, a run, a loop or a filled region; each pair is in contact or
    not.
@@ -66,18 +71,34 @@ measures it among the bundle's constructions, block by block and stepping by
 stepping, under `block_collisions`: the pairs whose block digits coincide, and
 of those the pairs under the same coarser prefix as well, which would write two
 different constructions with one key prefix. The bundle's check holds every
-prefix to one grain string.
+prefix to one grain string, and holds the pairs whose block digits repeat
+under two different coarser prefixes near what a uniform hash of the block's
+length gives (within four standard deviations). At stepping 24 the 663 mirror
+strings of a 747-record bundle give 3.35 such pairs under a uniform hash and
+the 681 turn strings 3.53; the bundle has 3 and 5, and no two of them under
+one prefix.
 
-The six primitives at stepping 24, each built from its definition:
+The six primitives at stepping 24, each built from its definition, with the
+turns and mirrors that leave it unchanged at the settings chosen for it (its
+record's `turn_order` and `mirror_axes`):
 
-| Primitive | Construction string | Key |
-|---|---|---|
-| Point | `v1 n24 z1 t0 \| dot()*0` | `1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C2` |
-| Line | `v1 n24 z1 t0 \| seg()` | `1.24-67T578-V7P5JP-TX9TKDJN-C2XL-69JP-LTNDJL` |
-| Angle | `v1 n24 z1 t90 \| lobe.angled(opening=90)` | `1.24-67T578-LVJX5J-X7JCTNVT-TXD9-7CTT-T7KN6X` |
-| Curve | `v1 n24 z1 t90 \| lobe.curved(rise=1)` | `1.24-67T578-L68NPX-CKPDDTCC-C7KD-VKPL-6L92P6` |
-| Wave | `v1 n24 z1 t0 \| wave.curved(hand=-1,lobes=2,rise=1,slant=0)` | `1.24-67T578-X7DNJP-T5TLKLV6-8872-2VKK-99667V` |
-| Enclosure | `v1 n24 z1 t0 \| ell(ratio=1)` | `1.24-CP9C7K-2PTP82-P686NJP8-5D2L-C9DK-TX6XXJ` |
+| Primitive | Construction string | Key | Turns, mirrors |
+|---|---|---|---|
+| Point | `v1 n24 z1 t0 \| dot()*0` | `1.24-PXX96V-56KNT9-PDK8V87X-XT98-9V8L-6TJ5C2` | every, every |
+| Line | `v1 n24 z1 t0 \| seg()` | `1.24-67T578-V7P5JP-TX9TKDJN-C2XL-69JP-LTNDJL` | 2, 2 |
+| Angle | `v1 n24 z1 t90 \| lobe.angled(opening=90)` | `1.24-67T578-LVJX5J-X7JCTNVT-TXD9-7CTT-T7KN6X` | 1, 1 |
+| Curve | `v1 n24 z1 t90 \| lobe.curved(rise=1)` | `1.24-67T578-L68NPX-CKPDDTCC-C7KD-VKPL-6L92P6` | 1, 1 |
+| Wave | `v1 n24 z1 t0 \| wave.curved(hand=-1,lobes=2,rise=1,slant=0)` | `1.24-67T578-X7DNJP-T5TLKLV6-8872-2VKK-99667V` | 2, 0 |
+| Enclosure | `v1 n24 z1 t0 \| ell(ratio=1)` | `1.24-CP9C7K-2PTP82-P686NJP8-5D2L-C9DK-TX6XXJ` | every, every |
+
+`index.json` gives each primitive's definition, what a turn and a mirror leave
+unchanged and its turning, word for word from the ontology's table, with the
+same two numbers. At other settings the numbers move as that table says: a
+Wave of three lobes keeps one mirror and no half-turn. An Angle whose arms
+differ and a Curve whose turning is uneven keep no mirror. For now the keyer
+reaches them as other features, two Lines touching at an end (under
+`1.24-2JN9PX-7865N5`) and a spiral of less than one turn, and a setting for
+each on the angled and curved lobes is the next construction to add.
 
 What the prefixes say:
 
@@ -114,11 +135,11 @@ The kinds and styles are the generator's own features
 |---|---|---|
 | `dot` | none; its size is its reach | Point |
 | `seg` | none | Line |
-| `lobe.angled` | `opening` in degrees; `closed`, `solid` | Angle |
-| `lobe.curved` | `rise` (crest height over half the mouth); `closed`, `solid` | Curve |
-| `lobe.flat` | `rise`, `roundness` (0 square corners, 1 as round as the lobe allows); `closed`, `solid` | |
+| `lobe.angled` | `opening` in degrees (the angle between the two chords at the crest); `bend` in degrees (how far each arm turns from foot to crest, as one circle arc, outward when positive); `slant`; `closed`, `solid` | Angle |
+| `lobe.curved` | `rise` (crest height over half the mouth); `slant`; `closed`, `solid` | Curve |
+| `lobe.flat` | `rise`, `roundness` (0 square corners, 1 as round as the lobe allows); `slant`; `closed`, `solid` | |
 | `ell` | `ratio` (narrow over wide; 1 is the Circle); `solid` | Enclosure |
-| `wave.<style>` | `lobes`, `hand` (the side the first lobe takes), `rise` or `opening`, `slant` | Wave |
+| `wave.<style>` | `lobes`, `hand` (the side the first lobe takes), `rise` or `opening`, `slant`, `tail` (where each end stops, as a share of the crest height: past its last foot when positive, short of it when negative); a flat wave's `roundness`, as the flat lobe's | Wave |
 | `spiral` | `turns`, `hand` | |
 
 How the string is written:
@@ -127,8 +148,9 @@ How the string is written:
   between two points of its ink. Every other feature is placed against it.
   Lengths are in units of the host's reach, and directions are measured from
   the host's direction.
-- **Where the host is measured from:** the first end of a `seg` or a `wave`,
-  the mouth (the middle between the feet) of a `lobe`, the centre of anything
+- **Where the host is measured from:** the first end of a `seg`, the first
+  foot of a `wave` (its first end, unless a `tail` runs it on or stops it
+  short), the mouth (the middle between the feet) of a `lobe`, the centre of anything
   else. A placed feature is located by its middle: the midpoint of a `seg`,
   the mouth of a `lobe`, the centre of anything else.
 - **Placement:** `along` runs in the host's direction and `across` to its left
@@ -151,16 +173,32 @@ How the string is written:
   the string that sorts first is the construction string. The placed features
   are sorted, so the order in which parts were listed never reaches the
   string. A feature drawn twice in the same place is written once. A lobe or
-  a wave with no rise is a `seg`, and a flat lobe rounded as far as it goes,
-  with a rise of one or more, is the curved lobe.
+  a wave with no rise is a `seg`, a flat lobe rounded as far as it goes,
+  with a rise of one or more, is the curved lobe, and an angled lobe whose
+  arms bend until the crest has no corner left (`opening` and `bend` adding
+  to 180), at a rise of one or less, is the curved lobe too: at a rise of 1,
+  `lobe.angled(bend=90,opening=90)` is the half circle `lobe.curved(rise=1)`.
+  A `bend` or a `tail` of 0 is not written. A lobe's `slant` moves every point
+  along the mouth by the slant times its height, as the wave's slant moves
+  every point along its run: the crest stands off the mouth's middle, so an
+  angled lobe's arms differ, a flat lobe leans and a curved lobe turns
+  unevenly. A mirror changes its sign. A flat wave at full `roundness` with a
+  rise of one or more is the curved wave. A lobe's `slant` and a wave's
+  `roundness` of 0 are not written.
 - **A string written by hand** is read back to this form before it is keyed:
   its features are rebuilt at the written turn and described again. A Line
   written at `t180` keys as the Line at `t0`, a Circle at `t90` as the Circle
   at `t0`, a three-lobe Wave written with `hand=1` at `t0` as the one with
   `hand=-1` at `t180`, and parts listed in another order, or a setting the
   feature does not carry, come back to the string the same features give when
-  built from parts. `string` and `record` return the canonical string, with
-  the string as written beside it under `written` when the two differ.
+  built from parts. The settings a string writes are stepped, so the
+  features it rebuilds may describe another string: a host with no direction
+  of its own may take another frame once its placed features sit on the
+  lattice. The reading is then repeated until it returns a string already
+  read, and the string of that cycle that sorts first is the construction
+  string, so a construction string reads back to itself. `string` and
+  `record` return the canonical string, with the string as written beside it
+  under `written` when the two differ.
 
 Read aloud, `v1 n24 z1 t0 | seg() + seg()@0.5,0^90*1` says: scheme 1,
 stepping 24, unit size, the host running to the right on the page; a straight
@@ -174,10 +212,23 @@ drawing is drawn from it.
 ## Stepping
 
 Every continuous setting is stepped before it is written: ratios (`along`,
-`across`, `size`, `rise`, `roundness`, `ratio`, `slant`, `turns`, `z`) at
-1/n, angles (`opening`, `turn`, `t`) at 90/n degrees. At n = 24 that is 1/24
+`across`, `size`, `rise`, `roundness`, `ratio`, `slant`, `tail`, `turns`,
+`z`) at 1/n, angles (`opening`, `bend`, `turn`, `t`) at 90/n degrees. At n = 24 that is 1/24
 and 3.75 degrees, so halves, thirds and quarters, and 15, 30, 45, 60 and 90
 degrees, all sit on the grid.
+
+**A run stepped to no size.** A placed run whose size against the host is
+under half a ratio step steps to a size of 0. The Point's definition, a
+location with no extent, is what such a run becomes, and with the keyer's
+opt-in (`--no-size-point`, or `no_size_point(True)` in `tools/ul_keys.py`) it
+is written as that Point, `dot()` at the run's middle with size `*0` and no
+turn. A
+Curve placed on a Line at 1/12 of the Line's reach, at stepping 6, is
+`v1 n6 z1 t0 | seg() + dot()@0,0*0`, the Point touching the Line. Without the
+switch, a placed Line, Angle, Circle or spiral of no size drops out of the
+structure string and a curved lobe or wave of no size is not written at all.
+Every string the switch writes keys the same with the switch off.
+`index.json`'s `scheme.switches` says which way this bundle was keyed.
 
 The stepping is one of the two dials every count turns with; the grain is the
 other. A coarser stepping gathers more constructions into one key; a finer
@@ -185,7 +236,11 @@ one parts them. `index.json` gives the number of distinct keys among the
 bundle's constructions at each grain and at steppings 6, 12, 24, 48 and 96,
 how often each block's digits coincide at each of those steppings, and how
 far the fitted drawings' construction strings lie from their ink at each
-stepping, against the band the fitter calibrated.
+stepping, against the band the fitter calibrated. Under `space` it gives the
+lattice's own counts: every construction `tools/space_at_grains.py` writes
+inside each family's window, keyed and counted at each grain at steppings 6,
+12, 24, 48 and 96. The space has no outer edge, so those counts move with the
+window as well as with the grain and the stepping.
 
 ## How features stand
 
@@ -202,8 +257,20 @@ code counts its occurrences:
 | `in>` `in<` | inside: the first within the second's closed run, or the reverse |
 | `ap` | apart |
 
-Contact is read at one ratio step of the host's reach (1/24 at stepping 24).
+Contact is read at one ratio step of the host's reach (1/24 at stepping 24),
+from either feature of the pair, so a pair stands the same whichever the
+string lists first.
 Several standings may hold at once, such as `x2+t<1`.
+
+One feature may also stand with itself. Its run meets itself where it leaves a
+place and comes back to it: two places within one step at a closest approach,
+with the run between them going farther than a step from each, so a corner,
+however narrow, is not a meeting. The same codes read it: `x` the run crossing
+itself, `t=` touching itself, `t>` an end on its own run, `f` its two ends
+meeting. Scheme 1 does not write this into the key; `produces` counts it. The
+opt-in `with ul_keys.self_standing():` writes it into the structure grain as
+`lobe.angled~x1` and the connectivity grain as `run~1`, under keys headed
+`1.<n>s`, which keep scheme 1's six blocks wherever no feature meets itself.
 
 ## What a record holds
 
@@ -222,11 +289,24 @@ Several standings may hold at once, such as `x2+t<1`.
   `keeps_size` when its size is part of the key (`fluency/data/constructions.json`); a fitted
   drawing by its sheet file and box, with the fit's `miss` unstepped and at
   each stepping, and its chosen settings (pen over size, square or round
-  ends, the sheet's up);
+  ends, the sheet's up); a lattice point (`tools/space_at_grains.py`), one
+  for every structure string the lattice writes at each stepping the bundle
+  counts, with its `family`, the `point` as the lattice writes it (keyed from
+  those settings, stepped once at each stepping), the `grid` its written
+  settings sit on (the coarsest stepping
+  whose lattice holds them), its operand keys, and `chosen_at`, which gives
+  for each stepping whose skeleton chose it the structure string it was
+  chosen for and how many lattice points share that string there
+  (`fluency/data/lattice_skeletons/`); and the mirror image of a record with
+  handedness that the records held no construction of at the turn grain
+  (`mirror`), with the key of the record it mirrors and the axis
+  (`fluency/data/mirror_images.json`);
 - `standings`: how each pair of its features stands;
 - `produces`: what the definitions produce for this construction, computed
   from it: `closed`, `regions` (inside and outside), `pieces`, `ends`,
-  `corners`, `crossings`, `lobes` (number), `turn_order` and `mirror_axes`
+  `corners`, `crossings` (of pairs of features, and of a run with itself; an
+  end on its own run is not counted among the free `ends`), `lobes` (number),
+  `turn_order` and `mirror_axes`
   (what a turn or mirror leaves unchanged: runs are compared as ink, and a
   turn or mirror counts only when it carries every dot onto a dot of the same
   size, so a dot lying on a run counts as fully as one standing apart),
@@ -235,7 +315,8 @@ Several standings may hold at once, such as `x2+t<1`.
   stepping: orientation), `sizes_against_host` (ratio);
 - `relationships`: the categories it shares at each grain and how many records
   share each, and links: turned copies, mirror images, the same structure
-  with other settings, the operands a combination was built from, the same
+  with other settings, the operands a combination or a lattice point was
+  built from, the record a mirror image was built from, the same
   ink on two sheets, and, for a drawing, the nearest constructions the
   definitions and the generator build;
 - `rendering`: an SVG drawn from the construction string through the
@@ -321,3 +402,12 @@ K.concept_key("a location with no extent")   # a concept key
 - The combination generator draws its Wave as a sine. Here the Wave is the
   dials' wave, lobes of circle arcs; a sine-lobed style may be the next style
   to add to `wave`.
+- One run passing through itself, written as a single feature. The rotary
+  sheet's footer drawings and the angled lobe bent inward both reach it; today
+  the first is written as a Circle touching two Curves, and the second as one
+  run whose `produces` counts regions but no crossing.
+- The joint placement lattice: every part kind and flag (closed, solid and
+  flat lobes, ellipses of every ratio, spirals) placed against every other,
+  along, across, turn and size varied together, which reaches the standings
+  where two ends meet two ends (`f2`, `f3`) and the closed and solid pairs;
+  then a third feature placed against the two.

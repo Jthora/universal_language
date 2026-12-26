@@ -16,7 +16,7 @@ python3 verify/fisher-rao-capacity/check.py --strict
 python3 verify/octonions-tammes-icosians/check.py --strict     # about a minute
 python3 verify/composite-rule/check.py --verbose
 python3 verify/generator-layers/check.py
-python3 verify/keys/check.py                                   # 385 of 385 both ways, at stepping 24
+python3 verify/keys/check.py                                   # 1,292 of 1,292 both ways, at stepping 24
 ```
 
 These checks were first written beside the working notes that state how each was reached. The
